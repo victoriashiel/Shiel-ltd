@@ -23,7 +23,7 @@ const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: 'ital
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} | Ireland, UK & Gibraltar`, template: `%s | ${site.shortName}` },
+  title: { default: `${site.name} | Ireland & UK`, template: `%s | ${site.shortName}` },
   description: site.description,
   applicationName: site.name,
   authors: [{ name: site.name, url: site.url }],

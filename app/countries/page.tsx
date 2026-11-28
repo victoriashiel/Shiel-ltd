@@ -7,24 +7,24 @@ import { countries } from '@/lib/content';
 import { countryMeta, fromPrice } from '@/lib/packages';
 import { pageMeta, webPageLd } from '@/lib/seo';
 
-const title = 'Accountants in Ireland, the UK & Gibraltar | Shiel';
-const description = 'Compare corporation tax rates, company filings and accounting prices across Ireland, the United Kingdom and Gibraltar, with links to official sources.';
+const title = 'Accountants in Ireland & the UK | Shiel';
+const description = 'Compare corporation tax rates, company filings and accounting prices across Ireland and the United Kingdom, with links to official sources.';
 export const metadata = pageMeta({ title, description, path: '/countries', absoluteTitle: true });
 
-const rows: [string, string, string, string][] = [
-  ['Corporation tax', '12.5% on trading income', '19% to 25%', '15%'],
-  ['Company tax return', 'CT1', 'CT600', 'CT1'],
-  ['Personal tax return', 'Form 11', 'Self Assessment', 'Personal return'],
-  ['Tax authority', 'Revenue', 'HMRC', 'Income Tax Office'],
-  ['Company registry', 'CRO', 'Companies House', 'Companies House'],
-  ['VAT', 'Irish VAT', 'UK VAT', 'No VAT'],
+const rows: [string, string, string][] = [
+  ['Corporation tax', '12.5% on trading income', '19% to 25%'],
+  ['Company tax return', 'CT1', 'CT600'],
+  ['Personal tax return', 'Form 11', 'Self Assessment'],
+  ['Tax authority', 'Revenue', 'HMRC'],
+  ['Company registry', 'CRO', 'Companies House'],
+  ['VAT', 'Irish VAT', 'UK VAT'],
 ];
 
 const faqs = [
-  { q: 'Which country has the lowest corporation tax?', a: 'For most small trading companies, Ireland at 12.5% on trading income, then Gibraltar at 15%. UK companies pay 19% on profits up to £50,000 and 25% above £250,000, with Marginal Relief in between. Where you can register depends on where the business is really run, so we look at that first.' },
-  { q: 'Do I need to live in the country to have a company there?', a: 'Not always. A UK company can have directors who live anywhere. An Irish company generally needs a director resident in the EEA, or a bond or proof of a real link to Ireland instead. Gibraltar has its own rules on where a company is managed. We explain the position before you incorporate.' },
+  { q: 'Which country has the lowest corporation tax?', a: 'For most small trading companies, Ireland at 12.5% on trading income. UK companies pay 19% on profits up to £50,000 and 25% above £250,000, with Marginal Relief in between. Where you can register depends on where the business is really run, so we look at that first.' },
+  { q: 'Do I need to live in the country to have a company there?', a: 'Not always. A UK company can have directors who live anywhere. An Irish company generally needs a director resident in the EEA, or a bond or proof of a real link to Ireland instead. We explain the position before you incorporate.' },
   { q: 'Can one accountant handle businesses in more than one of these countries?', a: 'Yes. Your named accountant looks after each one, keeps the records consistent and flags where the countries interact, for example director pay or where the company is managed from.' },
-  { q: 'Are prices the same in each country?', a: `No. Each country has its own published plans in its own currency, starting from ${countryMeta.ireland.symbol}${fromPrice('ireland')} a month in Ireland, ${countryMeta['united-kingdom'].symbol}${fromPrice('united-kingdom')} in the UK and ${countryMeta.gibraltar.symbol}${fromPrice('gibraltar')} in Gibraltar.` },
+  { q: 'Are prices the same in each country?', a: `No. Each country has its own published plans in its own currency, starting from ${countryMeta.ireland.symbol}${fromPrice('ireland')} a month in Ireland and ${countryMeta['united-kingdom'].symbol}${fromPrice('united-kingdom')} in the UK.` },
 ];
 
 export default function Page() {
@@ -36,7 +36,7 @@ export default function Page() {
           { name: 'Home', path: '/' },
           { name: 'Countries', path: '/countries' },
         ]}
-        headline="Accountants in Ireland, the UK *and Gibraltar*"
+        headline="Accountants in Ireland and the *United Kingdom*"
         answer="Each country has its own taxes, returns and registry. Your accountant knows the local system, files everything for you and keeps it all on one fixed fee."
         primary={null}
         aside={
@@ -107,7 +107,7 @@ export default function Page() {
               </tr>
             </thead>
             <tbody>
-              {[...rows, ['Plans from', ...countries.map((c) => `${countryMeta[c.key].symbol}${fromPrice(c.key)} a month`)] as [string, string, string, string]].map(([label, ...vals]) => (
+              {[...rows, ['Plans from', ...countries.map((c) => `${countryMeta[c.key].symbol}${fromPrice(c.key)} a month`)]].map(([label, ...vals]) => (
                 <tr key={label} className="border-b border-line last:border-0">
                   <th scope="row" className="p-5 text-sm font-semibold text-muted">{label}</th>
                   {vals.map((v, i) => (
@@ -126,7 +126,7 @@ export default function Page() {
             <Link href="/company-formation" className="card card-hover group flex h-full flex-col p-6 sm:p-8">
               <Sprout className="size-7 text-brand-bright" aria-hidden="true" />
               <h2 className="mt-4 text-2xl">Deciding where to set up?</h2>
-              <p className="mt-2 flex-1 text-muted">We form companies in all three and talk you through tax, directors and running costs before you commit.</p>
+              <p className="mt-2 flex-1 text-muted">We form companies in both countries and talk you through tax, directors and running costs before you commit.</p>
               <span className="link-arrow mt-5 text-sm">Company formation <span aria-hidden="true">→</span></span>
             </Link>
           </li>
@@ -145,7 +145,7 @@ export default function Page() {
         <Link href="/tools/corporation-tax-calculator" className="card card-hover group mt-4 flex items-center gap-4 p-5">
           <span className="flex-1">
             <span className="block font-display text-lg font-semibold">Compare the tax on your profit</span>
-            <span className="block text-sm text-muted">The corporation tax calculator works for all three countries.</span>
+            <span className="block text-sm text-muted">The corporation tax calculator works for Ireland and the UK.</span>
           </span>
           <ArrowUpRight className="size-5 text-muted transition group-hover:text-ink" aria-hidden="true" />
         </Link>

@@ -6,7 +6,7 @@ import { guides } from '@/lib/guides';
 import { faqLd, pageMeta, webPageLd } from '@/lib/seo';
 
 const title = 'Frequently Asked Questions | Shiel Accountants';
-const description = 'Search every answer about pricing, switching accountant, services, deadlines, VAT and working across Ireland, the UK and Gibraltar with Shiel Accountants.';
+const description = 'Search every answer about pricing, switching accountant, services, deadlines, VAT and working across Ireland and the UK with Shiel Accountants.';
 export const metadata = pageMeta({ title, description, path: '/faq', absoluteTitle: true });
 
 // Every FAQ on the site, grouped by topic and linked back to the page it comes from.
@@ -30,7 +30,7 @@ export default function Page() {
       <PageHero
         trail={[{ name: 'Home', path: '/' }, { name: 'FAQ', path: '/faq' }]}
         headline="Ask us *anything*"
-        answer={`${faqs.length} answers about prices, switching, deadlines, VAT and working across Ireland, the UK and Gibraltar. Search them, or ask your accountant directly.`}
+        answer={`${faqs.length} answers about prices, switching, deadlines, VAT and working across Ireland and the UK. Search them, or ask your accountant directly.`}
         primary={{ href: '/contact', label: 'Ask your own question' }}
       />
       <Section className="!pt-6 sm:!pt-10">

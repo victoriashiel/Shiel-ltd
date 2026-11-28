@@ -11,8 +11,8 @@ const err = (page, msg) => errors.push(`${page}: ${msg}`);
 const LIVE = [
   '/', '/tax-compliance', '/bookkeeping-payroll', '/advisory-growth', '/international-accounting', '/accounts', '/tax', '/bookkeeping', '/payroll', '/advisory', '/company-formation',
   '/who-we-help/limited-companies', '/who-we-help/sole-traders', '/who-we-help/contractors-freelancers', '/who-we-help/ecommerce-sellers', '/who-we-help/non-resident-directors', '/who-we-help/startups-new-companies',
-  '/countries/ireland', '/countries/united-kingdom', '/countries/gibraltar', '/packages',
-  ...['ireland', 'united-kingdom', 'gibraltar'].flatMap((c) => [`/packages/${c}`, ...['limited-company', 'sole-trader', 'contractor', 'ecommerce'].map((s) => `/packages/${c}/${s}`)]),
+  '/countries/ireland', '/countries/united-kingdom', '/packages',
+  ...['ireland', 'united-kingdom'].flatMap((c) => [`/packages/${c}`, ...['limited-company', 'sole-trader', 'contractor', 'ecommerce'].map((s) => `/packages/${c}/${s}`)]),
   '/about', '/about/team', '/contact', '/privacy', '/cookies', '/terms',
   // Older addresses from the previous site, kept alive with redirects.
   '/insights', '/services/tax-compliance', '/services/bookkeeping-payroll', '/services/advisory-growth', '/services/international-accounting',

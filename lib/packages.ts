@@ -14,7 +14,7 @@ export type Plan = {
   limitsLabel?: string;
 };
 
-export type CountryKey = 'ireland' | 'united-kingdom' | 'gibraltar';
+export type CountryKey = 'ireland' | 'united-kingdom';
 export type SegmentKey = 'limited-company' | 'sole-trader' | 'contractor' | 'ecommerce';
 
 type RawSegment = { label: string; intro: string; plans: Plan[] };
@@ -22,7 +22,7 @@ type RawCountry = { label: string; symbol: string; note: string; segments: Recor
 
 const data = raw as unknown as Record<CountryKey, RawCountry>;
 
-export const countryKeys: CountryKey[] = ['ireland', 'united-kingdom', 'gibraltar'];
+export const countryKeys: CountryKey[] = ['ireland', 'united-kingdom'];
 export const segmentKeys: SegmentKey[] = ['limited-company', 'sole-trader', 'contractor', 'ecommerce'];
 
 // The live URLs say "limited-company"; the snapshot keys it as "company".
@@ -36,7 +36,6 @@ const segmentDataKey: Record<SegmentKey, string> = {
 export const countryMeta: Record<CountryKey, { label: string; short: string; currency: 'EUR' | 'GBP'; symbol: string; bespoke: number }> = {
   ireland: { label: 'Ireland', short: 'IE', currency: 'EUR', symbol: '€', bespoke: 499 },
   'united-kingdom': { label: 'United Kingdom', short: 'UK', currency: 'GBP', symbol: '£', bespoke: 429 },
-  gibraltar: { label: 'Gibraltar', short: 'GI', currency: 'GBP', symbol: '£', bespoke: 479 },
 };
 
 export const segmentMeta: Record<SegmentKey, { label: string; plural: string; blurb: string }> = {
@@ -76,12 +75,11 @@ export function shortName(name: string) {
 export const companyCore: Record<CountryKey, string[]> = {
   ireland: ['Named accountant', 'Year-end accounts', 'Corporation Tax return (CT1)', 'CRO Annual Return (B1)', 'RBO maintenance', 'Director Form 11', 'VAT returns where registered', 'Cloud bookkeeping and bank feeds where relevant'],
   'united-kingdom': ['Named accountant', 'Statutory year-end accounts', 'Company Tax Return (CT600)', 'Companies House confirmation statement', 'PSC register maintenance', 'Director Self Assessment', 'VAT returns where registered', 'Cloud bookkeeping and bank feeds where relevant'],
-  gibraltar: ['Named accountant', 'Annual accounts', 'Corporate Tax Return (CT1)', 'Companies House Annual Return', 'UBO register maintenance', 'Director personal tax return', 'PAYE and employer reporting where applicable', 'Cloud bookkeeping and bank feeds where relevant'],
 };
 
 type AddOn = [string, string];
 const s = (c: CountryKey) => countryMeta[c].symbol;
-const registry = { ireland: 'CRO fees', 'united-kingdom': 'Companies House fees', gibraltar: 'Companies House Gibraltar fees' } as const;
+const registry = { ireland: 'CRO fees', 'united-kingdom': 'Companies House fees' } as const;
 
 // Monthly extras a visitor can add in the price builder. `from` marks a starting price.
 export type Extra = { id: string; label: string; unit: string; price: number; from?: boolean; max: number; segments?: SegmentKey[] };
@@ -95,14 +93,13 @@ const extra = (id: string) => extras.find((x) => x.id === id)!.price;
 
 export function addOns(c: CountryKey): { group: string; items: AddOn[] }[] {
   const $ = s(c);
-  const personal = { ireland: 'Additional director Form 11', 'united-kingdom': 'Additional director Self Assessment', gibraltar: 'Additional director personal tax return' }[c];
-  const ownership = { ireland: 'RBO registration', 'united-kingdom': 'PSC register support', gibraltar: 'UBO registration' }[c];
-  const historicTax = c === 'gibraltar' ? 'Historical tax compliance review' : 'Historical VAT returns';
+  const personal = { ireland: 'Additional director Form 11', 'united-kingdom': 'Additional director Self Assessment' }[c];
+  const ownership = { ireland: 'RBO registration', 'united-kingdom': 'PSC register support' }[c];
   return [
     { group: 'Volume and bookkeeping', items: [['10 extra accounting transactions', `${$}${extra('tx')} / month`], ['Additional sales platform or feed', `From ${$}${extra('platform')} / month`], ['Additional bank or payment feed', `From ${$}${extra('feed')} / month`]] },
     { group: 'Payroll and people', items: [['Extra employee on payroll', `${$}${extra('staff')} / month`], [personal, `${$}175 / year`]] },
     { group: 'Registrations and tax', items: [['VAT or payroll tax registration', `${$}125 each`], [ownership, `${$}99`], ['Tax compliance certificate', `${$}65`]] },
-    { group: 'Catch-up and historical work', items: [['Catch-up bookkeeping', `${$}35 / hour`], ['Historical accounts', `From ${$}650 / year`], [historicTax, `From ${$}120`], ['Urgent filing (under 5 days)', `${$}275`]] },
+    { group: 'Catch-up and historical work', items: [['Catch-up bookkeeping', `${$}35 / hour`], ['Historical accounts', `From ${$}650 / year`], ['Historical VAT returns', `From ${$}120`], ['Urgent filing (under 5 days)', `${$}275`]] },
     { group: 'Company changes', items: [['Company formation', `${$}495 + ${registry[c]}`], ['Business name registration', `${$}75 + ${registry[c]}`], ['Voluntary strike-off', `${$}325`], ['Non-resident director support', 'Quoted'], ['Registered office or company secretary', 'Quoted']] },
   ];
 }

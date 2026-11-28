@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { Segmented } from '@/components/ui/segmented';
 
 type Plan = { name: string; strap: string; price: number; popular?: boolean; features: string[] };
-type Country = { key: 'ireland' | 'united-kingdom' | 'gibraltar'; name: string; symbol: string; plans: Plan[]; setup?: { name: string; price: number } };
+type Country = { key: 'ireland' | 'united-kingdom'; name: string; symbol: string; plans: Plan[]; setup?: { name: string; price: number } };
 
 // Every monthly plan for one kind of client, switchable by country.
 export function PlanPicker({ countries, segment }: { countries: Country[]; segment: string }) {

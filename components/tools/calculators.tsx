@@ -7,11 +7,10 @@ import { useId, useMemo, useState, useSyncExternalStore } from 'react';
 import { Segmented } from '@/components/ui/segmented';
 import { AnimatedNumber } from '@/components/ui/animated-number';
 
-type C = 'ireland' | 'united-kingdom' | 'gibraltar';
+type C = 'ireland' | 'united-kingdom';
 const countryOptions: { value: C; label: string }[] = [
   { value: 'ireland', label: 'Ireland' },
   { value: 'united-kingdom', label: 'UK' },
-  { value: 'gibraltar', label: 'Gibraltar' },
 ];
 const sym = (c: C) => (c === 'ireland' ? '€' : '£');
 const fmt = (n: number) => Math.round(n).toLocaleString('en-IE');
@@ -67,10 +66,6 @@ export function CorporationTaxCalculator() {
         lines: [`Trading profit ${sym(c)}${fmt(profit)} × 12.5% = ${sym(c)}${fmt(trading)}`, ...(passive ? [`Non-trading income ${sym(c)}${fmt(passive)} × 25% = ${sym(c)}${fmt(other)}`] : [])],
         note: 'Irish trading income is taxed at 12.5% and most passive income such as rent and interest at 25%. Close company surcharges, reliefs and losses are not included.',
       };
-    }
-    if (c === 'gibraltar') {
-      const tax = profit * 0.15;
-      return { tax, rate: profit ? 0.15 : 0, base: profit, lines: [`Profit ${sym(c)}${fmt(profit)} × 15% = ${sym(c)}${fmt(tax)}`], note: 'Gibraltar taxes income accrued in or derived from Gibraltar at 15%. Utility, energy and fuel suppliers and companies abusing a dominant position pay 20%.' };
     }
     const share = (assoc + 1) * (12 / months);
     const lower = 50000 / share;
@@ -228,14 +223,11 @@ function deadlinesFor(c: C, ye: Date, ard?: Date): Deadline[] {
     if (ard) list.push({ label: 'CRO B1 annual return', date: addDays(ard, 56), detail: 'Due within 56 days of your Annual Return Date, with financial statements attached where required.' });
     return list;
   }
-  if (c === 'united-kingdom') {
-    return [
-      { label: 'Corporation Tax payment', date: addDays(addMonths(ye, 9), 1), detail: 'Due 9 months and 1 day after the period ends, for companies outside the quarterly instalment regime.' },
+  return [
+    { label: 'Corporation Tax payment', date: addDays(addMonths(ye, 9), 1), detail: 'Due 9 months and 1 day after the period ends, for companies outside the quarterly instalment regime.' },
       { label: 'Accounts to Companies House', date: addMonths(ye, 9), detail: 'A private company’s usual deadline, 9 months after its year-end. First accounts can differ.' },
       { label: 'Company Tax Return (CT600)', date: addMonths(ye, 12), detail: 'Due 12 months after the end of the accounting period.' },
-    ];
-  }
-  return [{ label: 'Corporate Tax Return (CT1) and tax', date: new Date(ye.getFullYear(), ye.getMonth() + 10, 0), detail: 'Due nine months after the end of the month in which the accounting period ends, with any balance of tax.' }];
+  ];
 }
 
 function icsFor(list: Deadline[], c: C) {
@@ -344,12 +336,11 @@ export function VatChecker() {
   const [next30, setNext30] = useState(0);
 
   const threshold = c === 'ireland' ? (kind === 'goods' ? 85000 : 42500) : 90000;
-  const share = c === 'gibraltar' ? 0 : turnover / threshold;
-  const over = c !== 'gibraltar' && (turnover > threshold || (c === 'united-kingdom' && next30 > 90000));
+  const share = turnover / threshold;
+  const over = turnover > threshold || (c === 'united-kingdom' && next30 > 90000);
   const near = !over && share >= 0.8;
-  const status = c === 'gibraltar' ? 'none' : over ? 'over' : near ? 'near' : 'under';
+  const status = over ? 'over' : near ? 'near' : 'under';
   const copy = {
-    none: { title: 'Gibraltar has no VAT', text: 'Local sales are not subject to VAT. If you sell into the UK or EU, the rules of the customer’s country can still apply.' },
     over: { title: 'You need to register', text: c === 'ireland' ? 'Your turnover is above the Irish threshold for your type of business. Registration should happen promptly, and charging VAT starts from the date you are registered.' : 'Your taxable turnover is over £90,000. You must register within 30 days of the end of the month you went over, or straight away if the next 30 days alone exceed it.' },
     near: { title: 'You are getting close', text: 'You are above 80% of the threshold. It is worth keeping a monthly eye on your rolling 12-month total and planning for registration.' },
     under: { title: 'No need to register yet', text: 'You are comfortably below the threshold. Voluntary registration can still make sense if your customers are mainly VAT-registered businesses.' },
@@ -371,7 +362,7 @@ export function VatChecker() {
             ]}
           />
         )}
-        {c !== 'gibraltar' && <MoneyInput label="Turnover in the last 12 months" hint="Taxable sales over any rolling 12-month period" value={turnover} onChange={setTurnover} symbol={sym(c)} />}
+        <MoneyInput label="Turnover in the last 12 months" hint="Taxable sales over any rolling 12-month period" value={turnover} onChange={setTurnover} symbol={sym(c)} />
         {c === 'united-kingdom' && <MoneyInput label="Expected sales in the next 30 days alone" value={next30} onChange={setNext30} symbol="£" />}
       </div>
       <ResultPanel>
@@ -381,7 +372,6 @@ export function VatChecker() {
             <p className="mt-3 text-on-band/85">{copy.text}</p>
           </m.div>
         </AnimatePresence>
-        {c !== 'gibraltar' && (
           <div className="mt-8">
             <div className="flex justify-between text-sm text-on-band-muted">
               <span>
@@ -399,7 +389,6 @@ export function VatChecker() {
             </div>
             <p className="mt-2 text-xs text-on-band-muted">{Math.round(share * 100)}% of the threshold. The marker shows 80%.</p>
           </div>
-        )}
         <Link href="/contact" className="btn btn-primary btn-block mt-8">
           Talk to us about VAT
         </Link>

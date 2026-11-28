@@ -8,14 +8,14 @@ import { pageMeta, orgId, webPageLd } from '@/lib/seo';
 import { proof, site } from '@/lib/site';
 
 const title = 'About Shiel | A Family-Run Accounting Firm';
-const description = 'Shiel is a family-run accounting firm with 12 people across Europe and five client-facing accountants, serving companies in Ireland, the UK and Gibraltar.';
+const description = 'Shiel is a family-run accounting firm with 12 people across Europe and five client-facing accountants, serving companies in Ireland and the UK.';
 export const metadata = pageMeta({ title, description, path: '/about', absoluteTitle: true });
 
 const stats = [
   { value: proof.people, label: 'people across Europe' },
   { value: proof.accountants, label: 'client-facing accountants' },
   { value: parseInt(proof.years), suffix: '+', label: 'years in practice' },
-  { value: 3, label: 'countries we file in' },
+  { value: site.areaServed.length, label: 'countries we file in' },
 ];
 
 const handover = [
@@ -32,7 +32,7 @@ export default function Page() {
       <PageHero
         trail={[{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]}
         headline="A family business that *understands yours*"
-        answer={`${site.name} is a family-run firm with ${proof.accountants} client-facing accountants, looking after companies, sole traders and online sellers in Ireland, the UK and Gibraltar on fixed, published fees.`}
+        answer={`${site.name} is a family-run firm with ${proof.accountants} client-facing accountants, looking after companies, sole traders and online sellers in Ireland and the UK on fixed, published fees.`}
         primary={{ href: '/about/team', label: 'Meet the team' }}
         secondary={{ href: '/contact', label: 'Talk to us' }}
         aside={
@@ -60,7 +60,7 @@ export default function Page() {
           <SectionHead title="Why we built *Shiel*" />
           <div className="grid gap-4 text-lg text-muted">
             <p>Shiel is our family name. We built the firm for owners who wanted to know who was doing their accounts, what the work covered and what they would pay for it. Those questions are easy to answer when the accountant knows how the business actually works.</p>
-            <p>Our team works across Europe, with accounting services in Ireland, the UK and Gibraltar. Some clients trade locally. Others live overseas, sell through several platforms or have a company in one country and customers in another. That first conversation helps us identify what we can take on and where you may need a local specialist.</p>
+            <p>Our team works across Europe, with accounting services in Ireland and the UK. Some clients trade locally. Others live overseas, sell through several platforms or have a company in one country and customers in another. That first conversation helps us identify what we can take on and where you may need a local specialist.</p>
             <p>Day to day, that might mean explaining why a Shopify payout is smaller than the day’s sales, checking which records are missing before year-end, or helping a director understand what they need to approve. We explain what we need and why, so the next step is clear.</p>
           </div>
         </div>

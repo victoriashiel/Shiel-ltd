@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ country: 
   return pageMeta({ title: c.title, description: c.description, path: `/countries/${c.key}`, absoluteTitle: true });
 }
 
-const local: Record<CountryKey, string> = { ireland: 'Irish', 'united-kingdom': 'UK', gibraltar: 'Gibraltar' };
+const local: Record<CountryKey, string> = { ireland: 'Irish', 'united-kingdom': 'UK' };
 
 export default async function Page({ params }: { params: Promise<{ country: string }> }) {
   const c = countryByKey[(await params).country as CountryKey];

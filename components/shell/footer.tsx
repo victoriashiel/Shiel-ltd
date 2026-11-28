@@ -30,7 +30,7 @@ export function Footer() {
               <Logo className="[&_rect]:fill-[#f6f5f0] [&_path]:fill-[#0b1718]" />
             </Link>
             <p className="mt-5 text-sm leading-relaxed text-on-band-muted">
-              Family-run accountants for businesses in Ireland, the UK and Gibraltar.
+              Family-run accountants for businesses in Ireland and the UK.
             </p>
             <div className="mt-6 flex gap-3">
               <a href={whatsappLink()} target="_blank" rel="noopener" aria-label="Message us on WhatsApp" className={iconLink}>

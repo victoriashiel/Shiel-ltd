@@ -7,7 +7,7 @@ import { Segmented } from '@/components/ui/segmented';
 
 type Person = { slug: string; name: string; role: string; bio: string; specialties: string[]; countries: string[]; photo?: string; wrote?: { slug: string; title: string }[] };
 
-const filters = ['All', 'Ireland', 'United Kingdom', 'Gibraltar'] as const;
+const filters = ['All', 'Ireland', 'United Kingdom'] as const;
 type Filter = (typeof filters)[number];
 
 // The whole team, filterable by the country each person covers.

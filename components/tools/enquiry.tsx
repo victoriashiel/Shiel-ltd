@@ -7,10 +7,10 @@ import { site, whatsappLink } from '@/lib/site';
 import { WhatsAppIcon } from '@/components/ui/primitives';
 
 const topics = ['Tax and compliance', 'Bookkeeping and payroll', 'Advisory and growth', 'International accounting', 'Packages and pricing', 'Switching accountant', 'Company formation', 'Existing client', 'Something else'];
-const countries = ['Ireland', 'United Kingdom', 'Gibraltar', 'More than one', 'Somewhere else'];
+const countries = ['Ireland', 'United Kingdom', 'Ireland and the UK'];
 const kinds = ['Limited company', 'Sole trader', 'Contractor', 'Online seller', 'Not set up yet'];
 const kindLabel: Record<string, string> = { 'limited-company': 'Limited company', 'sole-trader': 'Sole trader', contractor: 'Contractor', ecommerce: 'Online seller' };
-const countryLabel: Record<string, string> = { ireland: 'Ireland', 'united-kingdom': 'United Kingdom', gibraltar: 'Gibraltar' };
+const countryLabel: Record<string, string> = { ireland: 'Ireland', 'united-kingdom': 'United Kingdom' };
 
 const noop = () => () => {};
 const readQuery = () => window.location.search;

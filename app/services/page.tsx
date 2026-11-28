@@ -7,11 +7,11 @@ import { services } from '@/lib/content';
 import { pageMeta, webPageLd } from '@/lib/seo';
 import { proof } from '@/lib/site';
 
-const title = 'Accounting Services in Ireland, UK & Gibraltar | Shiel';
-const description = 'Accounts, tax, bookkeeping, payroll, advisory, company formation and cross-border work in Ireland, the UK and Gibraltar, from one accountant on a fixed fee.';
+const title = 'Accounting Services in Ireland & UK | Shiel';
+const description = 'Accounts, tax, bookkeeping, payroll, advisory, company formation and cross-border work in Ireland and the UK, from one accountant on a fixed fee.';
 export const metadata = pageMeta({ title, description, path: '/services', absoluteTitle: true });
 
-const from = `Included in plans from ${proof.fromIE} a month in Ireland, ${proof.fromUK} in the UK and ${proof.fromGI} in Gibraltar.`;
+const from = `Included in plans from ${proof.fromIE} a month in Ireland and ${proof.fromUK} in the UK.`;
 
 const start = [
   { title: 'Tell us what you need', text: 'Send a short message on WhatsApp or through the enquiry form with how the business runs and what is coming up.' },
@@ -23,8 +23,8 @@ const start = [
 const faqs = [
   { q: 'Can I use just one service?', a: 'Yes. Most clients take a monthly package that covers bookkeeping, tax and year-end accounts together, but we also quote one-off jobs such as a single tax return, a set of late accounts or a company formation.' },
   { q: 'Will one accountant really handle everything?', a: 'Yes. Your named accountant looks after your accounts, tax, payroll and filings, and brings in a colleague with the right specialism when a question needs it, so you never have to explain your business twice.' },
-  { q: 'How much do your services cost?', a: `Monthly packages start at ${proof.fromIE} in Ireland, ${proof.fromUK} in the UK and ${proof.fromGI} in Gibraltar. Every package has a published price and clear limits, and the fee is agreed in writing before work begins.` },
-  { q: 'Do you work with businesses outside Ireland, the UK and Gibraltar?', a: 'Our core markets are Ireland, the UK and Gibraltar. If you have income, a company or directors in another country as well, our international accounting service keeps the records consistent and works with your local advisers.' },
+  { q: 'How much do your services cost?', a: `Monthly packages start at ${proof.fromIE} in Ireland and ${proof.fromUK} in the UK. Every package has a published price and clear limits, and the fee is agreed in writing before work begins.` },
+  { q: 'Can you help if my Irish or UK business has overseas ties?', a: 'Yes. We handle the Irish or UK accounting and work with your local advisers where the business has overseas income, entities or directors.' },
   { q: 'How do I switch from my current accountant?', a: 'Tell us who they are and we handle the handover, including collecting your records and any professional clearance. There is no charge for switching.' },
 ];
 
@@ -45,7 +45,7 @@ export default function Page() {
           { name: 'Services', path: '/services' },
         ]}
         headline="Every accounting service, *one fixed fee*"
-        answer="Year-end accounts, tax returns, bookkeeping, payroll, advice, company formation and cross-border work for businesses in Ireland, the UK and Gibraltar. One named accountant looks after all of it, and the price is agreed before we start."
+        answer="Year-end accounts, tax returns, bookkeeping, payroll, advice, company formation and cross-border work for businesses in Ireland and the UK. One named accountant looks after all of it, and the price is agreed before we start."
         primary={{ href: '/packages', label: 'View packages' }}
         secondary={{ href: '/contact', label: 'Talk to an accountant' }}
         aside={<ServiceFinder services={services.map((s) => ({ slug: s.slug, name: s.name, card: s.card }))} from={from} />}

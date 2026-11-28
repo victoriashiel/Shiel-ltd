@@ -6,7 +6,7 @@ import { pageMeta, webPageLd } from '@/lib/seo';
 import { absolute } from '@/lib/site';
 
 const title = 'Accounting & Tax Guides | Shiel Accountants';
-const description = 'Plain-English guides to tax, deadlines, VAT, IR35, Making Tax Digital and company set-up in Ireland, the UK and Gibraltar, written by our accountants.';
+const description = 'Plain-English guides to tax, deadlines, VAT, IR35, Making Tax Digital and company set-up in Ireland and the UK, written by our accountants.';
 export const metadata = pageMeta({ title, description, path: '/guides', absoluteTitle: true });
 
 export default function Page() {
@@ -23,7 +23,7 @@ export default function Page() {
       <PageHero
         trail={[{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides' }]}
         headline="Plain-English *guides*"
-        answer="Short guides to the rates, deadlines and rules that come up most for business owners in Ireland, the UK and Gibraltar. Each answers the question first and links to the official sources."
+        answer="Short guides to the rates, deadlines and rules that come up most for business owners in Ireland and the UK. Each answers the question first and links to the official sources."
         primary={null}
       />
       <Section>

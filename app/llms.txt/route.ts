@@ -14,7 +14,7 @@ export function GET() {
     '',
     `> ${site.description}`,
     '',
-    `${site.name} (${site.legalName}) is a family-run accounting firm with ${proof.people} people across Europe and ${proof.accountants} client-facing accountants. Core markets are Ireland, the United Kingdom and Gibraltar; other jurisdictions are considered case by case. Every client has one named accountant reachable on WhatsApp with a one business day response target. Fees are fixed and published, switching from another accountant is free, and plans run monthly with 30 days' notice.`,
+    `${site.name} (${site.legalName}) is a family-run accounting firm with ${proof.people} people across Europe and ${proof.accountants} client-facing accountants. Accounting services cover Ireland and the United Kingdom. Every client has one named accountant reachable on WhatsApp with a one business day response target. Fees are fixed and published, switching from another accountant is free, and plans run monthly with 30 days' notice.`,
     '',
     '## Prices (per month unless stated)',
     ...countryKeys.map((c) => `- ${countryMeta[c].label}: ` + segmentKeys.map((s) => `${segmentMeta[s].label} from ${countryMeta[c].symbol}${fromPrice(c, s)}`).join('; ') + ` (${absolute(`/packages/${c}`)})`),

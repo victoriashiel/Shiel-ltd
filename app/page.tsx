@@ -12,8 +12,8 @@ import { tools } from '@/lib/routes';
 import { pageMeta, webPageLd } from '@/lib/seo';
 import { proof, site } from '@/lib/site';
 
-const title = 'Accountants for Ireland, the UK & Gibraltar | Shiel';
-const description = 'Fixed-fee accounting, tax, bookkeeping and payroll for companies and sole traders in Ireland, the UK and Gibraltar, from €79 or £49 a month. Named accountant.';
+const title = 'Accountants for Ireland & the UK | Shiel';
+const description = 'Fixed-fee accounting, tax, bookkeeping and payroll for companies and sole traders in Ireland and the UK, from €79 or £49 a month. Named accountant.';
 
 export const metadata = pageMeta({ title, description, path: '/', absoluteTitle: true });
 
@@ -98,7 +98,7 @@ export default function Home() {
           action={<ArrowLink href="/services">All services</ArrowLink>}
         />
         <ServiceExplorer
-          fromLabel={`Included in plans from ${proof.fromIE} a month in Ireland, ${proof.fromUK} in the UK and ${proof.fromGI} in Gibraltar.`}
+          fromLabel={`Included in plans from ${proof.fromIE} a month in Ireland and ${proof.fromUK} in the UK.`}
           services={services.map((s) => ({ slug: s.slug, name: s.name, short: s.short, icon: s.icon, card: s.card, scope: s.scope.slice(0, 4).map((x) => x.title) }))}
         />
       </Section>

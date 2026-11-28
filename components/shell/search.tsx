@@ -12,7 +12,7 @@ const load = () => (cache ??= fetch('/search.json').then((r) => r.json()).catch(
 
 const quick: Entry[] = [
   { title: 'Find my package', url: '/packages#finder', text: 'Three questions to your price', section: 'Popular' },
-  { title: 'Corporation tax calculator', url: '/tools/corporation-tax-calculator', text: 'Ireland, UK and Gibraltar', section: 'Popular' },
+  { title: 'Corporation tax calculator', url: '/tools/corporation-tax-calculator', text: 'Ireland and the UK', section: 'Popular' },
   { title: 'Filing deadline finder', url: '/tools/filing-deadlines', text: 'Dates from your year-end', section: 'Popular' },
   { title: 'Switching accountant', url: '/guides/how-to-switch-accountant', text: 'Free, handled for you', section: 'Popular' },
 ];
@@ -81,7 +81,7 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
               go(results[active].url);
             }
           }}
-          placeholder="Try “CT1”, “payroll” or “Gibraltar”"
+          placeholder="Try “CT1”, “payroll” or “VAT”"
           aria-label="Search the site"
           aria-controls="search-results"
           aria-activedescendant={results[active] ? `sr-${active}` : undefined}
