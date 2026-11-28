@@ -176,7 +176,7 @@ export const services: Service[] = [
       { title: 'Opening balances', text: 'Your last accounts or trial balance if you are switching to us.' },
     ],
     yourPart: ['Connect your bank once', 'Snap your receipts', 'Answer the monthly queries'],
-    guides: ['bookkeeping-handover-checklist', 'shopify-payout-reconciliation', 'making-tax-digital-income-tax', 'vat-registration-thresholds', 'eu-vat-one-stop-shop-oss'],
+    guides: ['bookkeeping-handover-checklist', 'small-business-month-end-bookkeeping-checklist', 'shopify-payout-reconciliation', 'making-tax-digital-income-tax', 'vat-registration-thresholds', 'eu-vat-one-stop-shop-oss'],
     audiences: ['sole-traders', 'ecommerce-sellers', 'limited-companies'],
   },
   {

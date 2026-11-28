@@ -1,14 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { AnimatePresence, m, useInView } from 'motion/react';
-import { ArrowRight, Check, ChevronDown, Info, Minus, Plus, Sparkles } from 'lucide-react';
-import { useRef, useState, useSyncExternalStore } from 'react';
+import { AnimatePresence, m } from 'motion/react';
+import { ArrowLeft, ArrowRight, Check, ChevronDown, Info, Minus, Plus, Sparkles } from 'lucide-react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { HourlyComparison } from '@/components/tools/hourly-comparison';
 import { AnimatedNumber } from '@/components/ui/animated-number';
 import { WhatsAppIcon } from '@/components/ui/primitives';
 import { Segmented } from '@/components/ui/segmented';
-import { whatsappLink } from '@/lib/site';
+import { site, whatsappLink } from '@/lib/site';
 
 export type BuilderPlan = { name: string; short: string; strap: string; price: number; oneOff: boolean; popular: boolean; features: string[]; details: string[]; limits: string; limitsLabel: string };
 export type BuilderData = {
@@ -51,6 +51,17 @@ const questions: Record<string, Question[]> = {
 };
 
 const noop = () => () => {};
+const stages = ['Plan', 'Add-ons', 'Review'] as const;
+const draftKey = 'shiel-quote-v1';
+type Draft = { country: string; segment: string; plan: string; counts: Record<string, number>; setup: boolean; requests: string[]; step: number };
+
+function readDraft(key: string): Partial<Draft> | null {
+  try {
+    const value = JSON.parse(localStorage.getItem(key) ?? 'null') as unknown;
+    return value && typeof value === 'object' ? value as Partial<Draft> : null;
+  } catch { return null; }
+}
+
 const popularIndex = (plans: BuilderPlan[]) => Math.max(0, plans.findIndex((p) => p.popular));
 
 // Country, how you trade, a plan and any extras, with a running monthly total.
@@ -61,6 +72,10 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
   const [counts, setCounts] = useState<Record<string, number>>({});
   const [setupOn, setSetupOn] = useState(false);
   const [requests, setRequests] = useState<string[]>([]);
+  const [step, setStep] = useState(0);
+  const [ready, setReady] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const stepTitle = useRef<HTMLHeadingElement>(null);
   // Links to /packages#finder arrive with the questions already open.
   const fromFinderLink = useSyncExternalStore(noop, () => window.location.hash === '#finder', () => false);
   const [helpToggle, setHelp] = useState<boolean | null>(null);
@@ -68,9 +83,7 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
   const [answers, setAnswers] = useState<(number | undefined)[]>([]);
   const [more, setMore] = useState(false);
   const [tip, setTip] = useState(false);
-  const summary = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLButtonElement | null)[]>([]);
-  const summaryVisible = useInView(summary, { amount: 0.3 });
 
   const c = data.countries.find((x) => x.key === country)!;
   const block = data.plans[country][seg];
@@ -101,6 +114,64 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
     'Please confirm the scope and price.',
   ].join('\n');
   const quoteHref = `/contact?${new URLSearchParams({ country, plan: plan.name, segment: seg, quote })}`;
+  const storageKey = syncUrl ? `${draftKey}:${initialCountry}:${initialSegment}` : draftKey;
+  const mailHref = `mailto:${site.email}?${new URLSearchParams({ subject: 'Accounting quote enquiry', body: `Hi Shiel, I’d like to discuss this estimate.\n\n${quote}` }).toString().replace(/\+/g, '%20')}`;
+
+  useEffect(() => {
+    let active = true;
+    queueMicrotask(() => {
+      if (!active) return;
+      const draft = readDraft(storageKey);
+      const dc = data.countries.find((item) => item.key === draft?.country)?.key;
+      const ds = data.segments.find((item) => item.key === draft?.segment)?.key;
+      if (dc && ds) {
+        const plans = data.plans[dc][ds].plans.filter((item) => !item.oneOff);
+        const restored = plans.findIndex((item) => item.name === draft?.plan);
+        setCountry(dc);
+        setSeg(ds);
+        setPick(restored >= 0 ? restored : popularIndex(plans));
+        setSetupOn(draft?.setup === true);
+        setRequests(Array.isArray(draft?.requests) ? data.otherWork[dc].filter((item) => draft.requests!.includes(item)) : []);
+        setCounts(Object.fromEntries(extras.map((extra) => {
+          const qty = draft?.counts?.[extra.id];
+          return [extra.id, typeof qty === 'number' && Number.isInteger(qty) ? Math.max(0, Math.min(extra.max, qty)) : 0];
+        })));
+        if (window.location.hash !== '#finder' && (draft?.step === 1 || draft?.step === 2)) setStep(draft.step);
+      }
+      setReady(true);
+    });
+    return () => { active = false; };
+  }, [data, extras, initialCountry, initialSegment, storageKey]);
+
+  useEffect(() => {
+    if (!ready) return;
+    const draft: Draft = { country, segment: seg, plan: plan.name, counts, setup: setupOn, requests, step };
+    queueMicrotask(() => {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(draft));
+        setSaved(true);
+      } catch { setSaved(false); }
+    });
+  }, [ready, country, seg, plan.name, counts, setupOn, requests, step, storageKey]);
+
+  const navigate = (next: number) => {
+    setStep(next);
+    requestAnimationFrame(() => {
+      stepTitle.current?.focus({ preventScroll: true });
+      stepTitle.current?.scrollIntoView({ block: 'start' });
+    });
+  };
+
+  const reset = () => {
+    choose(initialCountry, initialSegment);
+    setPick(popularIndex(data.plans[initialCountry][initialSegment].plans.filter((item) => !item.oneOff)));
+    setCounts({});
+    setSetupOn(false);
+    setRequests([]);
+    setAnswers([]);
+    navigate(0);
+  };
+
 
   const choose = (nc: string, ns: string) => {
     if (nc !== country || ns !== seg) setRequests([]);
@@ -111,7 +182,7 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
       setAnswers([]);
       setSetupOn(false);
     }
-    if (syncUrl) window.history.replaceState(null, '', `/packages/${nc}/${ns}`);
+
   };
 
   const answer = (qi: number, oi: number) => {
@@ -131,8 +202,18 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
   const bump = (id: string, by: number, max: number) => setCounts((s) => ({ ...s, [id]: Math.min(max, Math.max(0, (s[id] ?? 0) + by)) }));
 
   return (
-    <div id="finder" className="scroll-mt-24 lg:grid lg:grid-cols-[1fr_22rem] lg:items-start lg:gap-8">
-      <div className="min-w-0">
+    <div id="finder" className="mx-auto max-w-4xl scroll-mt-24">
+      <div className="mb-6 rounded-[var(--radius)] border border-line bg-surface p-3 sm:p-4">
+        <nav aria-label="Quote steps" className="grid grid-cols-3 gap-2">
+          {stages.map((label, index) => (
+            <button key={label} type="button" aria-current={step === index ? 'step' : undefined} onClick={() => navigate(index)} className={`min-h-11 rounded-xl px-2 text-sm font-semibold transition ${step === index ? 'bg-brand-pale text-brand-ink' : 'text-muted hover:bg-surface-2'}`}>
+              <span className="mr-1 tabular-nums" aria-hidden="true">{index + 1}.</span> {label}
+            </button>
+          ))}
+        </nav>
+      </div>
+      <h3 ref={stepTitle} tabIndex={-1} className="mb-5 scroll-mt-24 text-2xl outline-none sm:text-3xl">{['Choose your plan', 'Make it fit your business', 'Review your estimate'][step]}</h3>
+      <div hidden={step !== 0} className="min-w-0">
         {/* 1. Where and how */}
         <div className="grid gap-2 [&>*]:w-fit [&>*]:max-w-full">
           <Segmented label="Country" value={country} onChange={(v) => choose(v, seg)} options={data.countries.map((x) => ({ value: x.key, label: x.label }))} />
@@ -261,8 +342,9 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
           </m.div>
         </AnimatePresence>
 
-        {/* 3. Extras */}
-        <p className="mt-8 font-display font-semibold">Add anything extra</p>
+      </div>
+      <div hidden={step !== 1}>
+        <p className="text-muted">Add only what you need. You can continue with the package on its own.</p>
         <ul className="mt-3 divide-y divide-line rounded-[var(--radius)] border border-line bg-surface">
           {setup && (
             <li className="flex items-center gap-4 px-4 py-3.5 sm:px-5">
@@ -320,11 +402,12 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
             </ul>
           </div>
         </details>
-        <HourlyComparison key={country} currency={c.symbol} monthly={total} startingAt={fromTotal} />
+
       </div>
 
       {/* 4. Summary */}
-      <div ref={summary} className="band grain relative mt-8 overflow-hidden rounded-[1.75rem] p-6 shadow-lift lg:sticky lg:top-24 lg:mt-0">
+      <div hidden={step !== 2}>
+        <div className="band grain relative overflow-hidden rounded-[1.75rem] p-5 shadow-lift sm:p-7">
         <p className="text-sm text-on-band-muted">Your quote estimate</p>
         <p className="mt-1 font-display text-5xl font-bold tracking-tight text-white">
           {fromTotal && <span className="mr-1 text-lg font-medium text-on-band-muted">from</span>}
@@ -358,16 +441,17 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
           </AnimatePresence>
         </ul>
         {requests.length > 0 && <p className="mt-4 border-t border-white/10 pt-3 text-sm text-on-band-muted">To price separately: {requests.join(', ')}.</p>}
-        <Link href={quoteHref} className="btn btn-primary btn-block mt-6">
-          Continue with this quote
+        <a href={mailHref} className="btn btn-primary btn-block mt-6">
+          Send quote by email
           <span className="btn-icon" aria-hidden="true">
             <ArrowRight className="size-4" />
           </span>
-        </Link>
+        </a>
         <a href={whatsappLink(`Hi Shiel, I’d like to discuss this estimate.\n\n${quote}`)} target="_blank" rel="noopener" className="mt-3 inline-flex w-full items-center justify-center gap-2 text-sm font-semibold text-mint">
           <WhatsAppIcon className="size-4" />
           Send quote via WhatsApp
         </a>
+        <Link href={quoteHref} className="mt-3 block text-center text-sm font-semibold text-mint underline-offset-2 hover:underline">Add contact details before sending</Link>
         <p className="mt-5 text-xs text-on-band-muted">{c.note} Fixed in writing before we start. 30 days’ notice, no lock-in.</p>
         <p className="mt-2 text-xs text-on-band-muted">
           Bigger or more complex? Bespoke plans from {money(c.bespoke)} a month.{' '}
@@ -377,25 +461,33 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
         </p>
       </div>
 
-      {/* A running total that follows the visitor on phones until the full summary is in view. */}
-      <AnimatePresence>
-        {!summaryVisible && (
-          <m.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 20, opacity: 0 }} className="pointer-events-none sticky bottom-[5.6rem] z-30 mt-4 lg:hidden">
-            <div className="band pointer-events-auto flex items-center gap-3 rounded-full py-2 pr-2 pl-5 shadow-lift">
-              <span className="min-w-0 flex-1 truncate text-sm">
-                <span className="font-display text-lg font-bold text-white">
-                  {fromTotal ? 'from ' : ''}
-                  {money(total)}
-                </span>
-                <span className="text-on-band-muted"> / month · {plan.short}</span>
-              </span>
-              <button type="button" onClick={() => summary.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })} className="btn btn-primary btn-sm shrink-0">
-                Review quote
-              </button>
-            </div>
-          </m.div>
-        )}
-      </AnimatePresence>
+        <HourlyComparison key={country} currency={c.symbol} monthly={total} startingAt={fromTotal} setup={setupOn && setup ? setup.price : 0} />
+      </div>
+
+      <div className="sticky bottom-[5.6rem] z-30 mt-5 rounded-[var(--radius)] border border-white/10 bg-[#0b1718] p-3 text-white shadow-lift lg:bottom-4">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          {step > 0 && (
+            <button type="button" aria-label={`Back to ${stages[step - 1]}`} onClick={() => navigate(step - 1)} className="grid size-11 shrink-0 place-items-center rounded-full border border-white/25 hover:bg-white/10">
+              <ArrowLeft className="size-4" aria-hidden="true" />
+            </button>
+          )}
+          <div className="min-w-0 flex-1 px-1" aria-live="polite" aria-atomic="true">
+            <p className="font-display text-base font-bold sm:text-lg">{fromTotal ? 'From ' : ''}{money(total)} <span className="text-xs font-medium text-white/75">/ month</span></p>
+            {setupOn && setup && <p className="text-xs text-white/75">+ {money(setup.price)} one-off</p>}
+          </div>
+          {step < 2 ? (
+            <button type="button" onClick={() => navigate(step + 1)} className="btn btn-primary btn-sm min-h-11 shrink-0">
+              {step === 0 ? 'Choose add-ons' : 'Review quote'}<ArrowRight className="size-4" aria-hidden="true" />
+            </button>
+          ) : (
+            <a href={mailHref} className="btn btn-primary btn-sm min-h-11 shrink-0">Send quote<ArrowRight className="size-4" aria-hidden="true" /></a>
+          )}
+        </div>
+      </div>
+      <div className="mt-3 flex min-h-11 items-center justify-between gap-3 text-xs text-muted">
+        <p>{saved ? 'Draft saved on this device' : 'Your quote estimate'}</p>
+        <button type="button" onClick={reset} className="min-h-11 font-semibold underline underline-offset-4">Start over</button>
+      </div>
     </div>
   );
 }

@@ -79,6 +79,26 @@ export default function Page() {
         <Link href="/guides/how-to-switch-accountant" className="link-arrow mt-5 inline-flex">Read the accountant switching guide <span aria-hidden="true">→</span></Link>
       </Section>
 
+      <Section label="What we handle">
+        <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+          <SectionHead title="Who does *what*" lead="You should know what sits with us, what needs your input and what falls outside the engagement." />
+          <dl className="divide-y divide-line rounded-[var(--radius)] border border-line bg-surface px-5 sm:px-7">
+            <div className="py-5">
+              <dt className="font-display text-lg font-semibold">Your accountant</dt>
+              <dd className="mt-1 text-muted">Keeps track of the work in your agreed scope, asks for information when it’s needed and explains what you’re being asked to approve.</dd>
+            </div>
+            <div className="py-5">
+              <dt className="font-display text-lg font-semibold">You and your team</dt>
+              <dd className="mt-1 text-muted">Give us access to the right records, tell us when something material changes and review the figures before authorising filings.</dd>
+            </div>
+            <div className="py-5">
+              <dt className="font-display text-lg font-semibold">A local specialist, where needed</dt>
+              <dd className="mt-1 text-muted">If the business has a separate overseas obligation, we can discuss which records a local adviser needs and who will handle the work.</dd>
+            </div>
+          </dl>
+        </div>
+      </Section>
+
       <Section label="Team">
         <Link href="/about/team" className="card card-hover group flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:p-7">
           <span className="flex -space-x-3" aria-hidden="true">
