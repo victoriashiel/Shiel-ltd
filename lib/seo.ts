@@ -45,7 +45,7 @@ export function organizationLd() {
     priceRange: '€79–€449 / £49–£429 per month',
     currenciesAccepted: 'EUR, GBP',
     areaServed: site.areaServed.map((name) => ({ '@type': 'Country', name })),
-    knowsAbout: ['Corporation tax', 'Bookkeeping', 'Payroll', 'VAT', 'Company formation', 'Year-end accounts', 'Cross-border accounting', 'Irish tax', 'UK tax', 'Gibraltar tax'],
+    knowsAbout: ['Corporation tax', 'Bookkeeping', 'Payroll', 'VAT', 'Company formation', 'Year-end accounts', 'Cross-border accounting', 'Irish tax', 'UK tax'],
     contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', email: site.email, availableLanguage: ['English'], url: `${site.url}/contact` }],
     numberOfEmployees: { '@type': 'QuantitativeValue', value: proof.people },
     knowsLanguage: 'en',

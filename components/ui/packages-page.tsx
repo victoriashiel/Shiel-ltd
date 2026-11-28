@@ -55,12 +55,12 @@ export function PackagesPage({ country, segment, path, trail, headline, answer, 
         headline={headline}
         answer={answer}
         chips={['No lock-in', 'Free switching', 'Fee fixed in writing']}
-        primary={{ href: '#price', label: 'Build your price' }}
+        primary={{ href: '#price', label: 'Build your quote' }}
         secondary={{ href: whatsappLink('Hi Shiel, I have a question about your prices.'), label: 'Ask about pricing' }}
       />
 
-      <Section id="price" label="Build your price" className="scroll-mt-16">
-        <SectionHead title="Build your *price*" lead="Pick where you are and how you trade, choose a plan and add any extras. The total updates as you go." />
+      <Section id="price" label="Build your quote" className="scroll-mt-16">
+        <SectionHead title="Build your *quote*" lead="Choose a plan, add what you need and review your costs before you send the estimate." />
         <PriceBuilder data={explorerData()} extras={extras} initialCountry={c} initialSegment={s} syncUrl={!!segment || !!country} />
       </Section>
 
@@ -80,7 +80,9 @@ export function PackagesPage({ country, segment, path, trail, headline, answer, 
       <Section label="Other fees">
         <SectionHead title="Other *fees*" lead="One-off and occasional work, priced up front. Anything unusual is quoted before we start." />
         <AddOns country={c} />
-        {!country && <p className="mt-4 text-sm text-muted">Showing Irish fees. UK and Gibraltar use the same amounts in pounds.</p>}
+        <Link href="/guides/how-much-does-an-accountant-cost" className="link-arrow mt-5 inline-flex">Read the guide to comparing accounting fees <span aria-hidden="true">→</span></Link>
+        {(!segment || segment === 'ecommerce') && <Link href="/guides/ecommerce-accounting-quote-checklist" className="link-arrow mt-3 block">Compare quotes for an online shop <span aria-hidden="true">→</span></Link>}
+        {!country && <p className="mt-4 text-sm text-muted">Showing Irish fees. UK fees are shown in pounds on the UK pricing page.</p>}
       </Section>
 
       <Section tone="muted" label="Questions">
@@ -93,7 +95,7 @@ export function PackagesPage({ country, segment, path, trail, headline, answer, 
       {!segment && (
         <Section label="All price pages">
           <h2 className="text-2xl">Prices by country</h2>
-          <div className="mt-5 grid gap-5 md:grid-cols-3">
+          <div className="mt-5 grid gap-5 md:grid-cols-2">
             {(country ? [country] : countryKeys).map((ck) => (
               <div key={ck}>
                 <Link href={`/packages/${ck}`} className="font-display font-semibold hover:underline">

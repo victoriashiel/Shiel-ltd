@@ -3,13 +3,14 @@
 import { AnimatePresence, m } from 'motion/react';
 import { ArrowLeft, ArrowRight, Check, Copy, ShieldAlert } from 'lucide-react';
 import { useId, useState, useSyncExternalStore } from 'react';
-import { whatsappLink } from '@/lib/site';
+import { site, whatsappLink } from '@/lib/site';
 import { WhatsAppIcon } from '@/components/ui/primitives';
 
 const topics = ['Tax and compliance', 'Bookkeeping and payroll', 'Advisory and growth', 'International accounting', 'Packages and pricing', 'Switching accountant', 'Company formation', 'Existing client', 'Something else'];
-const countries = ['Ireland', 'United Kingdom', 'Gibraltar', 'More than one', 'Somewhere else'];
+const countries = ['Ireland', 'United Kingdom', 'Ireland and the UK'];
 const kinds = ['Limited company', 'Sole trader', 'Contractor', 'Online seller', 'Not set up yet'];
-const countryLabel: Record<string, string> = { ireland: 'Ireland', 'united-kingdom': 'United Kingdom', gibraltar: 'Gibraltar' };
+const kindLabel: Record<string, string> = { 'limited-company': 'Limited company', 'sole-trader': 'Sole trader', contractor: 'Contractor', ecommerce: 'Online seller' };
+const countryLabel: Record<string, string> = { ireland: 'Ireland', 'united-kingdom': 'United Kingdom' };
 
 const noop = () => () => {};
 const readQuery = () => window.location.search;
@@ -20,9 +21,12 @@ export function Enquiry() {
   const query = useSyncExternalStore(noop, readQuery, () => '');
   const params = new URLSearchParams(query);
   const plan = params.get('plan');
+  const presetKind = kindLabel[params.get('segment') ?? ''] ?? '';
   const presetCountry = countryLabel[params.get('country') ?? ''] ?? '';
+  const quote = plan && presetKind && presetCountry ? params.get('quote')?.slice(0, 2000) : null;
 
-  const [step, setStep] = useState(0);
+  const [selectedStep, setStep] = useState<number | null>(null);
+  const step = selectedStep ?? (quote ? 2 : 0);
   const [dir, setDir] = useState(1);
   const [form, setForm] = useState<Form>({ topic: '', country: '', kind: '', deadline: '', name: '', email: '', phone: '', business: '', message: '' });
   const [touched, setTouched] = useState(false);
@@ -30,13 +34,13 @@ export function Enquiry() {
   const ids = { name: useId(), email: useId(), phone: useId(), business: useId(), message: useId(), deadline: useId() };
 
   // A plan chosen on the packages page prefills the first two steps.
-  const f: Form = { ...form, topic: form.topic || (plan ? 'Packages and pricing' : ''), country: form.country || presetCountry };
+  const f: Form = { ...form, topic: form.topic || (plan ? 'Packages and pricing' : ''), country: form.country || presetCountry, kind: form.kind || presetKind };
   const set = (k: keyof Form, v: string) => setForm((s) => ({ ...s, [k]: v }));
 
   const errors = {
     name: f.name.trim().length < 2 ? 'Please tell us your name.' : '',
     email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim()) ? '' : 'Please enter an email address we can reply to.',
-    message: f.message.trim().length < 15 ? 'A sentence or two about what you need helps us reply properly.' : '',
+    message: !quote && f.message.trim().length < 15 ? 'A sentence or two about what you need helps us reply properly.' : '',
   };
   const valid = [!!f.topic, !!f.country && !!f.kind, !errors.name && !errors.email && !errors.message];
 
@@ -47,6 +51,7 @@ export function Enquiry() {
     `Where: ${f.country} · ${f.kind}`,
     f.deadline ? `Deadline in view: ${f.deadline}` : null,
     '',
+    quote ?? null,
     f.message.trim(),
     '',
     `Email: ${f.email.trim()}${f.phone ? ` · Phone: ${f.phone}` : ''}`,
@@ -117,7 +122,7 @@ export function Enquiry() {
           <p className="font-display text-sm font-semibold text-muted">
             Step {Math.min(step + 1, 4)} of 4
           </p>
-          {plan && <p className="rounded-full bg-clay-soft px-3 py-1 text-xs font-semibold text-clay-ink">{plan}</p>}
+          {plan && !quote && <p className="rounded-full bg-clay-soft px-3 py-1 text-xs font-semibold text-clay-ink">{plan}</p>}
         </div>
         <div className="mt-3 grid grid-cols-4 gap-1.5" aria-hidden="true">
           {[0, 1, 2, 3].map((i) => (
@@ -129,6 +134,7 @@ export function Enquiry() {
         <h2 className="mt-5 text-2xl sm:text-3xl" aria-live="polite">
           {titles[step]}
         </h2>
+        {quote && <details className="mt-4 w-full rounded-2xl border border-line bg-surface p-4"><summary className="cursor-pointer font-semibold">Your quote estimate</summary><p className="mt-2 whitespace-pre-line break-words text-sm text-muted">{quote}</p></details>}
       </div>
 
       <form
@@ -170,7 +176,7 @@ export function Enquiry() {
                 </div>
                 <div>
                   <label htmlFor={ids.message} className="mb-1.5 block font-semibold">
-                    How can we help?
+                    How can we help? {quote && <span className="font-normal text-muted">(optional)</span>}
                   </label>
                   <textarea
                     id={ids.message}
@@ -199,6 +205,9 @@ export function Enquiry() {
                     <WhatsAppIcon className="size-5" />
                     Send on WhatsApp
                   </a>
+                  <a href={`mailto:${site.email}?subject=${encodeURIComponent(quote ? 'Accounting quote enquiry' : 'Accounting enquiry')}&body=${encodeURIComponent(text)}`} className="btn btn-secondary btn-block">
+                    Send by email
+                  </a>
                   <button
                     type="button"
                     className="btn btn-secondary btn-block"
@@ -214,7 +223,7 @@ export function Enquiry() {
                   </button>
                 </div>
                 <p className="text-sm text-muted" aria-live="polite">
-                  WhatsApp opens with your message ready to send. Your named accountant replies within one business day.
+                  Your message opens in WhatsApp or your email app, ready for you to send.
                 </p>
               </>
             )}

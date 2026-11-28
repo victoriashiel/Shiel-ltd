@@ -8,7 +8,7 @@ import { pageMeta, webPageLd } from '@/lib/seo';
 import { absolute } from '@/lib/site';
 
 const title = 'Free Accounting Tools: Tax, Deadlines & VAT | Shiel';
-const description = 'Free calculators for corporation tax, company filing deadlines and VAT registration thresholds in Ireland, the UK and Gibraltar, with the workings shown.';
+const description = 'Free calculators for corporation tax, company filing deadlines and VAT registration thresholds in Ireland and the UK, with the workings shown.';
 export const metadata = pageMeta({ title, description, path: '/tools', absoluteTitle: true });
 
 // Each tool, phrased as the question a visitor arrives with.
@@ -32,7 +32,7 @@ export default function Page() {
       <PageHero
         trail={[{ name: 'Home', path: '/' }, { name: 'Tools', path: '/tools' }]}
         headline="Free tools, *instant answers*"
-        answer="Corporation tax, filing deadlines and VAT registration for Ireland, the UK and Gibraltar. Each one shows its workings and links to the official source."
+        answer="Corporation tax, filing deadlines and VAT registration for Ireland and the UK. Each one shows its workings and links to the official source."
         primary={null}
         aside={
           <div className="min-w-0 rounded-[1.75rem] border border-white/12 bg-white/[0.06] p-4 shadow-2xl backdrop-blur-xl sm:p-5">

@@ -9,7 +9,7 @@ import { pageMeta, webPageLd } from '@/lib/seo';
 import { whatsappLink } from '@/lib/site';
 
 const title = 'Who We Help | Shiel Accountants';
-const description = 'Accounting for limited companies, sole traders, contractors, e-commerce sellers, non-resident directors and start-ups in Ireland, the UK and Gibraltar.';
+const description = 'Accounting for limited companies, sole traders, contractors, e-commerce sellers, non-resident directors and start-ups in Ireland and the UK.';
 export const metadata = pageMeta({ title, description, path: '/who-we-help', absoluteTitle: true });
 
 const ie = countryMeta.ireland.symbol;
@@ -18,7 +18,7 @@ const uk = countryMeta['united-kingdom'].symbol;
 const faqs = [
   { q: 'What if my business fits more than one of these?', a: 'That is common, for example a contractor who also sells online, or a director who has moved abroad. Your accountant looks at the whole picture and recommends one plan, with anything extra priced in writing.' },
   { q: 'What if I am not on the list?', a: 'Send a short message about how the business runs. If we are not the right fit we will say so, and if we are, you get a fixed quote within 24 hours.' },
-  { q: 'Do you work outside Ireland, the UK and Gibraltar?', a: 'Our clients are registered in Ireland, the UK or Gibraltar, but many of them live, sell or work elsewhere. We coordinate with advisers in other countries where that is needed.' },
+  { q: 'Do you work outside Ireland and the UK?', a: 'Our clients are registered in Ireland or the UK, but many of them live, sell or work elsewhere. We coordinate with advisers in other countries where that is needed.' },
   { q: 'Can I change plan as the business changes?', a: 'Yes. Plans move with you, from pre-trade to trading, sole trader to limited company, or one sales channel to several. We tell you when a change would make sense.' },
 ];
 
@@ -39,7 +39,7 @@ export default function Page() {
           { name: 'Who we help', path: '/who-we-help' },
         ]}
         headline="Accountants for *the way you work*"
-        answer="Limited companies, sole traders, contractors, online sellers, directors living abroad and new companies in Ireland, the UK and Gibraltar. Pick the one closest to you to see what we handle and what it costs."
+        answer="Limited companies, sole traders, contractors, online sellers, directors living abroad and new companies in Ireland and the UK. Pick the one closest to you to see what we handle and what it costs."
         primary={null}
         aside={
           <AudiencePicker

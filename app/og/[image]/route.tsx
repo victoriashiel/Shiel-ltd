@@ -44,7 +44,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ image: str
           ))}
         </div>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 26, fontWeight: 600, color: '#a9bbb8' }}>
-          <span>shiel.ltd · Ireland · United Kingdom · Gibraltar</span>
+          <span>shiel.ltd · Ireland · United Kingdom</span>
           <span style={{ display: 'flex', background: '#d4a24c', color: '#0b1718', borderRadius: 999, padding: '12px 28px' }}>Named accountant · Fixed fees</span>
         </div>
       </div>
