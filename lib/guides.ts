@@ -1,3 +1,4 @@
+import { operationalGuides } from './operational-guides';
 import { sources, type FAQ, type Source } from './content';
 import { countryMeta, fromPrice, setupPlan, type CountryKey } from './packages';
 
@@ -24,8 +25,8 @@ export type Guide = {
   readMinutes: number;
   topic: string;
   // Team slugs: who wrote the guide and who reviewed it.
-  author: string;
-  reviewer: string;
+  author?: string;
+  reviewer?: string;
   tool?: { href: string; label: string };
   body: Block[];
   faqs: FAQ[];
@@ -321,6 +322,8 @@ export const guides: Guide[] = [
       { type: 'h2', id: 'included', text: 'What a fixed fee should include' },
       { type: 'p', text: 'Compare like with like. A low headline price that leaves out the company tax return, the registry filing or the director’s own return will cost more by the end of the year. Ask for the scope in writing, with any limits, before you sign.' },
       { type: 'ul', items: ['Bookkeeping from your bank feeds', 'Year-end accounts and the company tax return', 'The annual registry filing', 'The director’s personal return', 'VAT returns where you are registered', 'A named person to ask, with a response time'] },
+      { type: 'h2', id: 'hourly-vs-fixed', text: 'How to compare hourly and fixed fees' },
+      { type: 'p', text: 'Ask for an hourly rate and estimated hours for the full year, including year-end. For example, 24 hours of routine work and six hours at year-end at €75 per hour would cost €2,250 before VAT. A €170 monthly package would cost €2,040 over the same year, before any setup, software or work outside the scope. These rates are illustrations. Use your own quotes and compare the same work and tax treatment.' },
       { type: 'h2', id: 'oneoff', text: 'One-off costs' },
       { type: 'p', text: `Switching to us is free. New businesses can add a one-off setup, for example ${setup('ireland', 'sole-trader')} for a new Irish sole trader or ${setup('united-kingdom', 'contractor')} for a new UK contractor company, and records that have fallen behind are quoted before any catch-up work starts.` },
     ],
@@ -461,6 +464,7 @@ export const guides: Guide[] = [
     ],
     sources: [sources.ukIDV, sources.ukIDVRollout, sources.ukCS],
   },
+  ...operationalGuides,
 ];
 
 export const guideBySlug = Object.fromEntries(guides.map((g) => [g.slug, g]));

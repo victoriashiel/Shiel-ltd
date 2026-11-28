@@ -1,9 +1,9 @@
 import Link from 'next/link';
-import { ArrowRight, MessageCircle, Receipt, Repeat, UserRound } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { CountUp } from '@/components/tools/count-up';
 import { ClientPanel, PageHero } from '@/components/ui/hero';
 import { JsonLd, Section, SectionHead } from '@/components/ui/primitives';
-import { promises, team } from '@/lib/content';
+import { team } from '@/lib/content';
 import { pageMeta, orgId, webPageLd } from '@/lib/seo';
 import { proof, site } from '@/lib/site';
 
@@ -18,14 +18,11 @@ const stats = [
   { value: 3, label: 'countries we file in' },
 ];
 
-const chapters = [
-  { h: 'Why we started', p: 'Small companies were stuck between big firms they could not afford and online packages with nobody to call. We set out to offer qualified accountants who know each client, at a fair, fixed price.' },
-  { h: 'A family business', p: 'Shiel is our family name. The family runs the firm behind the scenes, and five client-facing accountants work with you all year.' },
-  { h: 'Where we work', p: `${proof.people} of us across Europe, looking after companies in Ireland, the UK and Gibraltar, and clients further afield.` },
-  { h: 'How we work', p: 'One named accountant, every deadline tracked, plain explanations and the fee agreed before any work starts.' },
+const handover = [
+  { title: 'We start with how your business runs', text: 'Tell us where the business is registered, what you sell and how you get paid. A contractor billing one client has a different workload from an online shop receiving payouts from several platforms. We use that conversation to agree the scope, the information we’ll need and the fee.' },
+  { title: 'We agree where to pick up', text: 'If you already have an accountant, we agree a handover date and check which work is still open. We’ll ask about recent filings, bookkeeping software and upcoming deadlines. If you’re starting from scratch, we’ll work out what needs setting up first and which records you should keep from day one.' },
+  { title: 'You know what we need and when', text: 'Your named accountant is your point of contact for records, questions and approvals. If a payroll change or a new sales channel affects the agreed work, we’ll talk through what changes and confirm any extra fee before work starts.' },
 ];
-
-const promiseIcons = [UserRound, Receipt, Repeat, MessageCircle];
 
 export default function Page() {
   const pictured = team.filter((t) => t.photo);
@@ -58,33 +55,28 @@ export default function Page() {
         }
       />
 
-      <Section label="Our story">
-        <SectionHead title="Our *story*" />
-        <ol className="rail lg:mx-0 lg:grid lg:grid-flow-row lg:grid-cols-4 lg:overflow-visible lg:px-0" role="region" aria-label="Our story, swipe for more" tabIndex={0}>
-          {chapters.map((c, i) => (
-            <li key={c.h} className="card flex w-[78vw] max-w-xs shrink-0 flex-col p-5 lg:w-auto lg:max-w-none">
-              <span className="font-display text-3xl font-extrabold text-brand-bright/50 tabular-nums">0{i + 1}</span>
-              <h2 className="mt-3 text-xl">{c.h}</h2>
-              <p className="mt-2 text-muted">{c.p}</p>
+      <Section id="our-story" label="Our story">
+        <div className="grid gap-5 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+          <SectionHead title="Why we built *Shiel*" />
+          <div className="grid gap-4 text-lg text-muted">
+            <p>Shiel is our family name. We built the firm for owners who wanted to know who was doing their accounts, what the work covered and what they would pay for it. Those questions are easy to answer when the accountant knows how the business actually works.</p>
+            <p>Our team works across Europe, with accounting services in Ireland, the UK and Gibraltar. Some clients trade locally. Others live overseas, sell through several platforms or have a company in one country and customers in another. That first conversation helps us identify what we can take on and where you may need a local specialist.</p>
+            <p>Day to day, that might mean explaining why a Shopify payout is smaller than the day’s sales, checking which records are missing before year-end, or helping a director understand what they need to approve. We explain what we need and why, so the next step is clear.</p>
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="muted" label="Working together">
+        <SectionHead title="What happens when you *work with us*" />
+        <ol className="grid gap-4 md:grid-cols-3">
+          {handover.map((step) => (
+            <li key={step.title} className="card p-5 sm:p-6">
+              <h3 className="text-lg">{step.title}</h3>
+              <p className="mt-2 text-muted">{step.text}</p>
             </li>
           ))}
         </ol>
-      </Section>
-
-      <Section tone="muted" label="Our promises">
-        <SectionHead title="What you can *count on*" />
-        <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {promises.map((p, i) => {
-            const Icon = promiseIcons[i];
-            return (
-              <li key={p.title} className="reveal card p-4 sm:p-6">
-                <Icon className="size-6 text-brand-bright" aria-hidden="true" />
-                <h3 className="mt-3 text-lg">{p.title}</h3>
-                <p className="mt-1 text-sm text-muted sm:text-base">{p.text}</p>
-              </li>
-            );
-          })}
-        </ul>
+        <Link href="/guides/how-to-switch-accountant" className="link-arrow mt-5 inline-flex">Read the accountant switching guide <span aria-hidden="true">→</span></Link>
       </Section>
 
       <Section label="Team">

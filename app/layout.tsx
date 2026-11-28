@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
-import { Figtree, Instrument_Serif, Schibsted_Grotesk } from 'next/font/google';
+import { Figtree, Instrument_Serif } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { Shell } from '@/components/shell/shell';
 import { Footer } from '@/components/shell/footer';
@@ -7,7 +8,16 @@ import { JsonLd } from '@/components/ui/primitives';
 import { INDEXABLE, site } from '@/lib/site';
 import { organizationLd, websiteLd } from '@/lib/seo';
 
-const display = Schibsted_Grotesk({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--font-schibsted', display: 'swap' });
+const display = localFont({
+  src: [
+    { path: '../node_modules/@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-500-normal.woff2', weight: '500' },
+    { path: '../node_modules/@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-600-normal.woff2', weight: '600' },
+    { path: '../node_modules/@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-700-normal.woff2', weight: '700' },
+    { path: '../node_modules/@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-800-normal.woff2', weight: '800' },
+  ],
+  variable: '--font-schibsted',
+  display: 'swap',
+});
 const body = Figtree({ subsets: ['latin'], variable: '--font-figtree', display: 'swap' });
 const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: 'italic', variable: '--font-instrument', display: 'swap' });
 

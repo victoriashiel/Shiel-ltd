@@ -155,5 +155,10 @@ export function explorerData() {
     ),
     core: companyCore as Record<string, string[]>,
     definition: transactionDefinition,
+    otherWork: Object.fromEntries(countryKeys.map((c) => [
+      c,
+      addOns(c).slice(1).flatMap((group) => group.items.map(([label]) => label))
+        .filter((label) => label !== 'Extra employee on payroll'),
+    ])),
   };
 }

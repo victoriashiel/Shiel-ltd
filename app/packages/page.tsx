@@ -13,7 +13,7 @@ export default function Page() {
       description={description}
       trail={[{ name: 'Home', path: '/' }, { name: 'Packages', path: '/packages' }]}
       headline="Accounting packages, *from €79 a month*"
-      answer="Plans start at €79 a month in Ireland, £49 in the UK and £69 in Gibraltar. Build your price below and see exactly what you would pay before you speak to anyone."
+      answer="Plans start at €79 a month in Ireland, £49 in the UK and £69 in Gibraltar. Build an itemised estimate below and send it to us when you’re ready to confirm the fee."
     />
   );
 }

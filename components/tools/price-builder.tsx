@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { AnimatePresence, m, useInView } from 'motion/react';
 import { ArrowRight, Check, ChevronDown, Info, Minus, Plus, Sparkles } from 'lucide-react';
 import { useRef, useState, useSyncExternalStore } from 'react';
+import { HourlyComparison } from '@/components/tools/hourly-comparison';
 import { AnimatedNumber } from '@/components/ui/animated-number';
 import { WhatsAppIcon } from '@/components/ui/primitives';
 import { Segmented } from '@/components/ui/segmented';
@@ -16,6 +17,7 @@ export type BuilderData = {
   plans: Record<string, Record<string, { intro: string; plans: BuilderPlan[] }>>;
   core: Record<string, string[]>;
   definition: string;
+  otherWork: Record<string, string[]>;
 };
 type Extra = { id: string; label: string; unit: string; price: number; from?: boolean; max: number; segments?: string[] };
 type Question = { text: string; options: { label: string; tier: number }[] };
@@ -58,6 +60,7 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
   const [pick, setPick] = useState(() => popularIndex(data.plans[initialCountry][initialSegment].plans.filter((p) => !p.oneOff)));
   const [counts, setCounts] = useState<Record<string, number>>({});
   const [setupOn, setSetupOn] = useState(false);
+  const [requests, setRequests] = useState<string[]>([]);
   // Links to /packages#finder arrive with the questions already open.
   const fromFinderLink = useSyncExternalStore(noop, () => window.location.hash === '#finder', () => false);
   const [helpToggle, setHelp] = useState<boolean | null>(null);
@@ -86,9 +89,21 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
   const lines = available.filter((x) => (counts[x.id] ?? 0) > 0).map((x) => ({ ...x, qty: counts[x.id], total: counts[x.id] * x.price }));
   const total = plan.price + lines.reduce((sum, l) => sum + l.total, 0);
   const fromTotal = lines.some((l) => l.from);
-  const planLabel = [plan.name, ...lines.map((l) => `${l.qty} × ${l.label.toLowerCase()}`), ...(setupOn && setup ? [setup.name] : [])].join(' + ');
+  const money = (n: number) => `${c.symbol}${n.toLocaleString('en-IE')}`;
+  const quote = [
+    `Accounting estimate for ${c.label} · ${data.segments.find((s) => s.key === seg)?.label}`,
+    `${plan.name}: ${money(plan.price)}/month`,
+    ...lines.map((l) => `${l.qty} × ${l.label}: ${l.from ? 'from ' : ''}${money(l.total)}/month`),
+    `Monthly total: ${fromTotal ? 'from ' : ''}${money(total)}`,
+    ...(setupOn && setup ? [`${setup.name}: ${money(setup.price)} one-off`] : []),
+    ...(requests.length ? [`Also quote separately: ${requests.join(', ')}`] : []),
+    c.note,
+    'Please confirm the scope and price.',
+  ].join('\n');
+  const quoteHref = `/contact?${new URLSearchParams({ country, plan: plan.name, segment: seg, quote })}`;
 
   const choose = (nc: string, ns: string) => {
+    if (nc !== country || ns !== seg) setRequests([]);
     setCountry(nc);
     setSeg(ns);
     if (ns !== seg) {
@@ -114,7 +129,6 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
   };
 
   const bump = (id: string, by: number, max: number) => setCounts((s) => ({ ...s, [id]: Math.min(max, Math.max(0, (s[id] ?? 0) + by)) }));
-  const money = (n: number) => `${c.symbol}${n.toLocaleString('en-IE')}`;
 
   return (
     <div id="finder" className="scroll-mt-24 lg:grid lg:grid-cols-[1fr_22rem] lg:items-start lg:gap-8">
@@ -273,13 +287,13 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
                   </span>
                 </span>
                 <span className="flex shrink-0 items-center gap-1 rounded-full border border-line bg-bg p-1">
-                  <button type="button" onClick={() => bump(x.id, -1, x.max)} disabled={n === 0} aria-label={`Remove one: ${x.label}`} className="grid size-8 place-items-center rounded-full transition hover:bg-surface-2 active:scale-90 disabled:opacity-30">
+                  <button type="button" onClick={() => bump(x.id, -1, x.max)} disabled={n === 0} aria-label={`Remove one: ${x.label}`} className="grid size-11 place-items-center rounded-full transition hover:bg-surface-2 active:scale-90 disabled:opacity-30">
                     <Minus className="size-4" aria-hidden="true" />
                   </button>
                   <span className="w-6 text-center font-display font-semibold tabular-nums" aria-live="polite">
                     {n}
                   </span>
-                  <button type="button" onClick={() => bump(x.id, 1, x.max)} disabled={n === x.max} aria-label={`Add one: ${x.label}`} className="grid size-8 place-items-center rounded-full transition hover:bg-surface-2 active:scale-90 disabled:opacity-30">
+                  <button type="button" onClick={() => bump(x.id, 1, x.max)} disabled={n === x.max} aria-label={`Add one: ${x.label}`} className="grid size-11 place-items-center rounded-full transition hover:bg-surface-2 active:scale-90 disabled:opacity-30">
                     <Plus className="size-4" aria-hidden="true" />
                   </button>
                 </span>
@@ -287,11 +301,31 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
             );
           })}
         </ul>
+        <details className="acc mt-3 rounded-[var(--radius)] border border-line bg-surface">
+          <summary className="cursor-pointer px-4 py-4 font-display font-semibold sm:px-5">Request other work{requests.length > 0 && ` (${requests.length} selected)`}</summary>
+          <div className="border-t border-line px-4 py-3 sm:px-5">
+            <p className="mb-2 text-sm text-muted">These requests go with your estimate for separate pricing.</p>
+            <ul className="grid sm:grid-cols-2">
+              {data.otherWork[country].map((item) => (
+                <li key={item}>
+                  <label className="flex min-h-11 cursor-pointer items-center gap-3 py-2 text-sm">
+                    <input type="checkbox" className="size-4 shrink-0 accent-current" checked={requests.includes(item)} onChange={(event) => {
+                      const checked = event.currentTarget.checked;
+                      setRequests((current) => checked ? [...current, item] : current.filter((name) => name !== item));
+                    }} />
+                    {item}
+                  </label>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
+        <HourlyComparison key={country} currency={c.symbol} monthly={total} startingAt={fromTotal} />
       </div>
 
       {/* 4. Summary */}
       <div ref={summary} className="band grain relative mt-8 overflow-hidden rounded-[1.75rem] p-6 shadow-lift lg:sticky lg:top-24 lg:mt-0">
-        <p className="text-sm text-on-band-muted">Your price</p>
+        <p className="text-sm text-on-band-muted">Your quote estimate</p>
         <p className="mt-1 font-display text-5xl font-bold tracking-tight text-white">
           {fromTotal && <span className="mr-1 text-lg font-medium text-on-band-muted">from</span>}
           {c.symbol}
@@ -323,15 +357,16 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
             )}
           </AnimatePresence>
         </ul>
-        <Link href={enquiryHref(country, planLabel)} className="btn btn-primary btn-block mt-6">
-          Get started
+        {requests.length > 0 && <p className="mt-4 border-t border-white/10 pt-3 text-sm text-on-band-muted">To price separately: {requests.join(', ')}.</p>}
+        <Link href={quoteHref} className="btn btn-primary btn-block mt-6">
+          Continue with this quote
           <span className="btn-icon" aria-hidden="true">
             <ArrowRight className="size-4" />
           </span>
         </Link>
-        <a href={whatsappLink(`Hi Shiel, I’m interested in ${planLabel} in ${c.label}.`)} target="_blank" rel="noopener" className="mt-3 inline-flex w-full items-center justify-center gap-2 text-sm font-semibold text-mint">
+        <a href={whatsappLink(`Hi Shiel, I’d like to discuss this estimate.\n\n${quote}`)} target="_blank" rel="noopener" className="mt-3 inline-flex w-full items-center justify-center gap-2 text-sm font-semibold text-mint">
           <WhatsAppIcon className="size-4" />
-          Ask about this plan on WhatsApp
+          Send quote via WhatsApp
         </a>
         <p className="mt-5 text-xs text-on-band-muted">{c.note} Fixed in writing before we start. 30 days’ notice, no lock-in.</p>
         <p className="mt-2 text-xs text-on-band-muted">
@@ -355,7 +390,7 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
                 <span className="text-on-band-muted"> / month · {plan.short}</span>
               </span>
               <button type="button" onClick={() => summary.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })} className="btn btn-primary btn-sm shrink-0">
-                Review
+                Review quote
               </button>
             </div>
           </m.div>
