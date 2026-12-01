@@ -1,7 +1,7 @@
 {
  "privacy": {
   "title": "Privacy policy",
-  "updated": "25 September 2026",
+  "updated": "1 December 2026",
   "sections": [
    {
     "h": "Who we are",
@@ -19,6 +19,12 @@
     "h": "How we use it",
     "p": [
      "We use enquiry information to respond to you, understand the services you may need, manage our relationship with you and meet legal or professional obligations that apply to our work."
+    ]
+   },
+   {
+    "h": "Website analytics",
+    "p": [
+     "If you allow analytics cookies, we use Google Analytics 4 to measure how visitors find and use the website. Google receives information such as cookie identifiers, pages viewed, interactions, approximate location and browser or device details. Your consent is the legal basis for this processing. You can withdraw it through Cookie settings in the footer at any time. See our Cookie policy for details about the cookies and how long they last."
     ]
    },
    {
@@ -49,24 +55,24 @@
  },
  "cookies": {
   "title": "Cookie policy",
-  "updated": "22 September 2026",
+  "updated": "1 December 2026",
   "sections": [
    {
-    "h": "Current website setup",
+    "h": "Essential storage",
     "p": [
-     "The website is designed to operate without non-essential advertising or analytics cookies by default. Essential technical storage may still be used by the hosting platform where required for security, performance or delivery."
+     "We use a first-party cookie called shiel-analytics-consent to remember whether you allow or reject analytics. It lasts up to 180 days. Your browser may also store preferences such as your colour theme locally. Our hosting provider may use technical storage where needed for site security or delivery."
     ]
    },
    {
-    "h": "If analytics are added",
+    "h": "Optional analytics cookies",
     "p": [
-     "If non-essential analytics, advertising or similar technologies are introduced, this policy and the consent experience should be updated before those technologies are enabled for visitors where consent is legally required."
+     "If you select Allow analytics, we use Google Analytics 4 to measure visits, pages viewed, how visitors find the site and interactions with the site. The _ga cookie distinguishes browsers and _ga_JC2GPH8W3Y maintains session state. Both are set for up to 180 days. Analytics is off until you opt in."
     ]
    },
    {
-    "h": "Browser controls",
+    "h": "Changing your choice",
     "p": [
-     "You can use your browser settings to inspect, block or delete cookies and other site data. Blocking essential storage can affect how some websites function."
+     "Select Cookie settings on this page or in the footer to change your choice at any time. If you reject analytics after allowing it, we disable the analytics tag and remove these analytics cookies from this website. You can also clear cookies in your browser."
     ]
    }
   ]
@@ -115,6 +121,72 @@
     "h": "Contact",
     "p": [
      "Questions about these website terms can be sent through the contact form."
+    ]
+   }
+  ]
+ },
+ "engagement": {
+  "title": "Terms of engagement",
+  "updated": "1 December 2026",
+  "sections": [
+   {
+    "h": "Your agreement with us",
+    "p": [
+     "These general terms apply when your engagement letter or other written agreement with Shiel Ltd, trading as Shiel Accountants, incorporates them. Your engagement letter sets out the client, the services, the periods covered, fees and any service-specific conditions. If there is a conflict, the engagement letter takes precedence."
+    ]
+   },
+   {
+    "h": "Getting started",
+    "p": [
+     "We confirm when we can start after completing the applicable client acceptance checks. These may include verifying identity and beneficial ownership, understanding your business and, with your authority, contacting your previous accountant. We may need further information before we can start or continue work."
+    ]
+   },
+   {
+    "h": "Scope of work",
+    "p": [
+     "We perform the services agreed in writing with reasonable skill and care. We will agree any changes to the scope, fees and timing with you before taking on additional work. Acting as your agent with a tax authority requires your authorisation where applicable."
+    ]
+   },
+   {
+    "h": "Information, approvals and deadlines",
+    "p": [
+     "Please provide complete and accurate records, access and instructions in time for the agreed deadlines. Tell us promptly if your circumstances change or if you receive a notice relevant to our work. We will let you know if missing information or late approvals put an agreed deadline at risk. You remain responsible for your records, approving returns where required and paying taxes and other amounts due."
+    ]
+   },
+   {
+    "h": "Fees and billing",
+    "p": [
+     "The engagement letter or agreed quote sets out the fees, billing schedule, applicable VAT and any agreed third-party charges. Please tell us promptly if you have a question about an invoice. We will confirm scope or fee changes in writing before starting extra work."
+    ]
+   },
+   {
+    "h": "Confidentiality and personal data",
+    "p": [
+     "We handle client information confidentially and share it where necessary to provide the agreed services, where you authorise us to do so, or where law or applicable professional obligations require it. Our privacy policy explains how we handle personal data and how to contact us about it. Where a service requires specific data processing terms, we agree them as part of the engagement."
+    ]
+   },
+   {
+    "h": "Records and handover",
+    "p": [
+     "Please keep your own copies of records, returns and confirmations. We retain records in line with applicable legal and professional obligations. When an engagement ends, we will confirm the status of unfinished work and arrange the return or transfer of client records as appropriate."
+    ]
+   },
+   {
+    "h": "Use of our work",
+    "p": [
+     "Our work and advice are prepared for the client and the purpose set out in the engagement letter. Contact us before passing our work to someone who intends to rely on it for a different purpose. Mandatory legal rights and remedies continue to apply."
+    ]
+   },
+   {
+    "h": "Ending the engagement",
+    "p": [
+     "For ongoing services, either party may end the engagement by giving written notice as set out in the engagement letter. Mandatory rights and any applicable right to cancel continue to apply. If a legal or professional obligation prevents us from acting, we may need to stop earlier. On termination we will explain which work remains outstanding and confirm any fees due under the agreement."
+    ]
+   },
+   {
+    "h": "Questions and complaints",
+    "p": [
+     "Please email victoria@shiel.ltd and tell us what happened and how you would like us to help. We will review the matter and respond. Any applicable external complaint rights remain available."
     ]
    }
   ]

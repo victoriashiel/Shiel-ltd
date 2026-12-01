@@ -3,6 +3,7 @@ import { Figtree, Instrument_Serif } from 'next/font/google';
 import localFont from 'next/font/local';
 import './globals.css';
 import { Shell } from '@/components/shell/shell';
+import { CookieConsent } from '@/components/shell/cookie-consent';
 import { Footer } from '@/components/shell/footer';
 import { JsonLd } from '@/components/ui/primitives';
 import { INDEXABLE, site } from '@/lib/site';
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </main>
           <Footer />
+          <CookieConsent />
         </Shell>
       </body>
     </html>

@@ -27,6 +27,7 @@ export function allRoutes(): Route[] {
     { path: '/faq', title: 'Frequently Asked Questions', headline: 'Questions, *answered first*', description: 'Pricing, switching, scope and how we work.', section: 'FAQ', priority: 0.6 },
     { path: '/privacy', title: 'Privacy Policy', headline: 'Privacy policy', description: 'How we handle personal data.', section: 'Legal', priority: 0.2 },
     { path: '/cookies', title: 'Cookie Policy', headline: 'Cookie policy', description: 'How this website uses cookies.', section: 'Legal', priority: 0.2 },
+    { path: '/terms-of-engagement', title: 'Terms of Engagement', headline: 'Terms of engagement', description: 'General terms for Shiel Accountants clients.', section: 'Legal', priority: 0.2 },
     { path: '/terms', title: 'Terms of Use', headline: 'Terms of use', description: 'The terms for using this website.', section: 'Legal', priority: 0.2 },
   ];
   for (const s of services) r.push({ path: `/${s.slug}`, title: s.title, headline: s.promise, description: s.description, section: 'Services', priority: 0.85 });

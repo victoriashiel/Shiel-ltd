@@ -1,10 +1,11 @@
 import Link from 'next/link';
+import { CookieSettingsButton } from './cookie-consent';
 import { Mail } from 'lucide-react';
 import { site, whatsappLink } from '@/lib/site';
 import { Logo, WhatsAppIcon } from '@/components/ui/primitives';
 
 export function Footer() {
-  const col = (title: string, links: { href: string; label: string }[]) => (
+  const col = (title: string, links: { href: string; label: string }[], cookieSettings = false) => (
     <div>
       <h2 className="mb-4 font-display text-xs font-semibold tracking-[0.12em] text-on-band-muted uppercase">{title}</h2>
       <ul className="grid gap-2.5 text-[0.95rem] lg:whitespace-nowrap">
@@ -15,6 +16,7 @@ export function Footer() {
             </Link>
           </li>
         ))}
+        {cookieSettings && <li><CookieSettingsButton className="text-on-band/75 transition hover:text-on-band" /></li>}
       </ul>
     </div>
   );
@@ -45,10 +47,11 @@ export function Footer() {
             {col('Resources', [
               { href: '/guides', label: 'Guides' },
               { href: '/faq', label: 'FAQ' },
-              { href: '/terms', label: 'Terms' },
+              { href: '/terms', label: 'Website terms' },
+              { href: '/terms-of-engagement', label: 'Terms of engagement' },
               { href: '/privacy', label: 'Privacy policy' },
               { href: '/cookies', label: 'Cookie policy' },
-            ])}
+            ], true)}
             {col('Company', [
               { href: '/about', label: 'Our story' },
               { href: '/about/team', label: 'Meet the team' },
