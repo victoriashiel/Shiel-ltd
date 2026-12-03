@@ -76,6 +76,9 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
   const [ready, setReady] = useState(false);
   const [saved, setSaved] = useState(false);
   const stepTitle = useRef<HTMLHeadingElement>(null);
+  const planRail = useRef<HTMLDivElement>(null);
+  const restoredKey = useRef<string | null>(null);
+  const interacted = useRef(false);
   // Links to /packages#finder arrive with the questions already open.
   const fromFinderLink = useSyncExternalStore(noop, () => window.location.hash === '#finder', () => false);
   const [helpToggle, setHelp] = useState<boolean | null>(null);
@@ -119,7 +122,9 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
   useEffect(() => {
     let active = true;
     queueMicrotask(() => {
-      if (!active) return;
+      if (!active || restoredKey.current === storageKey) return;
+      restoredKey.current = storageKey;
+      if (interacted.current) { setReady(true); return; }
       const draft = readDraft(storageKey);
       const dc = data.countries.find((item) => item.key === draft?.country)?.key;
       const ds = data.segments.find((item) => item.key === draft?.segment)?.key;
@@ -154,6 +159,7 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
   }, [ready, country, seg, plan.name, counts, setupOn, requests, step, storageKey]);
 
   const navigate = (next: number) => {
+    interacted.current = true;
     setStep(next);
     requestAnimationFrame(() => {
       stepTitle.current?.focus({ preventScroll: true });
@@ -173,6 +179,7 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
 
 
   const choose = (nc: string, ns: string) => {
+    interacted.current = true;
     if (nc !== country || ns !== seg) setRequests([]);
     setCountry(nc);
     setSeg(ns);
@@ -184,7 +191,19 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
 
   };
 
+  const selectPlan = (index: number, reveal = false) => {
+    interacted.current = true;
+    setPick(index);
+    const rail = planRail.current;
+    const card = rail?.children[index] as HTMLElement | undefined;
+    if (reveal && rail && card && rail.scrollWidth > rail.clientWidth) {
+      const left = card.getBoundingClientRect().left - rail.getBoundingClientRect().left + rail.scrollLeft;
+      rail.scrollTo({ left, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    }
+  };
+
   const answer = (qi: number, oi: number) => {
+    interacted.current = true;
     const next = [...answers];
     next[qi] = oi;
     setAnswers(next);
@@ -192,7 +211,7 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
     const t = qs.slice(1).map((q, i) => q.options[next[i + 1]!].tier);
     if (Math.max(...t) >= 9) return;
     const rec = seg === 'limited-company' && next[0] === 0 ? 0 : Math.min(Math.max(...t), monthly.length - 1);
-    setPick(rec);
+    selectPlan(rec, true);
     setSetupOn(!!setup && next[0]! < 2);
   };
 
@@ -257,7 +276,15 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
           )}
         </AnimatePresence>
 
-        <div role="radiogroup" aria-label="Plan" className="mt-3 grid w-full min-w-0 max-w-full grid-cols-1 gap-3 pb-3 pt-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-3 flex items-center justify-between gap-2 text-xs text-muted lg:hidden">
+          <span>Swipe to compare plans</span>
+          <div className="flex items-center gap-2">
+            <button type="button" aria-label="Previous plan" disabled={pick <= 0} onClick={() => selectPlan(Math.max(0, pick - 1), true)} className="grid size-11 place-items-center rounded-full border border-line bg-surface disabled:opacity-30"><ArrowLeft className="size-4" aria-hidden="true" /></button>
+            <span className="tabular-nums" aria-live="polite">{Math.min(pick, monthly.length - 1) + 1} / {monthly.length}</span>
+            <button type="button" aria-label="Next plan" disabled={pick >= monthly.length - 1} onClick={() => selectPlan(Math.min(monthly.length - 1, pick + 1), true)} className="grid size-11 place-items-center rounded-full border border-line bg-surface disabled:opacity-30"><ArrowRight className="size-4" aria-hidden="true" /></button>
+          </div>
+        </div>
+        <div role="radiogroup" aria-label="Plan" ref={planRail} className="mt-1 flex w-full min-w-0 max-w-full gap-3 overflow-x-auto overscroll-x-contain touch-auto snap-x snap-proximity motion-reduce:snap-none pb-3 pt-3 [-webkit-overflow-scrolling:touch] lg:mt-3 lg:grid lg:grid-cols-3 lg:overflow-visible">
           {monthly.map((p, i) => {
             const on = p === plan;
             return (
@@ -266,8 +293,8 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
                 type="button"
                 role="radio"
                 aria-checked={on}
-                onClick={() => setPick(i)}
-                className={`relative flex w-full min-w-0 flex-col rounded-[1.4rem] border p-4 text-left transition-colors duration-300 motion-safe:active:scale-[0.98] lg:w-auto ${
+                onClick={() => selectPlan(i, true)}
+                className={`relative flex w-[min(82%,18rem)] shrink-0 snap-start min-w-0 flex-col rounded-[1.4rem] border p-4 text-left transition-colors duration-300 motion-safe:active:scale-[0.98] lg:w-auto ${
                   on ? 'band border-transparent shadow-lift' : 'border-line bg-surface hover:border-line-strong'
                 }`}
               >
@@ -291,8 +318,7 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
         </div>
 
         {/* What the chosen plan includes */}
-        <AnimatePresence mode="wait" initial={false}>
-          <m.div key={plan.name + country} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }} className="mt-4 rounded-[var(--radius)] border border-line bg-surface p-5">
+        <div aria-live="polite" className="mt-4 rounded-[var(--radius)] border border-line bg-surface p-5">
             <ul className="grid gap-2 sm:grid-cols-2">
               {plan.features.map((f) => (
                 <li key={f} className="flex gap-2.5 text-[0.95rem]">
@@ -333,8 +359,7 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
                 </m.div>
               )}
             </AnimatePresence>
-          </m.div>
-        </AnimatePresence>
+        </div>
 
       </div>
       <div hidden={step !== 1}>
