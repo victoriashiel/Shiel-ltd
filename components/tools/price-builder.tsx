@@ -84,6 +84,7 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
   const [more, setMore] = useState(false);
   const [tip, setTip] = useState(false);
   const cards = useRef<(HTMLButtonElement | null)[]>([]);
+  const planRail = useRef<HTMLDivElement>(null);
 
   const c = data.countries.find((x) => x.key === country)!;
   const block = data.plans[country][seg];
@@ -195,14 +196,19 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
     const rec = seg === 'limited-company' && next[0] === 0 ? 0 : Math.min(Math.max(...t), monthly.length - 1);
     setPick(rec);
     // On phones the plans are a swipeable row, so bring the recommended one into view.
-    cards.current[rec]?.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+    const card = cards.current[rec];
+    const rail = planRail.current;
+    if (card && rail && rail.scrollWidth > rail.clientWidth) {
+      const left = card.getBoundingClientRect().left - rail.getBoundingClientRect().left + rail.scrollLeft;
+      rail.scrollTo({ left, behavior: 'smooth' });
+    }
     setSetupOn(!!setup && next[0]! < 2);
   };
 
   const bump = (id: string, by: number, max: number) => setCounts((s) => ({ ...s, [id]: Math.min(max, Math.max(0, (s[id] ?? 0) + by)) }));
 
   return (
-    <div id="finder" className="mx-auto max-w-4xl scroll-mt-24">
+    <div id="finder" className="mx-auto w-full min-w-0 max-w-4xl scroll-mt-24">
       <div className="mb-6 rounded-[var(--radius)] border border-line bg-surface p-3 sm:p-4">
         <nav aria-label="Quote steps" className="grid grid-cols-3 gap-2">
           {stages.map((label, index) => (
@@ -215,7 +221,7 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
       <h3 ref={stepTitle} tabIndex={-1} className="mb-5 scroll-mt-24 text-2xl outline-none sm:text-3xl">{['Choose your plan', 'Make it fit your business', 'Review your estimate'][step]}</h3>
       <div hidden={step !== 0} className="min-w-0">
         {/* 1. Where and how */}
-        <div className="grid gap-2 [&>*]:w-fit [&>*]:max-w-full">
+        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-2 [&>*]:min-w-0 [&>*]:w-fit [&>*]:max-w-full [&>*]:overscroll-x-contain">
           <Segmented label="Country" value={country} onChange={(v) => choose(v, seg)} options={data.countries.map((x) => ({ value: x.key, label: x.label }))} />
           <Segmented label="How you trade" size="sm" value={seg} onChange={(v) => choose(country, v)} options={data.segments.map((x) => ({ value: x.key, label: x.label }))} />
         </div>
@@ -260,7 +266,7 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
           )}
         </AnimatePresence>
 
-        <div role="radiogroup" aria-label="Plan" className="rail mt-3 pt-3 lg:mx-0 lg:grid lg:grid-flow-row lg:grid-cols-3 lg:overflow-visible lg:px-0">
+        <div role="radiogroup" aria-label="Plan" ref={planRail} className="mt-3 flex w-full min-w-0 max-w-full gap-3 overflow-x-auto overscroll-x-contain snap-x snap-mandatory pb-3 pt-3 [scrollbar-width:none] lg:grid lg:grid-cols-3 lg:overflow-visible">
           {monthly.map((p, i) => {
             const on = p === plan;
             return (
@@ -273,7 +279,7 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
                 role="radio"
                 aria-checked={on}
                 onClick={() => setPick(i)}
-                className={`relative flex w-[62vw] max-w-[15rem] shrink-0 flex-col rounded-[1.4rem] border p-4 text-left transition-colors duration-300 active:scale-[0.98] lg:w-auto lg:max-w-none ${
+                className={`relative flex w-[min(78%,18rem)] min-w-0 shrink-0 snap-start flex-col rounded-[1.4rem] border p-4 text-left transition-colors duration-300 active:scale-[0.98] lg:w-auto ${
                   on ? 'band border-transparent shadow-lift' : 'border-line bg-surface hover:border-line-strong'
                 }`}
               >
