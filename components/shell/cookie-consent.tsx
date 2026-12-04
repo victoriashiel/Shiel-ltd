@@ -3,9 +3,8 @@
 import { useSyncExternalStore } from 'react';
 import Link from 'next/link';
 
-const measurementId = 'G-JC2GPH8W3Y';
-const disableKey = 'ga-disable-G-JC2GPH8W3Y';
-const preferenceKey = 'shiel-analytics-consent';
+import { disableKey, measurementId, preferenceKey, trackContactLink } from '@/lib/analytics';
+
 const lifetime = 60 * 60 * 24 * 180;
 type Consent = 'allow' | 'reject' | null;
 const listeners = new Set<() => void>();
@@ -70,10 +69,14 @@ function subscribe(listener: () => void) {
 
   listeners.add(sync);
   applyAnalytics(preference());
+  document.addEventListener('click', trackContactLink, true);
+  document.addEventListener('auxclick', trackContactLink, true);
   window.addEventListener('focus', sync);
   window.addEventListener('storage', sync);
   return () => {
     listeners.delete(sync);
+    document.removeEventListener('click', trackContactLink, true);
+    document.removeEventListener('auxclick', trackContactLink, true);
     window.removeEventListener('focus', sync);
     window.removeEventListener('storage', sync);
   };
@@ -121,7 +124,7 @@ export function CookieConsent() {
       className="fixed inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-[60] max-w-md rounded-2xl border border-white/20 bg-[#0b1718] p-5 text-[#f6f5f0] shadow-xl sm:right-auto sm:left-6 lg:bottom-6">
       <h2 id="cookie-title" className="font-display text-lg font-semibold">Analytics cookies</h2>
       <p className="mt-2 text-sm leading-relaxed">
-        With your permission, we use Google Analytics to see which pages people use and how they find us.
+        With your permission, we use Google Analytics to see which pages people use, how they find us and how they choose to get in touch.
         You can change your choice in Cookie settings. <Link href="/cookies" className="underline">Cookie policy</Link>
       </p>
       <div className="mt-4 grid grid-cols-2 gap-2">

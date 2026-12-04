@@ -8,6 +8,7 @@ import { HourlyComparison } from '@/components/tools/hourly-comparison';
 import { AnimatedNumber } from '@/components/ui/animated-number';
 import { WhatsAppIcon } from '@/components/ui/primitives';
 import { Segmented } from '@/components/ui/segmented';
+import { trackEvent } from '@/lib/analytics';
 import { site, whatsappLink } from '@/lib/site';
 
 export type BuilderPlan = { name: string; short: string; strap: string; price: number; oneOff: boolean; popular: boolean; features: string[]; details: string[]; limits: string; limitsLabel: string };
@@ -160,6 +161,7 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
 
   const navigate = (next: number) => {
     interacted.current = true;
+    if (next === 2 && step !== 2) trackEvent('quote_review', {});
     setStep(next);
     requestAnimationFrame(() => {
       stepTitle.current?.focus({ preventScroll: true });
@@ -460,13 +462,13 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
           </AnimatePresence>
         </ul>
         {requests.length > 0 && <p className="mt-4 border-t border-white/10 pt-3 text-sm text-on-band-muted">To price separately: {requests.join(', ')}.</p>}
-        <a href={mailHref} className="btn btn-primary btn-block mt-6">
+        <a data-contact-journey="quote" href={mailHref} className="btn btn-primary btn-block mt-6">
           Send quote by email
           <span className="btn-icon" aria-hidden="true">
             <ArrowRight className="size-4" />
           </span>
         </a>
-        <a href={whatsappLink(`Hi Shiel, I’d like to discuss this estimate.\n\n${quote}`)} target="_blank" rel="noopener" className="mt-3 inline-flex w-full items-center justify-center gap-2 text-sm font-semibold text-mint">
+        <a data-contact-journey="quote" href={whatsappLink(`Hi Shiel, I’d like to discuss this estimate.\n\n${quote}`)} target="_blank" rel="noopener" className="mt-3 inline-flex w-full items-center justify-center gap-2 text-sm font-semibold text-mint">
           <WhatsAppIcon className="size-4" />
           Send quote via WhatsApp
         </a>
@@ -499,7 +501,7 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
               {step === 0 ? 'Choose add-ons' : 'Review quote'}<ArrowRight className="size-4" aria-hidden="true" />
             </button>
           ) : (
-            <a href={mailHref} className="btn btn-primary btn-sm min-h-11 shrink-0">Send quote<ArrowRight className="size-4" aria-hidden="true" /></a>
+            <a data-contact-journey="quote" href={mailHref} className="btn btn-primary btn-sm min-h-11 shrink-0">Send quote<ArrowRight className="size-4" aria-hidden="true" /></a>
           )}
         </div>
       </div>

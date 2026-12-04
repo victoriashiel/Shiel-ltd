@@ -3,6 +3,7 @@
 import { AnimatePresence, m } from 'motion/react';
 import { ArrowLeft, ArrowRight, Check, Copy, ShieldAlert } from 'lucide-react';
 import { useId, useState, useSyncExternalStore } from 'react';
+import { trackEvent } from '@/lib/analytics';
 import { site, whatsappLink } from '@/lib/site';
 import { WhatsAppIcon } from '@/components/ui/primitives';
 
@@ -66,6 +67,7 @@ export function Enquiry() {
     }
     setTouched(false);
     setDir(n > step ? 1 : -1);
+    if (n === 3 && step === 2) trackEvent('enquiry_review', {});
     setStep(n);
   };
 
@@ -201,13 +203,19 @@ export function Enquiry() {
                   <p>Please check there is nothing sensitive above. Once the scope is clear we will arrange a secure way to share documents.</p>
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <a href={whatsappLink(text)} target="_blank" rel="noopener" className="btn btn-whatsapp btn-block">
+                  <button type="button" className="btn btn-whatsapp btn-block" onClick={() => {
+                    trackEvent('contact_click', { contact_method: 'whatsapp', contact_journey: quote ? 'quote' : 'enquiry' });
+                    window.open(whatsappLink(text), '_blank', 'noopener');
+                  }}>
                     <WhatsAppIcon className="size-5" />
                     Send on WhatsApp
-                  </a>
-                  <a href={`mailto:${site.email}?subject=${encodeURIComponent(quote ? 'Accounting quote enquiry' : 'Accounting enquiry')}&body=${encodeURIComponent(text)}`} className="btn btn-secondary btn-block">
+                  </button>
+                  <button type="button" className="btn btn-secondary btn-block" onClick={() => {
+                    trackEvent('contact_click', { contact_method: 'email', contact_journey: quote ? 'quote' : 'enquiry' });
+                    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(quote ? 'Accounting quote enquiry' : 'Accounting enquiry')}&body=${encodeURIComponent(text)}`;
+                  }}>
                     Send by email
-                  </a>
+                  </button>
                   <button
                     type="button"
                     className="btn btn-secondary btn-block"
