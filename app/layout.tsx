@@ -49,12 +49,15 @@ export const viewport: Viewport = {
 
 // Applies a saved theme before first paint so there is no flash.
 const themeScript = `try{var t=localStorage.getItem('shiel-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}`;
+// Keeps the first outside source of the visit (?ref, ?utm_source or the referring site) so the enquiry form can suggest it.
+const refScript = `try{if(!sessionStorage.getItem('shiel-ref')){var p=new URLSearchParams(location.search),r=p.get('ref')||p.get('utm_source');if(!r&&document.referrer){var h=new URL(document.referrer).hostname;if(h&&h!==location.hostname)r=h}if(r)sessionStorage.setItem('shiel-ref',r.slice(0,80))}}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-IE" className={`${display.variable} ${body.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: refScript }} />
         <JsonLd data={organizationLd()} />
         <JsonLd data={websiteLd()} />
       </head>

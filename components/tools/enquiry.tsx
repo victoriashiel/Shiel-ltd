@@ -9,17 +9,35 @@ import { WhatsAppIcon } from '@/components/ui/primitives';
 
 const topics = ['Tax and compliance', 'Bookkeeping and payroll', 'Advisory and growth', 'International accounting', 'Packages and pricing', 'Switching accountant', 'Company formation', 'Existing client', 'Something else'];
 const countries = ['Ireland', 'United Kingdom', 'Ireland and the UK'];
+const sources = ['Google search', 'Sovereignty Global', 'Recommendation', 'Social media', 'AI assistant', 'Other'];
 const kinds = ['Limited company', 'Sole trader', 'Contractor', 'Online seller', 'Not set up yet'];
 const kindLabel: Record<string, string> = { 'limited-company': 'Limited company', 'sole-trader': 'Sole trader', contractor: 'Contractor', ecommerce: 'Online seller' };
 const countryLabel: Record<string, string> = { ireland: 'Ireland', 'united-kingdom': 'United Kingdom' };
 
 const noop = () => () => {};
 const readQuery = () => window.location.search;
+// First-touch source saved by the layout script from ?ref, ?utm_source or an outside referrer.
+const readRef = () => {
+  try {
+    return sessionStorage.getItem('shiel-ref') ?? '';
+  } catch {
+    return '';
+  }
+};
+const sourceFromRef = (ref: string) => {
+  const r = ref.toLowerCase();
+  if (r.includes('sovereignty')) return 'Sovereignty Global';
+  if (r.includes('google') || r.includes('bing') || r.includes('duckduckgo')) return 'Google search';
+  if (r.includes('chatgpt') || r.includes('openai') || r.includes('perplexity') || r.includes('claude') || r.includes('gemini') || r.includes('copilot')) return 'AI assistant';
+  if (r.includes('facebook') || r.includes('instagram') || r.includes('linkedin') || r.includes('tiktok') || r.includes('t.co') || r.includes('x.com')) return 'Social media';
+  return '';
+};
 
-type Form = { topic: string; country: string; kind: string; deadline: string; name: string; email: string; phone: string; business: string; message: string };
+type Form = { topic: string; country: string; kind: string; source: string; deadline: string; name: string; email: string; phone: string; business: string; message: string };
 
 export function Enquiry() {
   const query = useSyncExternalStore(noop, readQuery, () => '');
+  const ref = useSyncExternalStore(noop, readRef, () => '');
   const params = new URLSearchParams(query);
   const plan = params.get('plan');
   const presetKind = kindLabel[params.get('segment') ?? ''] ?? '';
@@ -29,13 +47,13 @@ export function Enquiry() {
   const [selectedStep, setStep] = useState<number | null>(null);
   const step = selectedStep ?? (quote ? 2 : 0);
   const [dir, setDir] = useState(1);
-  const [form, setForm] = useState<Form>({ topic: '', country: '', kind: '', deadline: '', name: '', email: '', phone: '', business: '', message: '' });
+  const [form, setForm] = useState<Form>({ topic: '', country: '', kind: '', source: '', deadline: '', name: '', email: '', phone: '', business: '', message: '' });
   const [touched, setTouched] = useState(false);
   const [copied, setCopied] = useState(false);
   const ids = { name: useId(), email: useId(), phone: useId(), business: useId(), message: useId(), deadline: useId() };
 
   // A plan chosen on the packages page prefills the first two steps.
-  const f: Form = { ...form, topic: form.topic || (plan ? 'Packages and pricing' : ''), country: form.country || presetCountry, kind: form.kind || presetKind };
+  const f: Form = { ...form, topic: form.topic || (plan ? 'Packages and pricing' : ''), country: form.country || presetCountry, kind: form.kind || presetKind, source: form.source || sourceFromRef(ref) };
   const set = (k: keyof Form, v: string) => setForm((s) => ({ ...s, [k]: v }));
 
   const errors = {
@@ -51,6 +69,7 @@ export function Enquiry() {
     `Enquiry: ${f.topic}${plan ? ` (${plan})` : ''}`,
     `Where: ${f.country} · ${f.kind}`,
     f.deadline ? `Deadline in view: ${f.deadline}` : null,
+    f.source ? `Heard about Shiel via: ${f.source}` : null,
     '',
     quote ?? null,
     f.message.trim(),
@@ -71,9 +90,11 @@ export function Enquiry() {
     setStep(n);
   };
 
-  const chips = (key: 'topic' | 'country' | 'kind', list: string[], label: string) => (
+  const chips = (key: 'topic' | 'country' | 'kind' | 'source', list: string[], label: string, optional?: boolean) => (
     <fieldset>
-      <legend className="mb-3 font-display text-lg font-semibold">{label}</legend>
+      <legend className="mb-3 font-display text-lg font-semibold">
+        {label} {optional && <span className="font-sans text-base font-normal text-muted">(optional)</span>}
+      </legend>
       <div className="flex flex-wrap gap-2">
         {list.map((o) => {
           const on = f[key] === o;
@@ -193,6 +214,7 @@ export function Enquiry() {
                     {touched && errors.message ? errors.message : 'Give us the context, but leave out passwords, bank details and tax numbers.'}
                   </p>
                 </div>
+                {chips('source', sources, 'How did you hear about us?', true)}
               </>
             )}
             {step === 3 && (
