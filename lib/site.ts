@@ -12,7 +12,7 @@ export const site = {
   description:
     'Fixed-fee accounting, tax, bookkeeping, payroll and advisory for companies, sole traders, contractors and online sellers in Ireland and the UK, with a named accountant you can message directly.',
   whatsapp: 'https://wa.me/13323556072',
-  email: 'victoria@shiel.ltd',
+  email: 'contact@shiel.ltd',
   updated: '2026-10-29',
   updatedLabel: '29 October 2026',
   areaServed: ['Ireland', 'United Kingdom'],
