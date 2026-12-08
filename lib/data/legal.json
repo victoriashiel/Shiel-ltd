@@ -82,13 +82,6 @@
   "updated": "8 December 2026",
   "sections": [
    {
-    "h": "Company details",
-    "p": [
-     "Shiel Accountants is the trading name of IVCA Accounting Services Limited, which currently operates this website. IVCA Accounting Services Limited is registered in Ireland under company number 802476. Its registered office is Second Floor, One Stephen Street Upper, Dublin 8, D08 DR9P. Our services cover Ireland and the UK. Cross-border matters may require local professional input.",
-     "We plan to move the business to Shiel Ltd in Gibraltar once that company is registered. We will write to affected clients about any proposed transfer of their engagement and obtain any required consent. We intend to complete agreed transfers before IVCA Accounting Services Limited is dissolved."
-    ]
-   },
-   {
     "h": "General information",
     "p": [
      "The content on this website is general information about Shiel Accountants and its services. It is not accounting, tax, legal, investment or other professional advice for any particular person or situation."
@@ -122,6 +115,13 @@
     "h": "Contact",
     "p": [
      "Questions about these website terms can be sent through the contact form."
+    ]
+   },
+   {
+    "h": "Company details",
+    "p": [
+     "Shiel Accountants is the trading name of IVCA Accounting Services Limited, which currently operates this website. IVCA Accounting Services Limited is registered in Ireland under company number 802476. Its registered office is Second Floor, One Stephen Street Upper, Dublin 8, D08 DR9P. Our services cover Ireland and the UK. Cross-border matters may require local professional input.",
+     "We plan to move the business to Shiel Ltd in Gibraltar once that company is registered. We will write to affected clients about any proposed transfer of their engagement and obtain any required consent. We intend to complete agreed transfers before IVCA Accounting Services Limited is dissolved."
     ]
    }
   ]
