@@ -49,7 +49,7 @@ export default function Home() {
                 <Rich text="Let us handle your accounts, *from €79 a month*." />
               </h1>
               <p className="lift lift-1 mt-6 max-w-xl text-lg leading-relaxed text-on-band/90 sm:text-xl">
-                Bookkeeping, tax returns, payroll and year-end accounts, handled by a named accountant. Choose a fixed monthly package or get a quote for a one-off job.
+                Bookkeeping, tax returns, payroll and year-end accounts. Choose a fixed monthly package or get a quote for a one-off job.
               </p>
               <div className="lift lift-2 mt-8 flex flex-col gap-3 sm:flex-row">
                 <Button href="/packages">View packages</Button>
