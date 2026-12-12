@@ -37,9 +37,10 @@ export default function Page() {
         primary={null}
       />
       <Container className="py-14 sm:py-20">
+        <p className="mb-2 text-muted">Both policies cover the UK and Europe, subject to their terms, conditions and exclusions.</p>
         <p className="mb-6 text-muted">
-          Both certificates cover <time dateTime="2026-12-10">10 December 2026</time> to{' '}
-          <time dateTime="2027-12-09">9 December 2027</time>, inclusive, subject to the terms, conditions and exclusions of each policy.
+          The policy period runs from <time dateTime="2026-12-10">10 December 2026</time> to{' '}
+          <time dateTime="2027-12-09">9 December 2027</time>, inclusive.
         </p>
         <ul className="grid gap-4 md:grid-cols-2">
           {policies.map((policy) => (
