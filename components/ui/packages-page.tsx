@@ -140,6 +140,9 @@ function AddOns({ country }: { country: CountryKey }) {
               </div>
             ))}
           </dl>
+          {g.group === 'Company changes' && (
+            <p className="px-5 pb-4 text-sm text-muted">For voluntary strike-off, we help with the accounts, tax and paperwork. The company’s directors make the application.</p>
+          )}
         </details>
       ))}
     </div>

@@ -100,7 +100,7 @@ export function addOns(c: CountryKey): { group: string; items: AddOn[] }[] {
     { group: 'Payroll and people', items: [['Extra employee on payroll', `${$}${extra('staff')} / month`], [personal, `${$}175 / year`]] },
     { group: 'Registrations and tax', items: [['VAT or payroll tax registration', `${$}125 each`], [ownership, `${$}99`], ['Tax compliance certificate', `${$}65`]] },
     { group: 'Catch-up and historical work', items: [['Catch-up bookkeeping', `${$}35 / hour`], ['Historical accounts', `From ${$}650 / year`], ['Historical VAT returns', `From ${$}120`], ['Urgent filing (under 5 days)', `${$}275`]] },
-    { group: 'Company changes', items: [['Company formation', `${$}495 + ${registry[c]}`], ['Business name registration', `${$}75 + ${registry[c]}`], ['Voluntary strike-off', `${$}325`], ['Non-resident director support', 'Quoted'], ['Registered office or company secretary', 'Quoted']] },
+    { group: 'Company changes', items: [['Business name registration', `${$}75 + ${registry[c]}`], ['Voluntary strike-off support', `${$}325`], ['Tax and accounting guidance for non-resident directors', 'Quoted']] },
   ];
 }
 

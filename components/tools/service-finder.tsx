@@ -13,7 +13,7 @@ const needs = [
   { label: 'Keep my books up to date', slug: 'bookkeeping' },
   { label: 'Pay staff or myself', slug: 'payroll' },
   { label: 'Plan cash flow or a big decision', slug: 'advisory' },
-  { label: 'Set up a new company', slug: 'company-formation' },
+  { label: 'Set up accounts for a new company', slug: 'company-formation' },
   { label: 'Work across more than one country', slug: 'international-accounting' },
 ];
 

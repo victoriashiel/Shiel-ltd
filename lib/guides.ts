@@ -385,7 +385,7 @@ export const guides: Guide[] = [
       { type: 'p', text: 'Anyone who owns or controls 25% or more of the company, directly or indirectly, is generally a beneficial owner. The filing is made online, there is no fee, and later changes must be notified within 14 days. Failing to file is an offence.' },
       { type: 'h2', id: 'first-year', text: 'Your first-year dates' },
       { type: 'p', text: 'The first CT1 follows the end of the first accounting period. The company’s first Annual Return Date is six months after incorporation, and that first B1 is filed within 56 days of it, without financial statements. A company that has just started trading may not need to pay preliminary tax in its first period if its liability is small.' },
-      { type: 'note', text: 'We can form the company, handle the Revenue and beneficial ownership registrations in the right order, and put every first-year date in one calendar.' },
+      { type: 'note', text: 'Once you’ve incorporated, we can help with Revenue registration, act as your authorised RBO presenter and track your first-year filing dates.' },
     ],
     faqs: [
       { q: 'Where do you register a new company in Ireland?', a: 'Online through CORE, the Companies Registration Office’s filing system. The CRO then issues the certificate of incorporation and company number.' },
@@ -417,7 +417,7 @@ export const guides: Guide[] = [
       { type: 'p', text: 'Verification is free online through GOV.UK, or through an Authorised Corporate Service Provider. Once it is done you receive a personal code, which is used to confirm your identity on the company’s filings. The public register then shows a verified label, or the due date if verification is still outstanding.' },
       { type: 'h2', id: 'late', text: 'If it is not done' },
       { type: 'p', text: 'Directors confirm their verification as part of the confirmation statement, so an unverified director holds up that filing, and failing to file it on time is an offence. The Insolvency Service has already brought prosecutions, so leaving it until the last week is a risk.' },
-      { type: 'note', text: 'We check which of your directors and PSCs still need to verify, and file the confirmation statement once everyone has.' },
+      { type: 'note', text: 'We can help identify who still needs to verify and prepare the confirmation statement. Complete your identity check directly with Companies House or through a registered ACSP.' },
     ],
     faqs: [
       { q: 'When do existing directors need to verify their identity?', a: 'When the company files its next confirmation statement during the 12-month transition that started on 18 November 2025.' },

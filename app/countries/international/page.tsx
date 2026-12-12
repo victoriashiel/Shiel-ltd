@@ -20,7 +20,7 @@ const support = [
   { icon: Globe2, title: 'International banking', text: 'Business and personal accounts in Bulgaria and Georgia, prepared for approval.', href: `${sg}/banking` },
 ];
 
-const ours = ['Your Irish accounts, CT1 and B1 kept up to date', 'Your Irish tax position checked before anything moves', 'Closing down or continuing the Irish company properly', 'One set of figures shared with Sovereignty Global'];
+const ours = ['Your Irish accounts, CT1 and B1 kept up to date', 'Your Irish tax position checked before anything moves', 'Accounts and tax support if you close the Irish company', 'One set of figures shared with Sovereignty Global'];
 
 const steps = [
   { title: 'A straight answer first', text: 'We look at your Irish position and tell you whether a move is worth exploring, or whether staying put is better.' },

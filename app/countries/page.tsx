@@ -62,7 +62,7 @@ export default function Page() {
                   <Sprout className="size-6 shrink-0 text-mint" aria-hidden="true" />
                   <span className="min-w-0 flex-1">
                     <span className="block font-display font-semibold text-white">Not set up yet</span>
-                    <span className="block text-xs text-on-band-muted">We can help you choose and form the company</span>
+                    <span className="block text-xs text-on-band-muted">Get tax and accounting guidance before you incorporate</span>
                   </span>
                   <ArrowRight className="size-4 shrink-0 text-on-band-muted transition group-hover:translate-x-0.5 group-hover:text-white" aria-hidden="true" />
                 </Link>
@@ -126,8 +126,8 @@ export default function Page() {
             <Link href="/company-formation" className="card card-hover group flex h-full flex-col p-6 sm:p-8">
               <Sprout className="size-7 text-brand-bright" aria-hidden="true" />
               <h2 className="mt-4 text-2xl">Deciding where to set up?</h2>
-              <p className="mt-2 flex-1 text-muted">We form companies in both countries and talk you through tax, directors and running costs before you commit.</p>
-              <span className="link-arrow mt-5 text-sm">Company formation <span aria-hidden="true">→</span></span>
+              <p className="mt-2 flex-1 text-muted">We can explain the tax and accounting considerations in each country and help set up your books once you incorporate.</p>
+              <span className="link-arrow mt-5 text-sm">New company accounting <span aria-hidden="true">→</span></span>
             </Link>
           </li>
           <li className="reveal">

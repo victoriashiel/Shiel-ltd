@@ -7,7 +7,7 @@ import { trackEvent } from '@/lib/analytics';
 import { site, whatsappLink } from '@/lib/site';
 import { WhatsAppIcon } from '@/components/ui/primitives';
 
-const topics = ['Tax and compliance', 'Bookkeeping and payroll', 'Advisory and growth', 'International accounting', 'Packages and pricing', 'Switching accountant', 'Company formation', 'Existing client', 'Something else'];
+const topics = ['Tax and compliance', 'Bookkeeping and payroll', 'Advisory and growth', 'International accounting', 'Packages and pricing', 'Switching accountant', 'New company accounting', 'Existing client', 'Something else'];
 const countries = ['Ireland', 'United Kingdom', 'Ireland and the UK'];
 const sources = ['Google search', 'Sovereignty Global', 'Recommendation', 'Social media', 'AI assistant', 'Other'];
 const kinds = ['Limited company', 'Sole trader', 'Contractor', 'Online seller', 'Not set up yet'];

@@ -15,7 +15,7 @@ export const tools = [
 export function allRoutes(): Route[] {
   const r: Route[] = [
     { path: '/', title: 'Accountants for Ireland & the UK', headline: 'Let us handle your accounts, *from €79 a month*', description: 'Fixed-fee accounting, tax, bookkeeping and payroll with a named accountant.', section: 'Home', priority: 1 },
-    { path: '/services', title: 'Accounting Services', headline: 'Every accounting service, *one fixed fee*', description: 'Accounts, tax, bookkeeping, payroll, advisory, formation and international accounting.', section: 'Services', priority: 0.9 },
+    { path: '/services', title: 'Accounting Services', headline: 'Accounting services, *one fixed fee*', description: 'Accounts, tax, bookkeeping, payroll, advisory, new company accounting and international accounting.', section: 'Services', priority: 0.9 },
     { path: '/who-we-help', title: 'Who We Help', headline: 'Accountants for *the way you work*', description: 'Limited companies, sole traders, contractors, online sellers, non-resident directors and start-ups.', section: 'Who we help', priority: 0.8 },
     { path: '/countries', title: 'Countries We Cover', headline: 'Accountants in Ireland and the *United Kingdom*', description: 'Ireland and the United Kingdom.', section: 'Countries', priority: 0.8 },
     { path: '/packages', title: 'Accounting Packages & Prices', headline: 'Published prices, *clear limits*', description: 'Fixed monthly accounting packages for Ireland and the UK.', section: 'Pricing', priority: 0.95 },
