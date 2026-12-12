@@ -56,7 +56,7 @@ export function TeamGrid({ people }: { people: Person[] }) {
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-3 text-xs text-muted">Covers {t.countries.join(', ')}</p>
+                  {t.countries.length > 0 && <p className="mt-3 text-xs text-muted">Covers {t.countries.join(', ')}</p>}
                   {t.wrote && t.wrote.length > 0 && (
                     <div className="mt-4 border-t border-line pt-3">
                       <p className="text-xs font-semibold text-muted">Writes about</p>

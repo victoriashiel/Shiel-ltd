@@ -7,7 +7,7 @@ import { pageMeta, orgId, webPageLd } from '@/lib/seo';
 import { absolute } from '@/lib/site';
 
 const title = 'Meet the Team | Shiel Accountants';
-const description = 'Meet the accountants and tax advisers at Shiel: Irish and UK tax, bookkeeping, management accounts and cross-border planning.';
+const description = 'Meet Shiel’s leadership, accountants and tax advisers across Irish and UK tax, bookkeeping, management accounts and cross-border planning.';
 export const metadata = pageMeta({ title, description, path: '/about/team', absoluteTitle: true });
 
 export default function Page() {
@@ -37,8 +37,8 @@ export default function Page() {
           { name: 'About', path: '/about' },
           { name: 'Team', path: '/about/team' },
         ]}
-        headline="Meet the people who *do your accounts*"
-        answer="Five accountants and tax advisers covering Ireland and the UK. You get one of them as your named accountant, all year, and they bring in the others when your question needs it."
+        headline="Meet the team behind *Shiel Accountants*"
+        answer="Meet our leadership and the five accountants and tax advisers supporting clients in Ireland and the UK. Your named accountant brings in colleagues when you need their expertise."
         primary={{ href: '/contact', label: 'Talk to the team' }}
         aside={
           <div className="relative mx-auto hidden w-full max-w-md lg:block">

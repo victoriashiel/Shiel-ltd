@@ -113,7 +113,7 @@ export default function Page() {
             ))}
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block font-display text-xl font-semibold">Meet the people who do your accounts</span>
+            <span className="block font-display text-xl font-semibold">Meet the team behind Shiel</span>
             <span className="mt-1 block text-muted">{team.map((t) => t.name.split(' ')[0]).join(', ')}, and what each of them looks after.</span>
           </span>
           <ArrowRight className="size-5 shrink-0 text-muted transition group-hover:translate-x-1 group-hover:text-ink" aria-hidden="true" />
