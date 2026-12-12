@@ -67,7 +67,10 @@ export function Footer() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={site.partner.logo} alt={site.partner.name} width={192} height={36} loading="lazy" className="h-8 w-auto self-start opacity-90 transition group-hover:opacity-100 sm:h-9 sm:self-auto" />
           </a>
-          <p>© {new Date().getFullYear()} {site.legalName}</p>
+          <div className="space-y-1 lg:text-right">
+            <p>© {new Date().getFullYear()} {site.legalName}, trading as {site.name}</p>
+            <p>Registered in Ireland. CRO number {site.companyNumber}.</p>
+          </div>
         </div>
       </div>
     </footer>

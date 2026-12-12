@@ -5,7 +5,8 @@ export const INDEXABLE = process.env.NEXT_PUBLIC_INDEX === 'true';
 export const site = {
   name: 'Shiel Accountants',
   shortName: 'Shiel',
-  legalName: 'Shiel Ltd',
+  legalName: 'Cosovia Limited',
+  companyNumber: '832739',
   url: 'https://www.shiel.ltd',
   previewUrl: 'https://quillow.uk',
   tagline: 'Accountants for companies in Ireland and the UK',

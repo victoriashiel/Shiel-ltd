@@ -36,6 +36,8 @@ export function organizationLd() {
     '@type': ['AccountingService', 'ProfessionalService'],
     '@id': orgId,
     name: site.name,
+    legalName: site.legalName,
+    identifier: { '@type': 'PropertyValue', propertyID: 'Irish CRO number', value: site.companyNumber },
     alternateName: 'Shiel',
     url: site.url,
     logo: `${site.url}/icons/icon-512.png`,
