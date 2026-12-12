@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { CookieSettingsButton } from './cookie-consent';
 import { Mail } from 'lucide-react';
 import { site, whatsappLink } from '@/lib/site';
+import { nav } from '@/lib/nav';
 import { Logo, WhatsAppIcon } from '@/components/ui/primitives';
 
 export function Footer() {
@@ -43,22 +44,18 @@ export function Footer() {
               </a>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:flex sm:justify-end sm:gap-24">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3 lg:gap-x-10">
             {col('Resources', [
               { href: '/guides', label: 'Guides' },
               { href: '/faq', label: 'FAQ' },
-              { href: '/terms', label: 'Website terms' },
-              { href: '/terms-of-engagement', label: 'Terms of engagement' },
-              { href: '/privacy', label: 'Privacy policy' },
-              { href: '/cookies', label: 'Cookie policy' },
-            ], true)}
+            ])}
             {col('Company', [
               { href: '/about', label: 'Our story' },
               { href: '/about/team', label: 'Meet the team' },
-              { href: '/about#insurance', label: 'Insurance' },
               { href: '/tools', label: 'Free tools' },
               { href: '/contact', label: 'Contact' },
             ])}
+            {col('Our Policies', nav.policies, true)}
           </div>
         </div>
 

@@ -99,23 +99,9 @@ export default function Page() {
         </div>
       </Section>
 
-      <Section id="insurance" label="Insurance" tone="muted">
-        <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
-          <SectionHead title="Insurance cover" lead={`${site.legalName}, trading as ${site.name}, holds these policies with Hiscox Insurance Company Limited.`} />
-          <div>
-            <dl className="divide-y divide-line rounded-[var(--radius)] border border-line bg-surface px-5 sm:px-7">
-              <div className="py-5">
-                <dt className="font-display text-lg font-semibold">Professional indemnity insurance</dt>
-                <dd className="mt-1 text-muted">£1,000,000 level of cover</dd>
-              </div>
-              <div className="py-5">
-                <dt className="font-display text-lg font-semibold">Public and products liability insurance</dt>
-                <dd className="mt-1 text-muted">£500,000 per claim or loss, excluding defence costs and criminal proceedings costs</dd>
-              </div>
-            </dl>
-            <p className="mt-4 text-sm text-muted">The certificates show cover through <time dateTime="2027-03-31">31 March 2027</time>, subject to the terms, conditions and exclusions of each policy.</p>
-          </div>
-        </div>
+      <Section id="insurance" label="Insurance" className="scroll-mt-20">
+        <SectionHead title="Insurance cover" />
+        <Link href="/insurance-policies" className="link-arrow">View our insurance policies and certificates</Link>
       </Section>
 
       <Section label="Team">

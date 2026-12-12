@@ -26,6 +26,7 @@ export function allRoutes(): Route[] {
     { path: '/guides', title: 'Guides', headline: 'Plain-English *guides*', description: 'Rates, deadlines and how-tos for Ireland and the UK.', section: 'Guides', priority: 0.7 },
     { path: '/faq', title: 'Frequently Asked Questions', headline: 'Questions, *answered first*', description: 'Pricing, switching, scope and how we work.', section: 'FAQ', priority: 0.6 },
     { path: '/privacy', title: 'Privacy Policy', headline: 'Privacy policy', description: 'How we handle personal data.', section: 'Legal', priority: 0.2 },
+    { path: '/insurance-policies', title: 'Insurance Policies', headline: 'Insurance Policies', description: 'Professional indemnity and public and products liability certificates for Shiel Accountants.', section: 'Legal', priority: 0.3 },
     { path: '/cookies', title: 'Cookie Policy', headline: 'Cookie policy', description: 'How this website uses cookies.', section: 'Legal', priority: 0.2 },
     { path: '/terms-of-engagement', title: 'Terms of Engagement', headline: 'Terms of engagement', description: 'General terms for Shiel Accountants clients.', section: 'Legal', priority: 0.2 },
     { path: '/terms', title: 'Terms of Use', headline: 'Terms of use', description: 'The terms for using this website.', section: 'Legal', priority: 0.2 },

@@ -9,16 +9,16 @@ import { nav, type NavLink } from '@/lib/nav';
 import { Logo } from '@/components/ui/primitives';
 import { useShell } from './shell';
 
-type Menu = { key: string; label: string; links: NavLink[]; all?: NavLink; feature: { title: string; text: string; href: string; cta: string } };
+type Menu = { key: string; label: string; links: NavLink[]; all?: NavLink; feature?: { title: string; text: string; href: string; cta: string } };
 
 const menus: Menu[] = [
   { key: 'services', label: 'Services', links: nav.services, all: { href: '/services', label: 'All services' }, feature: { title: 'Not sure what you need?', text: 'Answer three quick questions and see your price.', href: '/packages#finder', cta: 'Find my package' } },
   { key: 'countries', label: 'Countries', links: nav.countries, all: { href: '/countries', label: 'All countries' }, feature: { title: 'Could your business work better elsewhere?', text: 'Bulgarian companies, residency and banking, with our partner Sovereignty Global.', href: '/countries/international', cta: 'International options' } },
   { key: 'resources', label: 'Resources', links: nav.resources, feature: { title: 'Switching is free', text: 'We handle the handover from your current accountant and pick up the next filing cycle.', href: '/guides/how-to-switch-accountant', cta: 'How switching works' } },
+  { key: 'policies', label: 'Our Policies', links: nav.policies },
 ];
 
-// The top bar in order: Services and Countries menus, a Pricing link, then Resources.
-const bar: ({ menu: Menu } | { href: string; label: string })[] = [{ menu: menus[0] }, { menu: menus[1] }, { href: '/packages', label: 'Pricing' }, { menu: menus[2] }];
+const bar: ({ menu: Menu } | { href: string; label: string })[] = [{ menu: menus[0] }, { menu: menus[1] }, { href: '/packages', label: 'Pricing' }, { menu: menus[2] }, { menu: menus[3] }];
 
 export function Header() {
   const pathname = usePathname();
@@ -44,7 +44,13 @@ export function Header() {
   useEffect(() => {
     if (!menu) return;
     const onDown = (e: PointerEvent) => !ref.current?.contains(e.target as Node) && setMenu(null);
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenu(null);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (ref.current?.contains(document.activeElement)) {
+        ref.current.querySelector<HTMLButtonElement>(`[aria-controls="menu-${menu}"]`)?.focus();
+      }
+      setMenu(null);
+    };
     document.addEventListener('pointerdown', onDown);
     document.addEventListener('keydown', onKey);
     return () => {
@@ -99,17 +105,38 @@ export function Header() {
               }
               const mn = item.menu;
               return (
-                <li key={mn.key} onMouseEnter={() => enter(mn.key)} onMouseLeave={leave}>
+                <li key={mn.key} className="relative" onMouseEnter={() => enter(mn.key)} onMouseLeave={leave}
+                  onBlur={mn.feature ? undefined : (event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget)) setMenu(null);
+                  }}>
                   <button
                     type="button"
                     aria-expanded={menu === mn.key}
                     aria-controls={`menu-${mn.key}`}
-                    onClick={() => setMenu(menu === mn.key ? null : mn.key)}
-                    className={`flex items-center gap-1 rounded-full px-3.5 py-2 text-[0.95rem] font-medium transition hover:bg-current/8 ${menu === mn.key ? 'bg-current/8' : ''}`}
+                    onClick={(event) => {
+                      clearTimeout(timer.current);
+                      if (!mn.feature && event.detail > 0 && window.matchMedia('(hover: hover)').matches) enter(mn.key);
+                      else setMenu(menu === mn.key ? null : mn.key);
+                    }}
+                    className={`flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-2 text-[0.95rem] font-medium transition hover:bg-current/8 ${menu === mn.key ? 'bg-current/8' : ''}`}
                   >
                     {mn.label}
                     <ChevronDown className={`size-4 transition-transform duration-300 ${menu === mn.key ? 'rotate-180' : ''}`} aria-hidden="true" />
                   </button>
+                  {!mn.feature && (
+                    <div id={`menu-${mn.key}`} hidden={menu !== mn.key} className="absolute left-0 top-full w-60 pt-2">
+                      <ul className="rounded-2xl border border-line bg-bg p-2 text-ink shadow-lift">
+                        {mn.links.map((link) => (
+                          <li key={link.href}>
+                            <Link href={link.href} aria-current={active(link.href) ? 'page' : undefined}
+                              onClick={() => setMenu(null)} className="block rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-surface aria-[current=page]:bg-surface">
+                              {link.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </li>
               );
             })}
@@ -136,7 +163,7 @@ export function Header() {
       <AnimatePresence>
         {menus.map(
           (mn) =>
-            menu === mn.key && (
+            mn.feature && menu === mn.key && (
               <m.div
                 key={mn.key}
                 id={`menu-${mn.key}`}

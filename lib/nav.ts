@@ -11,6 +11,13 @@ export const nav = {
     { href: '/countries/international', label: 'International options', text: 'Could your business work better elsewhere?' },
   ],
   tools: tools.map<NavLink>((t) => ({ href: `/tools/${t.slug}`, label: t.name })),
+  policies: [
+    { href: '/insurance-policies', label: 'Insurance Policies' },
+    { href: '/privacy', label: 'Privacy Policy' },
+    { href: '/cookies', label: 'Cookie Policy' },
+    { href: '/terms', label: 'Website Terms' },
+    { href: '/terms-of-engagement', label: 'Terms of Engagement' },
+  ] as NavLink[],
   resources: [
     { href: '/about', label: 'About us', text: 'A family-run firm with five client-facing accountants.' },
     { href: '/who-we-help', label: 'Who we help', text: 'Companies, sole traders, contractors, online sellers and more.' },
