@@ -38,8 +38,17 @@ export function TeamGrid({ people }: { people: Person[] }) {
             >
               <article className="card flex h-full flex-col overflow-hidden">
                 {t.photo ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={t.photo} alt={t.name} width={480} height={600} loading="eager" className="aspect-[4/3] w-full object-cover object-top sm:aspect-[4/5]" />
+                  <div className="aspect-[4/3] w-full overflow-hidden sm:aspect-[4/5]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={t.photo}
+                      alt={t.name}
+                      width={480}
+                      height={600}
+                      loading="eager"
+                      className={`w-full object-cover object-top ${t.slug === 'victoria-locke' ? 'aspect-[4/5] origin-[58%_44%] scale-[1.55]' : 'h-full'}`}
+                    />
+                  </div>
                 ) : (
                   <span className="grid aspect-[4/3] w-full place-items-center bg-gradient-to-b from-[#ecebe7] to-[#d6d5d0] font-display text-4xl font-bold text-[#0b1718]/35 sm:aspect-[4/5]" aria-hidden="true">
                     {t.name.split(' ').map((n) => n[0]).join('')}
