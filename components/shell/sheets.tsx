@@ -163,7 +163,6 @@ export function MoreSheet({ open, onClose }: { open: boolean; onClose: () => voi
     <Sheet open={open} onClose={onClose} title="More from Shiel">
       <div className="grid gap-6">
         {group('Resources', nav.resources)}
-        {group('Our Policies', nav.policies)}
         {group('Countries', nav.countries)}
         <div>
           <h3 className="mb-2 px-1 text-sm font-semibold text-muted">Appearance</h3>
