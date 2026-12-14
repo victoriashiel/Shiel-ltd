@@ -39,6 +39,10 @@ export function GET() {
     '',
     '## Contact',
     link('Contact', '/contact', 'WhatsApp chat or enquiry form'),
+    `- Phone and WhatsApp: ${site.phone}`,
+    `- Email: ${site.email}`,
+    `- Address: ${site.address.locality}, ${site.address.region}, ${site.address.country}`,
+    `- Instagram: ${site.instagram.url}`,
     '',
   ].join('\n');
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
