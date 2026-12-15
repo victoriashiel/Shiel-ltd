@@ -41,7 +41,6 @@ Running list of search (SEO) and AI-search (GEO) work for www.shiel.ltd. Anythin
 
 - [ ] Google Business Profile, then ask clients for reviews (add review markup once real reviews exist)
 - [ ] Professional body membership or accreditation to show on the site
-- [ ] Gibraltar: add a country page and pricing?
 - [ ] LinkedIn company page and directory listings (then add them to `sameAs` in `lib/seo.ts`)
 - [ ] Cloudflare dashboard: turn on Crawler Hints (sends IndexNow pings to Bing, which feeds ChatGPT search)
 - [ ] Google Search Console and Bing Webmaster Tools: confirm both are verified and the sitemap is submitted
