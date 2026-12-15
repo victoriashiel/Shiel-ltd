@@ -12,7 +12,7 @@ import { tools } from '@/lib/routes';
 import { pageMeta, webPageLd } from '@/lib/seo';
 import { proof, site } from '@/lib/site';
 
-const title = 'Accountants for Ireland & the UK | Shiel';
+const title = 'Online Accountants in Ireland & the UK from €79/month | Shiel';
 const description = 'Fixed-fee accounting, tax, bookkeeping and payroll for companies and sole traders in Ireland and the UK, from €79 or £49 a month. Named accountant.';
 
 export const metadata = pageMeta({ title, description, path: '/', absoluteTitle: true });

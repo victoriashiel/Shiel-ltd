@@ -13,8 +13,8 @@ const copy = (c: CountryKey, s: SegmentKey) => {
   const m = countryMeta[c];
   const label = segmentMeta[s].label;
   return {
-    title: `${titleCase[s]} Accounting Packages in ${c === 'united-kingdom' ? 'the UK' : m.label} | Shiel`,
-    description: `${label} accounting in ${m.label} from ${m.symbol}${fromPrice(c, s)} a month. ${segmentMeta[s].blurb} Published limits and a named accountant.`.slice(0, 160),
+    title: `${titleCase[s]} Accounting in ${c === 'united-kingdom' ? 'the UK' : m.label} from ${m.symbol}${fromPrice(c, s)}/month | Shiel`,
+    description: `${label} accounting in ${c === 'united-kingdom' ? 'the UK' : m.label} from ${m.symbol}${fromPrice(c, s)} a month. ${segmentMeta[s].blurb} Published limits and a named accountant.`,
   };
 };
 

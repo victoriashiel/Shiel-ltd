@@ -31,3 +31,7 @@ To roll back, promote the previous deployment of `shiel-ltd` in the Cloudflare d
 ## Content
 
 All copy lives in `lib/content.ts`, with prices in `lib/data/packages.json` and legal text in `lib/data/legal.json`. Headline words wrapped in `*asterisks*` render in the italic accent face.
+
+## SEO queue
+
+Planned and pending search work lives in `docs/seo-queue.md`. Add new findings there.

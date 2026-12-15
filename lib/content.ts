@@ -69,7 +69,7 @@ export const services: Service[] = [
     name: 'Company accounts',
     short: 'Accounts',
     icon: 'file',
-    title: 'Year-End Company Accounts | Ireland & UK',
+    title: 'Year-End Company Accounts in Ireland & the UK | Shiel',
     description: 'Year-end accounts prepared from reconciled records, kept in step with your company tax return and registry filing, by a named accountant on a fixed fee.',
     promise: 'Year-end accounts, *prepared and filed for you*',
     answer: 'Statutory accounts built from reconciled books, filed with the company registry and matched to your company tax return. You review and sign, and we handle the rest.',

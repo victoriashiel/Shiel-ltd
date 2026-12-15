@@ -7,7 +7,7 @@ import { pageMeta, webPageLd } from '@/lib/seo';
 import { site, whatsappLink } from '@/lib/site';
 
 const title = 'International Structures: Bulgaria & Georgia | Shiel';
-const description = 'Already registered in Ireland or setting up? With Sovereignty Global we help you explore whether a Bulgarian company, residency and Georgian banking could suit you.';
+const description = 'Registered in Ireland or setting up? With Sovereignty Global we help you explore whether a Bulgarian company, residency and Georgian banking suit you.';
 export const metadata = pageMeta({ title, description, path: '/countries/international', absoluteTitle: true });
 
 const sg = site.partner.url;

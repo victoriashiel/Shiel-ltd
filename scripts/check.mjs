@@ -45,6 +45,7 @@ for (const path of LIVE) {
 }
 
 const titles = new Map();
+const hreflang = new Map(); // page -> { lang: path }
 const descriptions = new Map();
 
 for (const file of html) {
@@ -73,6 +74,9 @@ for (const file of html) {
   }
 
   if (!/<link rel="canonical"/.test(src)) err(page, 'missing canonical');
+
+  const alts = [...src.matchAll(/<link rel="alternate" hrefLang="([^"]+)" href="https:\/\/www\.shiel\.ltd([^"]*)"/g)];
+  if (alts.length) hreflang.set(page, Object.fromEntries(alts.map((m) => [m[1], m[2] || '/'])));
   if (!/property="og:image"/.test(src)) err(page, 'missing og:image');
   const og = src.match(/property="og:image" content="https:\/\/www\.shiel\.ltd([^"]+)"/)?.[1];
   if (og && !exists(og)) err(page, `og image not generated: ${og}`);
@@ -95,6 +99,15 @@ for (const file of html) {
     const href = m[1].replace(/&amp;/g, '&');
     if (href.startsWith('/_next') || href.startsWith('//')) continue;
     if (!exists(href)) err(page, `broken link ${href}`);
+  }
+}
+
+// hreflang must be reciprocal: every page a page names as an alternate names it back.
+for (const [page, alts] of hreflang) {
+  if (!Object.values(alts).includes(page)) err(page, 'hreflang set does not include the page itself');
+  for (const [lang, target] of Object.entries(alts)) {
+    if (!exists(target)) err(page, `hreflang ${lang} points to missing ${target}`);
+    else if (lang !== 'x-default' && !Object.values(hreflang.get(target) ?? {}).includes(page)) err(page, `hreflang ${lang} target ${target} does not link back`);
   }
 }
 

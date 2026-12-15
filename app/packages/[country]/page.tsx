@@ -9,7 +9,7 @@ const copy = (c: CountryKey) => {
   const m = countryMeta[c];
   return {
     title: `Accounting Packages in ${c === 'united-kingdom' ? 'the UK' : m.label} from ${m.symbol}${fromPrice(c)} a Month`,
-    description: `Fixed monthly accounting packages in ${m.label} for companies, sole traders, contractors and online sellers, from ${m.symbol}${fromPrice(c)} a month with a named accountant.`,
+    description: `Fixed monthly accounting packages in ${c === 'united-kingdom' ? 'the UK' : m.label} for companies, sole traders, contractors and online sellers, from ${m.symbol}${fromPrice(c)} a month with a named accountant.`,
   };
 };
 
