@@ -35,6 +35,9 @@ export const sources = {
   ieIncorporation: { label: 'CRO: Company incorporation (Leaflet 1)', url: 'https://cro.ie/information-leaflets/company-incorporation-leaflet-1/' },
   ieOfficers: { label: 'CRO: Company officers, directors and secretaries', url: 'https://cro.ie/registration/company/incidental-obligations/company-officers/' },
   ieBeneficial: { label: 'CRO: Registering beneficial ownership', url: 'https://cro.ie/registration/beneficial-ownership/' },
+  ieAuditExempt: { label: 'CRO: Exemptions available in relation to financial statements', url: 'https://www.cro.ie/Annual-Return/Audit-Exemption' },
+  ieLateFiling: { label: 'CRO: Missed deadlines and late filing fees', url: 'https://www.cro.ie/Annual-Return/Missed-Deadlines' },
+  ieCT1Manual: { label: 'Revenue: Tax and Duty Manual Part 38-02-07, filing the CT1', url: 'https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-38/38-02-07.pdf' },
   bgPwC: { label: 'PwC Worldwide Tax Summaries: Bulgaria', url: 'https://taxsummaries.pwc.com/bulgaria' },
   ieRealLink: { label: 'Revenue: Tax and Duty Manual Misc.10, company incorporation and economic activity', url: 'https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/misc/misc-10-20190510091429.pdf' },
 } satisfies Record<string, Source>;
@@ -97,7 +100,7 @@ export const services: Service[] = [
       { title: 'Personal spending and drawings', text: 'Anything you paid for the company personally, or took out that was not salary or dividends.' },
     ],
     yourPart: ['Send statements and paperwork', 'Answer a short list of questions', 'Approve and sign the accounts'],
-    guides: ['irish-company-filing-deadlines', 'companies-house-identity-verification'],
+    guides: ['irish-company-filing-deadlines', 'dormant-company-ireland', 'companies-house-identity-verification'],
     audiences: ['limited-companies', 'startups-new-companies', 'non-resident-directors'],
   },
   {
@@ -281,7 +284,7 @@ export const services: Service[] = [
       { title: 'Existing records', text: 'Any tax registrations, payroll records and transactions already in place.' },
     ],
     yourPart: ['Share your company details', 'Agree which services you need', 'Approve any relevant agent authorisations'],
-    guides: ['set-up-a-limited-company-ireland', 'irish-company-non-resident-director', 'companies-house-identity-verification'],
+    guides: ['set-up-a-limited-company-ireland', 'dormant-company-ireland', 'irish-company-non-resident-director', 'companies-house-identity-verification'],
     audiences: ['startups-new-companies', 'non-resident-directors', 'contractors-freelancers'],
   },
   {

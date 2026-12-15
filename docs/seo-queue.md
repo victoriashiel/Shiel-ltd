@@ -23,10 +23,18 @@ Running list of search (SEO) and AI-search (GEO) work for www.shiel.ltd. Anythin
 - [x] Package page titles show the starting price
 - [x] Brand added to the year-end accounts title
 
+## Pass 3: titles (done 15 Dec 2026)
+
+- [x] Five guide titles over 60 characters shortened so Google doesn't cut them
+
+## Pass 4: new pages (done 15 Dec 2026)
+
+- [x] Guide: dormant and pre-trade Irish companies (`/guides/dormant-company-ireland`), linked from the accounts and new-company service pages. Author set to Victoria Locke; no reviewer named yet
+
 ## Next
 
-- [ ] Shorten the five guide titles over 60 characters so Google doesn't cut them
-- [ ] New guide: dormant and pre-trade Irish companies (matches the €79 plan)
+- [ ] Vic to read the dormant company guide and add a reviewer if one checks it
+- [ ] More guides that match plans: e.g. UK dormant company accounts, first-year CT1 for a new Irish company
 - [ ] Sitemap dates: `site.updated` doubles as the "sources checked" date on tools and country pages, so only bump it after re-checking those facts. Consider separate per-page dates
 
 ## Waiting on Vic

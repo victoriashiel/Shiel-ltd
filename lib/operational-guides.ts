@@ -59,7 +59,7 @@ export const operationalGuides: Guide[] = [
   },
   {
     slug: 'ecommerce-accounting-quote-checklist',
-    title: 'E-commerce Accounting Quote Checklist for Online Sellers',
+    title: 'E-commerce Accounting Quote Checklist',
     description: 'Compare e-commerce accounting quotes with a checklist for payouts, sales channels, stock, overseas filings and software costs.',
     headline: 'What should an *e-commerce accounting quote* cover?',
     answer: 'Ask each accountant to price the same stores, payment processors, filings and stock work. Share a representative month so they can explain what counts towards the plan limits and what would be billed separately.',
