@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { INDEXABLE, absolute, proof, site } from './site';
 import { team, type FAQ } from './content';
 import { countryKeys, type CountryKey } from './packages';
+import { updatedFor } from './updated';
 
 export function ogKey(path: string) {
   return path === '/' ? 'home' : path.slice(1).replace(/\//g, '--');
@@ -150,7 +151,7 @@ export function webPageLd({ path, name, description, type = 'WebPage' }: { path:
     description,
     isPartOf: { '@id': `${site.url}/#website` },
     about: { '@id': orgId },
-    dateModified: site.updated,
+    dateModified: updatedFor(path),
     author: { '@id': orgId },
     inLanguage: 'en',
   };

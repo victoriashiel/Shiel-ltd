@@ -31,17 +31,27 @@ Running list of search (SEO) and AI-search (GEO) work for www.shiel.ltd. Anythin
 
 - [x] Guide: dormant and pre-trade Irish companies (`/guides/dormant-company-ireland`), linked from the accounts and new-company service pages. Author set to Victoria Locke; no reviewer named yet
 
+## Pass 5: guides and dates (done 15 Dec 2026)
+
+- [x] Guide: dormant UK company (`/guides/dormant-company-uk`), linked from year-end accounts
+- [x] Guide: first CT1 for a new Irish company (`/guides/first-ct1-new-irish-company`), linked from tax and new-company pages. Mentions the Budget 2027 start-up relief extension to 2030 as announced; update once the Finance (No. 2) Act 2026 is signed
+- [x] Per-page dates in `lib/updated.ts` drive sitemap lastmod and schema dateModified. Add a line there when a page changes
+
 ## Next
 
-- [ ] Vic to read the dormant company guide and add a reviewer if one checks it
-- [ ] More guides that match plans: e.g. UK dormant company accounts, first-year CT1 for a new Irish company
-- [ ] Sitemap dates: `site.updated` doubles as the "sources checked" date on tools and country pages, so only bump it after re-checking those facts. Consider separate per-page dates
+- [ ] Vic to read the three new guides (dormant Ireland, dormant UK, first CT1) and add a reviewer if one checks them
+- [ ] Re-check facts on tools and country pages, then bump `site.updated` (it is shown as the sources-checked date)
+- [ ] Once the Finance (No. 2) Act 2026 is enacted, update start-up relief and preliminary tax thresholds in the first CT1 guide
+
+## Done by Vic
+
+- [x] Google Search Console set up (15 Dec 2026)
+- [x] Cloudflare Crawler Hints turned on (15 Dec 2026)
 
 ## Waiting on Vic
 
 - [ ] Google Business Profile, then ask clients for reviews (add review markup once real reviews exist)
 - [ ] Professional body membership or accreditation to show on the site
 - [ ] LinkedIn company page and directory listings (then add them to `sameAs` in `lib/seo.ts`)
-- [ ] Cloudflare dashboard: turn on Crawler Hints (sends IndexNow pings to Bing, which feeds ChatGPT search)
-- [ ] Google Search Console and Bing Webmaster Tools: confirm both are verified and the sitemap is submitted
+- [ ] Bing Webmaster Tools: confirm verified and sitemap submitted (can import from Search Console)
 - [ ] Confirm the business name, address and phone are the same everywhere (site, Google, Instagram, directories)
