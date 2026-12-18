@@ -15,12 +15,12 @@ const packagePaths = countryKeys.flatMap((c) => [`/packages/${c}`, ...segmentKey
 export const pageChanges: Record<string, string> = {
   '/': '2026-12-15',
   '/accounts': '2026-12-15',
-  '/tax': '2026-12-15',
+  '/tax': '2026-12-18',
   '/company-formation': '2026-12-15',
   '/countries/ireland': '2026-12-15',
-  '/countries/united-kingdom': '2026-12-15',
+  '/countries/united-kingdom': '2026-12-18',
   '/countries/international': '2026-12-15',
-  '/guides': '2026-12-15',
+  '/guides': '2026-12-18',
   ...Object.fromEntries(packagePaths.map((p) => [p, '2026-12-15'])),
 };
 

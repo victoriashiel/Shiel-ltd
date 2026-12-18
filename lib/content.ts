@@ -47,6 +47,15 @@ export const sources = {
   ieCT1Manual: { label: 'Revenue: Tax and Duty Manual Part 38-02-07, filing the CT1', url: 'https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-38/38-02-07.pdf' },
   bgPwC: { label: 'PwC Worldwide Tax Summaries: Bulgaria', url: 'https://taxsummaries.pwc.com/bulgaria' },
   ieRealLink: { label: 'Revenue: Tax and Duty Manual Misc.10, company incorporation and economic activity', url: 'https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/misc/misc-10-20190510091429.pdf' },
+  ukSAWho: { label: 'GOV.UK: Self Assessment, who must send a tax return', url: 'https://www.gov.uk/self-assessment-tax-returns/who-must-send-a-tax-return' },
+  ukSADeadlines: { label: 'GOV.UK: Self Assessment deadlines', url: 'https://www.gov.uk/self-assessment-tax-returns/deadlines' },
+  ukSAPenalties: { label: 'GOV.UK: Self Assessment penalties', url: 'https://www.gov.uk/self-assessment-tax-returns/penalties' },
+  ukSAPOA: { label: 'GOV.UK: Payments on account', url: 'https://www.gov.uk/understand-self-assessment-bill/payments-on-account' },
+  ukSAPay: { label: 'GOV.UK: Pay your Self Assessment tax bill', url: 'https://www.gov.uk/pay-self-assessment-tax-bill' },
+  ukDividendsReport: { label: 'GOV.UK: How to report tax on dividends', url: 'https://www.gov.uk/tax-on-dividends/how-to-report-tax-on-dividends' },
+  ukDirectorSA: { label: 'GOV.UK: Director information hub, Self Assessment for directors', url: 'https://www.gov.uk/guidance/director-information-hub-self-assessment-for-directors--2' },
+  ukSA102Notes: { label: 'HMRC: Employment notes (SA102 Notes 2026)', url: 'https://assets.publishing.service.gov.uk/media/69bd6a9c13101e99087049cc/SA102-Notes-2026.pdf' },
+  ukSATimely: { label: 'GOV.UK: Timely payments in Income Tax Self Assessment factsheet', url: 'https://www.gov.uk/government/publications/fiscal-events-2026-factsheets/timely-payments-in-income-tax-self-assessment-factsheet--2' },
 } satisfies Record<string, Source>;
 
 /* ---------------------------------------------------------------- services */
@@ -143,7 +152,7 @@ export const services: Service[] = [
       { title: 'Access to your tax account', text: 'Authority for us to act as your agent with Revenue or HMRC.' },
     ],
     yourPart: ['Share your income details', 'Review the return before it is filed', 'Pay the tax due'],
-    guides: ['first-ct1-new-irish-company', 'uk-corporation-tax-rates-marginal-relief', 'making-tax-digital-income-tax'],
+    guides: ['self-assessment-deadline-directors-uk', 'first-ct1-new-irish-company', 'uk-corporation-tax-rates-marginal-relief', 'making-tax-digital-income-tax'],
     audiences: ['limited-companies', 'sole-traders', 'contractors-freelancers'],
   },
   {
