@@ -55,6 +55,14 @@ export const sources = {
   ukDividendsReport: { label: 'GOV.UK: How to report tax on dividends', url: 'https://www.gov.uk/tax-on-dividends/how-to-report-tax-on-dividends' },
   ukDirectorSA: { label: 'GOV.UK: Director information hub, Self Assessment for directors', url: 'https://www.gov.uk/guidance/director-information-hub-self-assessment-for-directors--2' },
   ukSA102Notes: { label: 'HMRC: Employment notes (SA102 Notes 2026)', url: 'https://assets.publishing.service.gov.uk/media/69bd6a9c13101e99087049cc/SA102-Notes-2026.pdf' },
+  ieLoansParticipators: { label: 'Revenue: Loans to participators and associates', url: 'https://www.revenue.ie/en/companies-and-charities/corporation-tax-for-companies/close-companies/loans.aspx' },
+  ieS438Manual: { label: 'Revenue: Tax and Duty Manual Part 13-02-03, loans to participators', url: 'https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-13/13-02-03.pdf' },
+  ieS438Prelim: { label: 'Revenue: Tax and Duty Manual Part 13-02-04, preliminary tax on loans to participators', url: 'https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-13/13-02-04.pdf' },
+  ieCloseCompany: { label: 'Revenue: What is a close company?', url: 'https://www.revenue.ie/en/companies-and-charities/corporation-tax-for-companies/close-companies/what-is.aspx' },
+  iePrefLoans: { label: 'Revenue: Preferential loans', url: 'https://www.revenue.ie/en/employing-people/benefit-in-kind-for-employers/other-benefits/preferential-loans.aspx' },
+  ieCA239: { label: 'Companies Act 2014 (revised), section 239: loans to directors', url: 'https://revisedacts.lawreform.ie/eli/2014/act/38/section/239/revised/en/html' },
+  ieCA240: { label: 'Companies Act 2014 (revised), section 240: the 10% of relevant assets exception', url: 'https://revisedacts.lawreform.ie/eli/2014/act/38/section/240/revised/en/html' },
+  ieCA236: { label: 'Companies Act 2014 (revised), section 236: loans to directors not in writing', url: 'https://revisedacts.lawreform.ie/eli/2014/act/38/section/236/revised/en/html' },
   ukSATimely: { label: 'GOV.UK: Timely payments in Income Tax Self Assessment factsheet', url: 'https://www.gov.uk/government/publications/fiscal-events-2026-factsheets/timely-payments-in-income-tax-self-assessment-factsheet--2' },
 } satisfies Record<string, Source>;
 
@@ -116,7 +124,7 @@ export const services: Service[] = [
       { title: 'Personal spending and drawings', text: 'Anything you paid for the company personally, or took out that was not salary or dividends.' },
     ],
     yourPart: ['Send statements and paperwork', 'Answer a short list of questions', 'Approve and sign the accounts'],
-    guides: ['irish-company-filing-deadlines', 'dormant-company-ireland', 'dormant-company-uk', 'companies-house-identity-verification'],
+    guides: ['irish-company-filing-deadlines', 'directors-loan-account-ireland', 'dormant-company-ireland', 'dormant-company-uk', 'companies-house-identity-verification'],
     audiences: ['limited-companies', 'startups-new-companies', 'non-resident-directors'],
   },
   {

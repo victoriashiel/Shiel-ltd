@@ -7,7 +7,7 @@ To add a topic, add a row with status `planned`. To skip one, set its status to 
 | Date | Slug | Topic | Country | Plan it supports | Link from | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-18 | self-assessment-deadline-directors-uk | Self Assessment by 31 January for UK company directors: who must file, what to include, paying the bill and payments on account | United Kingdom | UK limited company | /tax | published |
-| 2026-12-22 | directors-loan-account-ireland | Director's loan account in an Irish company: what it is, overdrawn balances, close company rules and how to clear it | Ireland | Ireland limited company | /accounts | planned |
+| 2026-12-22 | directors-loan-account-ireland | Director's loan account in an Irish company: what it is, overdrawn balances, close company rules and how to clear it | Ireland | Ireland limited company | /accounts | published |
 | 2026-12-25 | amazon-seller-payout-reconciliation | Reconciling Amazon seller payouts: sales, fees, refunds, reserves and VAT, for UK and Irish sellers | E-commerce | E-commerce | /bookkeeping | planned |
 | 2026-12-29 | rct-subcontractors-ireland | Relevant Contracts Tax (RCT) for Irish subcontractors: rates, deduction authorisations, eRCT and claiming credits | Ireland | Ireland contractor | /tax | planned |
 | 2027-01-01 | salary-or-dividends-uk-directors | Salary or dividends for UK directors in 2026/27: the usual mix, NI thresholds, dividend tax rates and when it changes | United Kingdom | UK limited company | /payroll | planned |
