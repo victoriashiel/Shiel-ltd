@@ -1,8 +1,8 @@
 'use client';
 
-import { m, useInView, useReducedMotion } from 'motion/react';
+import { m, useInView } from 'motion/react';
 import { ArrowLeft, CheckCheck, Mic, Paperclip, Phone, Smile, UserRound, Video } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { whatsappLink } from '@/lib/site';
 
 type Message = { from: 'you' | 'them'; time: string; text?: string; list?: { done: boolean; text: string }[] };
@@ -26,9 +26,20 @@ const messages: Message[] = [
 const wallpaper =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='%23ffffff' stroke-opacity='0.035' stroke-width='1.5'%3E%3Ccircle cx='14' cy='16' r='6'/%3E%3Cpath d='M52 10h14v10H52zM30 50l8 8 12-14M62 56a6 6 0 1 0 0 .1M8 62h12M14 56v12'/%3E%3C/svg%3E\")";
 
+// Match the server-rendered markup on the first client render, then respect the
+// user's motion preference. Reading it during hydration can change the number
+// of rendered message bubbles and force React to remount the page.
+function subscribeMotion(callback: () => void) {
+  const media = matchMedia('(prefers-reduced-motion: reduce)');
+  media.addEventListener('change', callback);
+  return () => media.removeEventListener('change', callback);
+}
+const readMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const serverMotion = () => false;
+
 // A small animated illustration of messaging your accountant. Tapping it opens a real WhatsApp chat.
 export function HeroCard() {
-  const reduce = useReducedMotion();
+  const reduce = useSyncExternalStore(subscribeMotion, readMotion, serverMotion);
   // The conversation plays once the card is on screen, which on phones is after scrolling.
   const ref = useRef<HTMLAnchorElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.75 });
