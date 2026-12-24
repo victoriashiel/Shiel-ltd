@@ -111,7 +111,7 @@ export default async function Page({ params }: { params: Promise<{ tool: string 
       </Section>
       <Section tone="muted" label="How it works">
         <SectionHead title="How it’s *worked out*" lead="How the tool works and what to check before using the result." />
-        <ExplainSwitch items={p.explain} />
+        {p.explain.length === 1 ? <p className="card max-w-3xl p-5 text-ink-2 sm:p-6 sm:text-lg">{p.explain[0].text}</p> : <ExplainSwitch items={p.explain} />}
         <ul className="mt-6 grid gap-3 md:grid-cols-2">
           {t.guides.map((slug) => (
             <li key={slug}>

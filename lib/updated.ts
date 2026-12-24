@@ -13,7 +13,7 @@ import { site } from './site';
 const packagePaths = countryKeys.flatMap((c) => [`/packages/${c}`, ...segmentKeys.map((s) => `/packages/${c}/${s}`)]);
 
 export const pageChanges: Record<string, string> = {
-  '/': '2026-12-15',
+  '/': '2026-12-24',
   '/about': '2026-12-24',
   '/contact': '2026-12-24',
   '/professional-disclosure': '2026-12-24',
