@@ -1,3 +1,4 @@
+import { seoGuides } from './seo-guides';
 import { operationalGuides } from './operational-guides';
 import { sources, type FAQ, type Source } from './content';
 import { countryMeta, fromPrice, setupPlan, type CountryKey } from './packages';
@@ -299,11 +300,9 @@ export const guides: Guide[] = [
     headline: 'How much does an accountant cost *for a small business*?',
     answer: `A fixed monthly fee for a small business typically covers bookkeeping, year-end accounts, tax returns and filings. At Shiel, plans start at ${price('ireland')} a month in Ireland and ${price('united-kingdom')} in the UK for a company that is not yet trading, with trading plans priced by business type, transaction volume and payroll size.`,
     published: '2026-10-29',
-    updated: '2026-10-29',
-    readMinutes: 4,
+    updated: '2026-12-24',
+    readMinutes: 6,
     topic: 'Pricing',
-    author: 'thomas-langford',
-    reviewer: 'elena-rossi',
     tool: { href: '/packages', label: 'Build your price' },
     body: [
       { type: 'h2', id: 'prices', text: 'Starting prices by business type' },
@@ -321,12 +320,16 @@ export const guides: Guide[] = [
       { type: 'ul', items: ['Bookkeeping from your bank feeds', 'Year-end accounts and the company tax return', 'The annual registry filing', 'The director’s personal return', 'VAT returns where you are registered', 'A named person to ask, with a response time'] },
       { type: 'h2', id: 'hourly-vs-fixed', text: 'How to compare hourly and fixed fees' },
       { type: 'p', text: 'Ask for an hourly rate and estimated hours for the full year, including year-end. For example, 24 hours of routine work and six hours at year-end at €75 per hour would cost €2,250 before VAT. A €170 monthly package would cost €2,040 over the same year, before any setup, software or work outside the scope. These rates are illustrations. Use your own quotes and compare the same work and tax treatment.' },
+      { type: 'h2', id: 'overpaying', text: 'Am I paying too much for my accountant?' },
+      { type: 'p', text: 'Check the annual total of your current fee, not just the monthly amount. Compare the same work, volume limits and reporting period. A five-invoice consulting business needs a different level of support from a retailer with multiple payment processors, stock and staff. A lower fee is not necessarily better if you will have to buy the missing work separately.' },
+      { type: 'ul', items: ['List the filings, bookkeeping, payroll and software you currently pay for.', 'Check whether the annual accounts and tax returns are part of the written scope.', 'Ask how additional transactions, historical work and changing payroll are priced.', 'Confirm whether your existing records are portable if you switch.'] },
       { type: 'h2', id: 'oneoff', text: 'One-off costs' },
       { type: 'p', text: `Switching to us is free. New businesses can add a one-off setup, for example ${setup('ireland', 'sole-trader')} for a new Irish sole trader or ${setup('united-kingdom', 'contractor')} for a new UK contractor company, and records that have fallen behind are quoted before any catch-up work starts.` },
     ],
     faqs: [
       { q: 'How much does an accountant cost a month for a small company?', a: `Limited company plans start at ${price('ireland', 'limited-company')} a month in Ireland and ${price('united-kingdom', 'limited-company')} in the UK for a company that is not yet trading. Trading plans then rise with transactions and payroll.` },
       { q: 'Is a fixed fee better than paying by the hour?', a: 'For routine work, usually. You know the cost in advance and can ask questions without worrying about the meter running. One-off projects are quoted separately.' },
+      { q: 'How do I compare two accountancy quotes?', a: 'Compare twelve months of charges plus other annual costs on the same basis, including the same filings and bookkeeping limits. Use the fee comparison tool linked below.' },
       { q: 'Is there a charge to switch accountant?', a: 'Not with us. We handle the handover from your previous accountant at no charge.' },
     ],
     sources: [],
@@ -616,6 +619,7 @@ export const guides: Guide[] = [
     sources: [sources.ukIDV, sources.ukIDVRollout, sources.ukCS],
   },
   ...operationalGuides,
+  ...seoGuides,
 ];
 
 export const guideBySlug = Object.fromEntries(guides.map((g) => [g.slug, g]));

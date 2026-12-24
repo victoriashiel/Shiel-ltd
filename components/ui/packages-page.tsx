@@ -6,6 +6,7 @@ import { FaqList, JsonLd, Section, SectionHead } from './primitives';
 import { addOns, countryKeys, extras, countryMeta, explorerData, fromPrice, monthlyPlans, segmentKeys, segmentMeta, setupPlan, type CountryKey, type SegmentKey } from '@/lib/packages';
 import { absolute, whatsappLink } from '@/lib/site';
 import { orgId, webPageLd } from '@/lib/seo';
+import { oneOffServices } from '@/lib/one-off-services';
 import { pricingFaqs } from '@/lib/content';
 
 const included = [
@@ -80,6 +81,7 @@ export function PackagesPage({ country, segment, path, trail, headline, answer, 
       <Section label="Other fees">
         <SectionHead title="Other *fees*" lead="One-off and occasional work, priced up front. Anything unusual is quoted before we start." />
         <AddOns country={c} />
+        <div className="mt-5 flex flex-wrap gap-3"><Link href="/tools/accountant-fee-comparison" className="chip">Compare accountant fees →</Link><Link href="/tools/accountant-quote-checklist" className="chip">Quote comparison checklist →</Link><Link href="/tools/catch-up-bookkeeping-estimator" className="chip">Estimate catch-up fees →</Link></div>
         <Link href="/guides/how-much-does-an-accountant-cost" className="link-arrow mt-5 inline-flex">Read the guide to comparing accounting fees <span aria-hidden="true">→</span></Link>
         {(!segment || segment === 'ecommerce') && <Link href="/guides/ecommerce-accounting-quote-checklist" className="link-arrow mt-3 block">Compare quotes for an online shop <span aria-hidden="true">→</span></Link>}
         {!country && <p className="mt-4 text-sm text-muted">Showing Irish fees. UK fees are shown in pounds on the UK pricing page.</p>}
@@ -135,7 +137,7 @@ function AddOns({ country }: { country: CountryKey }) {
           <dl className="px-5 pb-4">
             {g.items.map(([k, v]) => (
               <div key={k} className="flex justify-between gap-4 border-t border-line py-3 text-sm">
-                <dt className="text-muted">{k}</dt>
+                <dt className="text-muted">{oneOffServices.some(x => x.fee === k) ? <Link className="underline underline-offset-2 hover:text-ink" href={'/services/' + oneOffServices.find(x => x.fee === k)!.slug}>{k}</Link> : k}</dt>
                 <dd className="text-right font-semibold whitespace-nowrap">{v}</dd>
               </div>
             ))}
