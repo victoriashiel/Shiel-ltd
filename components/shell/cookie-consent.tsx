@@ -121,13 +121,13 @@ export function CookieConsent() {
 
   return (
     <section id="cookie-preferences" tabIndex={-1} aria-labelledby="cookie-title"
-      className="fixed inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-[60] max-w-md rounded-2xl border border-white/20 bg-[#0b1718] p-5 text-[#f6f5f0] shadow-xl sm:right-auto sm:left-6 lg:bottom-6">
+      className="fixed inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-[60] max-h-[calc(100dvh-7rem)] max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-white/20 bg-[#0b1718] p-3 text-[#f6f5f0] sm:p-5 shadow-xl sm:right-auto sm:left-6 lg:bottom-6">
       <h2 id="cookie-title" className="font-display text-lg font-semibold">Analytics cookies</h2>
-      <p className="mt-2 text-sm leading-relaxed">
+      <p className="mt-1 text-sm leading-snug sm:mt-2 sm:leading-relaxed">
         With your permission, we use Google Analytics to see which pages people use, how they find us and how they choose to get in touch.
         You can change your choice in Cookie settings. <Link href="/cookies" className="underline">Cookie policy</Link>
       </p>
-      <div className="mt-4 grid grid-cols-2 gap-2">
+      <div className="mt-2 grid grid-cols-2 gap-2 sm:mt-4">
         <button type="button" className="min-h-11 rounded-xl border border-white/40 px-2 text-sm font-semibold hover:bg-white/10" onClick={() => choose('reject')}>Reject analytics</button>
         <button type="button" className="min-h-11 rounded-xl border border-white/40 px-2 text-sm font-semibold hover:bg-white/10" onClick={() => choose('allow')}>Allow analytics</button>
       </div>

@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
@@ -21,3 +21,11 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+      - name: Install mobile browser test dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/shiel-mobile" --no-save --no-audit --no-fund playwright@1.58.2
+          "$RUNNER_TEMP/shiel-mobile/node_modules/.bin/playwright" install --with-deps chromium webkit
+      - name: Mobile regression checks
+        env:
+          PLAYWRIGHT_DIR: ${{ runner.temp }}/shiel-mobile
+        run: node scripts/mobile-check.mjs

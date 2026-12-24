@@ -23,7 +23,14 @@ export function ServiceExplorer({ services, fromLabel }: { services: ExplorerSer
   const select = (i: number, d = i >= active ? 1 : -1) => {
     setDir(d);
     setActive(i);
-    tabs.current[i]?.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });
+    const button = tabs.current[i];
+    const list = button?.parentElement;
+    if (button && list && list.scrollWidth > list.clientWidth) {
+      const left = button.getBoundingClientRect().left - list.getBoundingClientRect().left + list.scrollLeft;
+      if (left < list.scrollLeft || left + button.offsetWidth > list.scrollLeft + list.clientWidth) {
+        list.scrollTo({ left, behavior: 'auto' });
+      }
+    }
   };
 
   const step = (to: number) => {
@@ -39,7 +46,7 @@ export function ServiceExplorer({ services, fromLabel }: { services: ExplorerSer
       <div
         role="tablist"
         aria-label="Services"
-        className="flex gap-1.5 overflow-x-auto p-1 [scrollbar-width:none] lg:flex-col lg:gap-0.5 lg:overflow-visible lg:p-2"
+        className="relative flex min-w-0 gap-1.5 overflow-x-auto overscroll-x-contain p-1 [scrollbar-width:none] lg:flex-col lg:gap-0.5 lg:overflow-visible lg:p-2"
         onKeyDown={(e) => {
           if (['ArrowDown', 'ArrowRight'].includes(e.key)) {
             e.preventDefault();
@@ -72,7 +79,7 @@ export function ServiceExplorer({ services, fromLabel }: { services: ExplorerSer
               aria-controls={`${id}-panel`}
               tabIndex={on ? 0 : -1}
               onClick={() => select(i)}
-              className={`relative flex shrink-0 items-center gap-3 rounded-xl px-3.5 py-2.5 text-left font-display text-[0.95rem] font-semibold whitespace-nowrap transition-colors lg:py-3 ${
+              className={`relative flex min-h-11 shrink-0 items-center gap-3 rounded-xl px-3.5 py-2.5 text-left font-display text-[0.95rem] font-semibold whitespace-nowrap transition-colors lg:py-3 ${
                 on ? 'text-ink' : 'text-muted hover:bg-surface-2/70 hover:text-ink'
               }`}
             >
@@ -98,17 +105,7 @@ export function ServiceExplorer({ services, fromLabel }: { services: ExplorerSer
             animate="center"
             exit="exit"
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            // Swipe left or right on the panel to move between services.
-            drag="x"
-            dragConstraints={{ left: 0, right: 0 }}
-            dragElastic={0.25}
-            dragSnapToOrigin
-            onDragEnd={(_, { offset, velocity }) => {
-              if (offset.x < -60 || velocity.x < -400) step(active + 1);
-              else if (offset.x > 60 || velocity.x > 400) step(active - 1);
-            }}
-            style={{ touchAction: 'pan-y' }}
-            className="relative flex h-full cursor-grab flex-col p-6 select-none active:cursor-grabbing sm:p-8 lg:min-h-[25rem] lg:cursor-auto"
+            className="relative flex h-full min-w-0 flex-col p-4 sm:p-8 lg:min-h-[25rem]"
           >
             <div className="flex items-start justify-between gap-4">
               <span className="grid size-12 place-items-center rounded-2xl bg-white/10 text-mint">
