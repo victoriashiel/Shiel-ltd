@@ -22,13 +22,13 @@ export function PriceTeaser({ data }: { data: TeaserData }) {
   const max = Math.max(...plans.map((p) => p.price));
 
   return (
-    <div className="card overflow-hidden p-2 shadow-card">
-      <div className="grid gap-3 p-3 sm:p-4">
+    <div className="card min-w-0 overflow-hidden p-2 shadow-card">
+      <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 p-3 sm:p-4">
         <Segmented label="Country" value={country} onChange={setCountry} options={data.countries.map((c) => ({ value: c.key, label: c.label }))} />
         <Segmented label="Business type" size="sm" value={seg} onChange={setSeg} options={data.segments.map((s) => ({ value: s.key, label: s.label }))} />
       </div>
       <div className="rounded-[1rem] bg-surface-2/70 p-5 sm:p-6">
-        <div className="flex items-end justify-between gap-4">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="text-sm text-muted">Monthly plans from</p>
             <p className="font-display text-5xl font-bold tracking-tight sm:text-6xl" aria-live="polite">
@@ -51,13 +51,13 @@ export function PriceTeaser({ data }: { data: TeaserData }) {
                 initial={{ opacity: 0, x: 16 }}
                 animate={{ opacity: 1, x: 0, transition: { delay: i * 0.04 } }}
                 exit={{ opacity: 0, x: -16 }}
-                className="flex items-center justify-between rounded-xl bg-surface px-4 py-3"
+                className="flex items-center justify-between gap-2 rounded-xl bg-surface px-3 py-3 sm:px-4"
               >
-                <span className="flex items-center gap-2 font-medium">
+                <span className="flex min-w-0 flex-wrap items-center gap-1.5 font-medium">
                   {p.name}
                   {p.popular && <span className="rounded-full bg-clay-soft px-2 py-0.5 text-xs font-semibold text-clay-ink">Popular</span>}
                 </span>
-                <span className="font-display font-semibold tabular-nums">
+                <span className="shrink-0 font-display font-semibold tabular-nums">
                   {symbol}
                   {p.price}
                 </span>
