@@ -182,10 +182,14 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
 
   const choose = (nc: string, ns: string) => {
     interacted.current = true;
-    if (nc !== country || ns !== seg) setRequests([]);
+    if (nc !== country || ns !== seg) {
+      setRequests([]);
+      setCounts({});
+      setSetupOn(false);
+    }
     setCountry(nc);
     setSeg(ns);
-    if (ns !== seg) {
+    if (nc !== country || ns !== seg) {
       setPick(popularIndex(data.plans[nc][ns].plans.filter((p) => !p.oneOff)));
       setAnswers([]);
       setSetupOn(false);
@@ -368,7 +372,7 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
         <p className="text-muted">Add only what you need. You can continue with the package on its own.</p>
         <ul className="mt-3 divide-y divide-line rounded-[var(--radius)] border border-line bg-surface">
           {setup && (
-            <li className="flex items-center gap-4 px-4 py-3.5 sm:px-5">
+            <li className="flex flex-wrap items-center gap-3 px-4 py-3.5 sm:flex-nowrap sm:gap-4 sm:px-5">
               <span className="min-w-0 flex-1">
                 <span className="block font-semibold">{setup.name}</span>
                 <span className="block text-sm text-muted">One-off, {money(setup.price)}. For new businesses.</span>
@@ -485,7 +489,7 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
         <HourlyComparison key={country} currency={c.symbol} monthly={total} startingAt={fromTotal} setup={setupOn && setup ? setup.price : 0} />
       </div>
 
-      <div className="sticky bottom-[5.6rem] z-30 mt-5 rounded-[var(--radius)] border border-white/10 bg-[#0b1718] p-3 text-white shadow-lift lg:bottom-4">
+      <div className="relative z-10 mt-5 lg:sticky lg:z-30 rounded-[var(--radius)] border border-white/10 bg-[#0b1718] p-3 text-white shadow-lift lg:bottom-4">
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           {step > 0 && (
             <button type="button" aria-label={`Back to ${stages[step - 1]}`} onClick={() => navigate(step - 1)} className="grid size-11 shrink-0 place-items-center rounded-full border border-white/25 hover:bg-white/10">
@@ -497,7 +501,7 @@ export function PriceBuilder({ data, extras, initialCountry, initialSegment, syn
             {setupOn && setup && <p className="text-xs text-white/75">+ {money(setup.price)} one-off</p>}
           </div>
           {step < 2 ? (
-            <button type="button" onClick={() => navigate(step + 1)} className="btn btn-primary btn-sm min-h-11 shrink-0">
+            <button type="button" onClick={() => navigate(step + 1)} className="btn btn-primary btn-sm min-h-11 max-sm:w-full sm:shrink-0">
               {step === 0 ? 'Choose add-ons' : 'Review quote'}<ArrowRight className="size-4" aria-hidden="true" />
             </button>
           ) : (
