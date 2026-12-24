@@ -36,8 +36,9 @@ try {
       const context = await browser.newContext({ ...device, reducedMotion, serviceWorkers: 'block' });
       const page = await context.newPage();
       const errors = [];
-      page.on('pageerror', e => errors.push(e.message));
+      page.on('pageerror', e => { const detail = page.url() + ': ' + e.message; console.error(detail, e.stack); errors.push(detail); });
       const visit = async path => {
+        console.log('Checking', engine.name(), device.viewport.width, path);
         const response = await page.goto(base + path, { waitUntil: 'networkidle' });
         assert.equal(response.status(), 200, path);
         assert.equal(await page.locator('main').count(), 1);
