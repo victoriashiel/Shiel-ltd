@@ -1,6 +1,6 @@
 // Shiel service worker: caches static assets and visited public pages so the
 // site opens quickly and shows an offline page when there is no connection.
-const VERSION = 'shiel-v5';
+const VERSION = 'shiel-v6';
 const STATIC = `${VERSION}-static`;
 const PAGES = `${VERSION}-pages`;
 

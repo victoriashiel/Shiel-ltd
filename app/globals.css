@@ -430,3 +430,8 @@
 @media (hover: none) {
   .btn:hover, .card-hover:hover { transform: none; }
 }
+
+/* Native accordion state is authoritative on touch screens; avoid deferred Safari close transitions. */
+@media (max-width: 1023px) {
+  .acc::details-content { transition: none; }
+}
