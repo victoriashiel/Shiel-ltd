@@ -90,8 +90,8 @@ try {
       // Opening a different panel immediately after closing must not restore the old one.
       await nav.getByRole('button', { name: 'More', exact: true }).tap();
       await dialog.waitFor({ timeout: 1000 });
-      await dialog.getByRole('link', { name: 'Guides', exact: true }).tap();
-      await page.waitForURL('**/guides');
+      await dialog.getByRole('link', { name: 'Free tools', exact: true }).tap();
+      await page.waitForURL('**/tools');
       assert.equal(await page.locator('[data-sheet-layer]').count(), 0, 'Navigation must remove the sheet');
       await visit('/');
       const faq = page.locator('details.acc').first();
