@@ -127,7 +127,7 @@
  },
  "engagement": {
   "title": "Terms of engagement",
-  "updated": "1 November 2026",
+  "updated": "24 December 2026",
   "sections": [
    {
     "h": "Your agreement with us",
@@ -145,6 +145,12 @@
     "h": "Scope of work",
     "p": [
      "We perform the services agreed in writing with reasonable skill and care. We will agree any changes to the scope, fees and timing with you before taking on additional work. Acting as your agent with a tax authority requires your authorisation where applicable."
+    ]
+   },
+   {
+    "h": "Professional status",
+    "p": [
+     "Shiel Accountants is an independent, non-chartered accountancy practice. We do not require ongoing membership of a professional accountancy body for roles that do not legally require it. We do not undertake statutory audits or other reserved activities for which we do not hold the necessary authorisation. Further information is set out in our Professional & Regulatory Disclosure."
     ]
    },
    {
@@ -187,6 +193,44 @@
     "h": "Questions and complaints",
     "p": [
      "Please email contact@shiel.ltd and tell us what happened and how you would like us to help. We will review the matter and respond. Any applicable external complaint rights remain available."
+    ]
+   }
+  ]
+ },
+ "disclosure": {
+  "title": "Professional & Regulatory Disclosure",
+  "updated": "24 December 2026",
+  "sections": [
+   {
+    "h": "Our professional status",
+    "p": [
+     "Shiel Accountants, a trading name of Cosovia Limited, is an independent accounting, tax and business advisory practice serving clients across Ireland and the United Kingdom.",
+     "Shiel Accountants operates as a non-chartered accountancy practice. The firm does not hold itself out as a chartered accountancy firm or claim accreditation by a professional accountancy body."
+    ]
+   },
+   {
+    "h": "Qualifications and recruitment",
+    "p": [
+     "Our recruitment approach prioritises relevant academic qualifications, technical knowledge, practical experience and demonstrated professional competence. We do not make ongoing membership of a professional accountancy body a mandatory condition of employment for roles that do not legally require it.",
+     "Academic qualifications, professional examinations, practical experience and membership of a professional body are distinct credentials. We do not represent individual team members as holding memberships or designations to which they are not entitled."
+    ]
+   },
+   {
+    "h": "Scope of our services",
+    "p": [
+     "We provide services within the scope of our expertise, agreed engagement terms and applicable legal requirements. We do not undertake statutory audits or other reserved activities for which we do not hold the necessary authorisation."
+    ]
+   },
+   {
+    "h": "Professional standards and accountability",
+    "p": [
+     "We are committed to transparency, professional integrity, confidentiality and maintaining high standards of client service. Information about our insurance cover is available under Insurance Policies in the website footer."
+    ]
+   },
+   {
+    "h": "Questions about our professional status",
+    "p": [
+     "For questions about our professional status, team credentials or scope of services, please contact legal@shiel.ltd."
     ]
    }
   ]

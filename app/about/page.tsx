@@ -99,6 +99,11 @@ export default function Page() {
         </div>
       </Section>
 
+      <Section id="professional-status" label="Professional status">
+        <SectionHead title="An independent accountancy practice" />
+        <p className="max-w-[42rem] text-lg text-muted">Our recruitment approach prioritises relevant academic qualifications, technical knowledge, practical experience and demonstrated competence. We operate as a non-chartered accountancy practice and do not require ongoing professional body membership for roles that do not legally require it.</p>
+      </Section>
+
       <Section id="insurance" label="Insurance" className="scroll-mt-20">
         <SectionHead title="Insurance cover" />
         <Link href="/insurance-policies" className="link-arrow">View our insurance policies and certificates</Link>

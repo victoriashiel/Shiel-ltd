@@ -14,6 +14,9 @@ const packagePaths = countryKeys.flatMap((c) => [`/packages/${c}`, ...segmentKey
 
 export const pageChanges: Record<string, string> = {
   '/': '2026-12-15',
+  '/about': '2026-12-24',
+  '/professional-disclosure': '2026-12-24',
+  '/terms-of-engagement': '2026-12-24',
   '/accounts': '2026-12-22',
   '/tax': '2026-12-18',
   '/company-formation': '2026-12-15',

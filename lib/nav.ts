@@ -13,6 +13,7 @@ export const nav = {
   tools: tools.map<NavLink>((t) => ({ href: `/tools/${t.slug}`, label: t.name })),
   policies: [
     { href: '/insurance-policies', label: 'Insurance Policies' },
+    { href: '/professional-disclosure', label: 'Professional Status' },
     { href: '/privacy', label: 'Privacy Policy' },
     { href: '/cookies', label: 'Cookie Policy' },
     { href: '/terms', label: 'Website Terms' },
