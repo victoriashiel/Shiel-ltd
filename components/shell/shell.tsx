@@ -2,16 +2,13 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
-import dynamic from 'next/dynamic';
 import { LazyMotion } from 'motion/react';
 import { Header } from './header';
 import { TabBar } from './tab-bar';
 
-// Sheets and search are only fetched once someone opens them.
-const TalkSheet = dynamic(() => import('./sheets').then((m) => m.TalkSheet), { ssr: false });
-const MoreSheet = dynamic(() => import('./sheets').then((m) => m.MoreSheet), { ssr: false });
-const ServicesSheet = dynamic(() => import('./sheets').then((m) => m.ServicesSheet), { ssr: false });
-const SearchPalette = dynamic(() => import('./search').then((m) => m.SearchPalette), { ssr: false });
+import { TalkSheet, MoreSheet, ServicesSheet } from './sheets';
+import { SearchPalette } from './search';
+
 const loadFeatures = () => import('./motion-features').then((m) => m.default);
 
 type SheetKind = 'talk' | 'more' | 'services' | 'search' | null;
@@ -27,17 +24,9 @@ export const useShell = () => useContext(ShellContext);
 
 export function Shell({ children }: { children: ReactNode }) {
   const [sheet, setSheetState] = useState<SheetKind>(null);
-  const [used, setUsed] = useState<Set<string>>(() => new Set());
-  const setSheet = useCallback((k: SheetKind | ((s: SheetKind) => SheetKind)) => {
-    setSheetState((prev) => {
-      const next = typeof k === 'function' ? k(prev) : k;
-      if (next) setUsed((u) => (u.has(next) ? u : new Set(u).add(next)));
-      return next;
-    });
-  }, []);
   const [install, setInstall] = useState<InstallEvent | null>(null);
   const pathname = usePathname();
-  const close = useCallback(() => setSheet(null), [setSheet]);
+  const close = useCallback(() => setSheetState(null), []);
 
   // Close any sheet when the route changes.
   const [lastPath, setLastPath] = useState(pathname);
@@ -50,7 +39,7 @@ export function Shell({ children }: { children: ReactNode }) {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setSheet((s) => (s === 'search' ? null : 'search'));
+        setSheetState((s) => (s === 'search' ? null : 'search'));
       }
     };
     const onInstall = (e: Event) => {
@@ -59,21 +48,16 @@ export function Shell({ children }: { children: ReactNode }) {
     };
     window.addEventListener('keydown', onKey);
     window.addEventListener('beforeinstallprompt', onInstall);
-    // Fetch the sheets once the page is idle so the first tap opens them instantly.
-    const warm = () => void import('./sheets');
-    const idle = typeof requestIdleCallback === 'function' ? requestIdleCallback(warm) : setTimeout(warm, 2000);
     if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production') {
       navigator.serviceWorker.register('/sw.js').catch(() => {});
     }
     return () => {
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('beforeinstallprompt', onInstall);
-      if (typeof cancelIdleCallback === 'function') cancelIdleCallback(idle as number);
-      else clearTimeout(idle);
     };
-  }, [setSheet]);
+  }, []);
 
-  const value = useMemo(() => ({ open: setSheet, install, clearInstall: () => setInstall(null) }), [install, setSheet]);
+  const value = useMemo(() => ({ open: setSheetState, install, clearInstall: () => setInstall(null) }), [install]);
 
   return (
     <ShellContext.Provider value={value}>
@@ -81,10 +65,10 @@ export function Shell({ children }: { children: ReactNode }) {
         <Header />
         {children}
         <TabBar />
-        {used.has('talk') && <TalkSheet open={sheet === 'talk'} onClose={close} />}
-        {used.has('more') && <MoreSheet open={sheet === 'more'} onClose={close} />}
-        {used.has('services') && <ServicesSheet open={sheet === 'services'} onClose={close} />}
-        {used.has('search') && <SearchPalette open={sheet === 'search'} onClose={close} />}
+        {sheet === 'talk' && <TalkSheet open onClose={close} />}
+        {sheet === 'more' && <MoreSheet open onClose={close} />}
+        {sheet === 'services' && <ServicesSheet open onClose={close} />}
+        {sheet === 'search' && <SearchPalette open onClose={close} />}
       </LazyMotion>
     </ShellContext.Provider>
   );
