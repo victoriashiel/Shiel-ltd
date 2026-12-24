@@ -55,3 +55,16 @@ Running list of search (SEO) and AI-search (GEO) work for www.shiel.ltd. Anythin
 - [ ] LinkedIn company page and directory listings (then add them to `sameAs` in `lib/seo.ts`)
 - [ ] Bing Webmaster Tools: confirm verified and sitemap submitted (can import from Search Console)
 - [ ] Confirm the business name, address and phone are the same everywhere (site, Google, Instagram, directories)
+
+## December 24: search-intent expansion
+
+- Six one-off service pages, using the published add-on fee schedule, visible scope and official sources. Linked from pricing and services.
+- Five original guides for software, AI, overdue bookkeeping, profit versus cash flow and bookkeeping mistakes; expanded the fee guide and topic interlinks.
+- Added fee comparison, catch-up estimator, cash flow illustration, health checklist and downloadable quote checklist. Existing pricing estimator remains at /packages#price.
+- Sitemap, internal search, OG images and route metadata use the route catalogue. Production is indexable.
+
+### Measure impact after deployment
+
+Search Console is documented as already set up. Confirm the new pages in the live sitemap, submit the sitemap or request indexing for the six service pages in Search Console, and monitor page/query impressions, clicks, CTR and average position monthly, segmented by Ireland and United Kingdom. Allow time for crawling; no ranking guarantee.
+
+The existing consent-aware GA4 implementation records quote_review, enquiry_review and contact_click. Added seo_tool_action with only tool_name (no financial inputs or personal data). In GA4, use landing page/source and these events to review organic engagement; configure quote_review and contact_click as key events if appropriate, noting that an outbound contact click is not a confirmed enquiry or sale. Verify DebugView or Realtime after consenting and interacting with a tool. Never add duplicate measurement tags. Use UTM source=linkedin, medium=organic_social and campaign=seo_guides on future shared guide URLs. Search Console property, sitemap submission and GA4 key-event dashboard settings require authorised account access; do not imply they were changed by this code.

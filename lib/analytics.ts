@@ -16,6 +16,7 @@ export function analyticsAllowed() {
 type Channel = 'email' | 'whatsapp';
 type Journey = 'enquiry' | 'quote' | 'general';
 type EventParams = {
+  seo_tool_action: { tool_name: string };
   quote_review: Record<string, never>;
   enquiry_review: Record<string, never>;
   contact_click: { contact_method: Channel; contact_journey: Journey };

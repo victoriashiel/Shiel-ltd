@@ -3,6 +3,7 @@ import { ArrowRight, Check, MessageCircle } from 'lucide-react';
 import { ServiceFinder } from '@/components/tools/service-finder';
 import { ClientPanel, PageHero } from '@/components/ui/hero';
 import { Button, FaqList, JsonLd, Section, SectionHead, Steps, serviceIcons } from '@/components/ui/primitives';
+import { oneOffServices } from '@/lib/one-off-services';
 import { services } from '@/lib/content';
 import { pageMeta, webPageLd } from '@/lib/seo';
 import { proof } from '@/lib/site';
@@ -107,6 +108,13 @@ export default function Page() {
               </div>
             </div>
           </li>
+        </ul>
+      </Section>
+
+      <Section tone="muted" label="One-off services">
+        <SectionHead title="Need help with *one particular task*?" lead="Explore published service fees and the information we need to quote occasional or historical work." />
+        <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {oneOffServices.map(s => <li key={s.slug}><Link href={'/services/' + s.slug} className="card card-hover flex h-full flex-col p-5"><span className="font-display text-lg font-semibold">{s.name}</span><span className="mt-2 text-sm text-muted">{s.description}</span><span className="link-arrow mt-4">Service & fees →</span></Link></li>)}
         </ul>
       </Section>
 

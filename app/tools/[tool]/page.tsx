@@ -2,6 +2,8 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import { CorporationTaxCalculator, DeadlineFinder, VatChecker } from '@/components/tools/calculators';
+import { FeeComparison, CatchUpEstimator, CashFlowCalculator, BusinessChecklist } from '@/components/tools/business-tools';
+import { feeFor } from '@/lib/one-off-services';
 import { ExplainSwitch } from '@/components/tools/explain-switch';
 import { ClientPanel, PageHero } from '@/components/ui/hero';
 import { Updated } from '@/components/ui/parts';
@@ -18,6 +20,11 @@ export const generateStaticParams = () => tools.map((t) => ({ tool: t.slug }));
 type ToolPage = { answer: string; tool: ReactNode; explain: { title: string; text: string }[]; faqs: FAQ[]; sources: Source[] };
 
 const pages: Record<string, ToolPage> = {
+  'accountant-fee-comparison': { answer: "Enter the actual monthly and additional annual charges from two written quotes. Check they cover the same services before comparing totals.", tool: <FeeComparison />, explain: [{title:"Annual comparison",text:"Multiply each monthly fee by 12, add other annual costs and compare the totals. Check scope, transaction limits, software and one-off work before drawing any conclusion."}], faqs: [{q:"Are the default amounts market averages?",a:"No. They illustrate the workings; enter your actual quotes."}], sources: [] },
+  'catch-up-bookkeeping-estimator': { answer: "Enter your own assumptions for months, volume and time. The tool applies Shiel's published hourly rate; the actual work and fee must be confirmed.", tool: <CatchUpEstimator rates={{EUR: Number(feeFor('ireland','Catch-up bookkeeping').match(/[0-9]+/)?.[0] ?? 0), GBP: Number(feeFor('united-kingdom','Catch-up bookkeeping').match(/[0-9]+/)?.[0] ?? 0)}} />, explain: [{title:"How fees work",text:"Months × transactions per month × estimated minutes per transaction ÷ 60 plus extra review hours, multiplied by the applicable hourly rate. Other work is separately scoped."}], faqs: [{q:"Is the result a binding quote?",a:"No. Missing records, complexity and review requirements affect the time and scope."}], sources: [sources.ieRecords, sources.ukRecords] },
+  'profit-vs-cash-flow-calculator': { answer: "Enter earned income, incurred expenses and actual cash movements to see why profit differs from the money in your bank account.", tool: <CashFlowCalculator />, explain: [{title:"Timing differences",text:"Profit can include income not yet collected and expenses not yet paid. The calculator separates cash movements from that profit figure; it is not statutory accounts."}], faqs: [{q:"Does it calculate tax or forecast cash automatically?",a:"No. This is a simple illustration using your inputs and not a statutory tax calculation."}], sources: [sources.ukBusinessFinance] },
+  'accounting-health-check': { answer: "Check practical routines and identify areas to discuss with your accountant. A completed checklist does not establish compliance.", tool: <BusinessChecklist kind="health" />, explain: [{title:"What to review",text:"Tick items that you have confirmed. Review the remaining items and obtain advice where needed, instead of treating the number as an audit score."}], faqs: [{q:"Is this an audit?",a:"No. It is an informational checklist, not assurance or a regulatory assessment."}], sources: [sources.ieRecords, sources.ukRecords] },
+  'accountant-quote-checklist': { answer: "Check the actual scope of both quotes and download your comparison checklist before deciding which services you need.", tool: <BusinessChecklist kind="quote" />, explain: [{title:"Scope first",text:"Compare identical filing periods, services, limits and other costs. A lower fee alone does not establish better value."}], faqs: [{q:"Can I download the checklist?",a:"Yes. Download the text file with your confirmed and unconfirmed items."}], sources: [] },
   'corporation-tax-calculator': {
     answer: 'Corporation tax is 12.5% on Irish trading profits and in the UK 19% up to £50,000 of profit and 25% above £250,000, with Marginal Relief between the two. Enter your profit below to see an estimate with the working shown.',
     tool: <CorporationTaxCalculator />,
@@ -103,8 +110,8 @@ export default async function Page({ params }: { params: Promise<{ tool: string 
         {p.tool}
       </Section>
       <Section tone="muted" label="How it works">
-        <SectionHead title="How it’s *worked out*" lead="The rules behind the figure, one country at a time." />
-        <ExplainSwitch items={p.explain} />
+        <SectionHead title="How it’s *worked out*" lead="How the tool works and what to check before using the result." />
+        {p.explain.length === 1 ? <p className="card max-w-3xl p-5 text-ink-2 sm:p-6 sm:text-lg">{p.explain[0].text}</p> : <ExplainSwitch items={p.explain} />}
         <ul className="mt-6 grid gap-3 md:grid-cols-2">
           {t.guides.map((slug) => (
             <li key={slug}>

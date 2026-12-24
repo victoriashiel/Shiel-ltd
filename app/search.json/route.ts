@@ -1,4 +1,5 @@
 import { audiences, countries, homeFaqs, services } from '@/lib/content';
+import { oneOffServices } from '@/lib/one-off-services';
 import { guides } from '@/lib/guides';
 import { allRoutes } from '@/lib/routes';
 
@@ -11,6 +12,7 @@ export function GET() {
     .map((r) => ({ title: r.title.replace(/ \|.*$/, ''), url: r.path, text: r.description, section: r.section }));
   const faqs = [
     ...homeFaqs.map((f) => ({ f, url: '/faq' })),
+    ...oneOffServices.flatMap((s) => s.faqs.map((f) => ({ f, url: '/services/' + s.slug }))),
     ...services.flatMap((s) => s.faqs.map((f) => ({ f, url: `/${s.slug}` }))),
     ...audiences.flatMap((a) => a.faqs.map((f) => ({ f, url: `/who-we-help/${a.slug}` }))),
     ...countries.flatMap((c) => c.faqs.map((f) => ({ f, url: `/countries/${c.key}` }))),

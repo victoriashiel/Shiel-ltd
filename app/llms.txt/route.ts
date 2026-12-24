@@ -1,4 +1,5 @@
 import { audiences, countries, homeFaqs, services } from '@/lib/content';
+import { oneOffServices, feeFor } from '@/lib/one-off-services';
 import { guides } from '@/lib/guides';
 import { countryKeys, countryMeta, fromPrice, segmentKeys, segmentMeta } from '@/lib/packages';
 import { tools } from '@/lib/routes';
@@ -21,6 +22,9 @@ export function GET() {
     '',
     '## Services',
     ...services.map((s) => link(s.name, `/${s.slug}`, s.answer)),
+    '',
+    '## One-off accounting services',
+    ...oneOffServices.map(s => link(s.name, '/services/' + s.slug, s.answer + ' Published fees: Ireland ' + feeFor('ireland', s.fee) + '; UK ' + feeFor('united-kingdom', s.fee) + '. Confirm the scope and fee before work starts.')),
     '',
     '## Who we help',
     ...audiences.map((a) => link(a.name, `/who-we-help/${a.slug}`, a.answer)),

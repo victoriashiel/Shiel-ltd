@@ -7,12 +7,17 @@ import { tools } from '@/lib/routes';
 import { pageMeta, webPageLd } from '@/lib/seo';
 import { absolute } from '@/lib/site';
 
-const title = 'Free Accounting Tools: Tax, Deadlines & VAT | Shiel';
-const description = 'Free calculators for corporation tax, company filing deadlines and VAT registration thresholds in Ireland and the UK, with the workings shown.';
+const title = 'Free Accounting Tools & Calculators | Shiel';
+const description = 'Free UK and Irish accounting calculators for tax, filing dates, bookkeeping fees, quote comparison and cash flow, plus practical business checklists.';
 export const metadata = pageMeta({ title, description, path: '/tools', absoluteTitle: true });
 
 // Each tool, phrased as the question a visitor arrives with.
 const asks: Record<string, { q: string; icon: typeof Calculator }> = {
+  'accountant-fee-comparison': {q:"How do my accounting quotes compare?",icon:Receipt},
+  'catch-up-bookkeeping-estimator': {q:"What might catch-up bookkeeping cost?",icon:Calculator},
+  'profit-vs-cash-flow-calculator': {q:"Why am I profitable but short of cash?",icon:Calculator},
+  'accounting-health-check': {q:"Are my bookkeeping processes in good shape?",icon:Receipt},
+  'accountant-quote-checklist': {q:"What should I check in an accountant quote?",icon:Receipt},
   'corporation-tax-calculator': { q: 'How much corporation tax will my company pay?', icon: Calculator },
   'filing-deadlines': { q: 'When are my company’s deadlines?', icon: CalendarClock },
   'vat-threshold-checker': { q: 'Do I need to register for VAT?', icon: Receipt },
@@ -32,7 +37,7 @@ export default function Page() {
       <PageHero
         trail={[{ name: 'Home', path: '/' }, { name: 'Tools', path: '/tools' }]}
         headline="Free tools, *instant answers*"
-        answer="Corporation tax, filing deadlines and VAT registration for Ireland and the UK. Each one shows its workings and links to the official source."
+        answer="Free tools for tax, filing deadlines, VAT, accounting fees, catch-up work and cash flow in Ireland and the UK. Each explains the workings or checks behind the result."
         primary={null}
         aside={
           <div className="min-w-0 rounded-[1.75rem] border border-white/12 bg-white/[0.06] p-4 shadow-2xl backdrop-blur-xl sm:p-5">
@@ -60,10 +65,11 @@ export default function Page() {
         }
       />
 
+      <Section label="Pricing"><SectionHead title="Build an accounting estimate" lead="Choose your country, business type, plan and add-ons using the published prices." /><Link href="/packages#price" className="card card-hover block p-5 font-semibold">Accounting fee estimator and package builder →</Link></Section>
       <Section label="Guides">
-        <SectionHead title="The guides *behind the numbers*" lead="Each tool gives you a figure. These explain the rules that produce it, with worked examples and official sources." />
+        <SectionHead title="The guides *behind the numbers*" lead="Explore worked examples, practical checklists and the guides behind each tool." />
         <ul className="grid gap-3 md:grid-cols-2">
-          {tools.flatMap((t) => t.guides).map((slug) => {
+          {[...new Set(tools.flatMap((t) => t.guides))].map((slug) => {
             const g = guideBySlug[slug];
             return (
               <li key={slug} className="reveal">

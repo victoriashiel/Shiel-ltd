@@ -8,6 +8,14 @@ export type Step = { title: string; text: string };
 export type Source = { label: string; url: string };
 
 export const sources = {
+  ieRecords: { label: 'Revenue: Keeping business records', url: 'https://www.revenue.ie/en/starting-a-business/starting-a-business/keeping-records.aspx' },
+  ukRecords: { label: 'GOV.UK: Company and accounting records', url: 'https://www.gov.uk/running-a-limited-company/company-and-accounting-records' },
+  ukBusinessFinance: { label: 'Business.gov.uk: Setting up business accounting and finance', url: 'https://www.business.gov.uk/support/accounting-tax-cashflow/setting-up-business-accounting-and-finance/' },
+  ieVATRegistration: { label: 'Revenue: How to register for VAT', url: 'https://www.revenue.ie/en/vat/vat-registration/how-do-you-register-for-vat/index.aspx' },
+  ieVATReturns: { label: 'Revenue: When VAT becomes payable', url: 'https://www.revenue.ie/en/vat/accounting-for-vat/how-to-account-for-value-added-tax/when-vat-becomes-payable.aspx' },
+  ukVATReturns: { label: 'GOV.UK: Sending a VAT Return', url: 'https://www.gov.uk/submit-vat-return' },
+  ieStrikeOff: { label: 'CRO: Voluntary strike-off', url: 'https://cro.ie/termination-restoration/company/voluntary-strike-off/' },
+  ukStrikeOff: { label: 'GOV.UK: Strike off your limited company', url: 'https://www.gov.uk/strike-off-your-company-from-companies-register' },
   ieCT: { label: 'Revenue: Corporation Tax rates', url: 'https://www.revenue.ie/en/companies-and-charities/corporation-tax-for-companies/corporation-tax-rates/index.aspx' },
   ieCT1: { label: 'Revenue: Tax and Duty Manual Part 47-06-01, return filing dates', url: 'https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-47/47-06-01.pdf' },
   ieB1: { label: 'CRO: Annual Return filing', url: 'https://cro.ie/annual-return/' },
@@ -200,7 +208,7 @@ export const services: Service[] = [
       { title: 'Opening balances', text: 'Your last accounts or trial balance if you are switching to us.' },
     ],
     yourPart: ['Connect your bank once', 'Snap your receipts', 'Answer the monthly queries'],
-    guides: ['bookkeeping-handover-checklist', 'small-business-month-end-bookkeeping-checklist', 'shopify-payout-reconciliation', 'making-tax-digital-income-tax', 'vat-registration-thresholds', 'eu-vat-one-stop-shop-oss'],
+    guides: ['behind-on-bookkeeping', 'do-i-need-an-accountant-with-xero', 'common-bookkeeping-mistakes', 'ai-accounting-small-business', 'bookkeeping-handover-checklist', 'small-business-month-end-bookkeeping-checklist', 'shopify-payout-reconciliation', 'making-tax-digital-income-tax', 'vat-registration-thresholds', 'eu-vat-one-stop-shop-oss'],
     audiences: ['sole-traders', 'ecommerce-sellers', 'limited-companies'],
   },
   {
@@ -277,7 +285,7 @@ export const services: Service[] = [
       { title: 'Time to review together', text: 'A regular slot to go through the numbers with your accountant.' },
     ],
     yourPart: ['Tell us what you are deciding', 'Join the regular review', 'Make the call'],
-    guides: ['sole-trader-or-limited-company-uk', 'how-much-does-an-accountant-cost'],
+    guides: ['profit-vs-cash-flow', 'sole-trader-or-limited-company-uk', 'how-much-does-an-accountant-cost'],
     audiences: ['limited-companies', 'ecommerce-sellers', 'startups-new-companies'],
   },
   {

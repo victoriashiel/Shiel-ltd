@@ -201,10 +201,10 @@ export default function Home() {
 
       {/* Tools */}
       <Section tone="muted" label="Free tools">
-        <SectionHead title="Free Tools" lead="Quick answers with the workings shown and a link to the official source." />
+        <SectionHead title="Free Tools" lead="Free calculators and checklists with the workings shown." />
         <ul className="rail md:mx-0 md:grid md:grid-flow-row md:grid-cols-3 md:overflow-visible md:px-0" role="region" aria-label="Free tools, swipe for more" tabIndex={0}>
           {tools.map((t) => {
-            const Icon = toolIcons[t.slug as keyof typeof toolIcons];
+            const Icon = toolIcons[t.slug as keyof typeof toolIcons] ?? Calculator;
             return (
               <li key={t.slug} className="w-[68vw] max-w-[16rem] shrink-0 md:w-auto md:max-w-none">
                 <Link href={`/tools/${t.slug}`} className="card card-hover group flex h-full flex-col p-5">
@@ -212,7 +212,7 @@ export default function Home() {
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
                   <h3 className="mt-4 text-lg">{t.name}</h3>
-                  <p className="mt-1 flex-1 text-sm text-muted">{toolLines[t.slug as keyof typeof toolLines]}</p>
+                  <p className="mt-1 flex-1 text-sm text-muted">{toolLines[t.slug as keyof typeof toolLines] ?? t.description}</p>
                   <span className="link-arrow mt-4 text-sm">
                     Open <span aria-hidden="true">→</span>
                   </span>

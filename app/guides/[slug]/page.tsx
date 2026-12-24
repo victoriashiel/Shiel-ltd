@@ -67,7 +67,18 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const reviewer = team.find((t) => t.slug === g.reviewer);
   const person = (t: (typeof team)[number]) => ({ '@type': 'Person', '@id': `${absolute('/about/team')}#${t.slug}`, name: t.name, jobTitle: t.role, url: `${absolute('/about/team')}#${t.slug}`, worksFor: { '@id': orgId }, ...(t.photo ? { image: absolute(t.photo) } : {}) });
   // Same-topic guides first, then the rest.
-  const related = [...guides.filter((x) => x.slug !== g.slug && x.topic === g.topic), ...guides.filter((x) => x.slug !== g.slug && x.topic !== g.topic)].slice(0, 3);
+  const relatedSlugs: Record<string, string[]> = {
+    'how-much-does-an-accountant-cost': ['ecommerce-accounting-quote-checklist', 'how-to-switch-accountant', 'behind-on-bookkeeping'],
+    'behind-on-bookkeeping': ['common-bookkeeping-mistakes','small-business-month-end-bookkeeping-checklist','how-much-does-an-accountant-cost'],
+    'do-i-need-an-accountant-with-xero': ['ai-accounting-small-business','common-bookkeeping-mistakes','how-much-does-an-accountant-cost'],
+    'common-bookkeeping-mistakes': ['small-business-month-end-bookkeeping-checklist','do-i-need-an-accountant-with-xero','behind-on-bookkeeping'],
+    'ai-accounting-small-business': ['do-i-need-an-accountant-with-xero','common-bookkeeping-mistakes','small-business-month-end-bookkeeping-checklist'],
+    'profit-vs-cash-flow': ['small-business-month-end-bookkeeping-checklist','common-bookkeeping-mistakes','how-much-does-an-accountant-cost'],
+    'small-business-month-end-bookkeeping-checklist': ['common-bookkeeping-mistakes','profit-vs-cash-flow','behind-on-bookkeeping'],
+    'bookkeeping-handover-checklist': ['behind-on-bookkeeping','common-bookkeeping-mistakes','how-to-switch-accountant'],
+    'ecommerce-accounting-quote-checklist': ['how-much-does-an-accountant-cost','shopify-payout-reconciliation','common-bookkeeping-mistakes'],
+  };
+  const related = relatedSlugs[g.slug] ? relatedSlugs[g.slug].map(slug => guideBySlug[slug]) : [...guides.filter((x) => x.slug !== g.slug && x.topic === g.topic), ...guides.filter((x) => x.slug !== g.slug && x.topic !== g.topic)].slice(0, 3);
   const toc = g.body.filter((b): b is Extract<Block, { type: 'h2' }> => b.type === 'h2');
   return (
     <>
@@ -167,6 +178,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 </p>
               </div>
             </aside>}
+            {g.slug === 'how-much-does-an-accountant-cost' && <div className="not-prose mt-6 grid gap-2"><Link className="link-arrow" href="/tools/accountant-fee-comparison">Compare your accountant quotes →</Link><Link className="link-arrow" href="/tools/accountant-quote-checklist">Free quote comparison checklist →</Link><Link className="link-arrow" href="/services">Browse one-off service fees →</Link></div>}
+            {g.slug === 'behind-on-bookkeeping' && <Link className="link-arrow" href="/tools/catch-up-bookkeeping-estimator">Estimate catch-up fees →</Link>}
             <p className="mt-10 text-sm text-muted">This guide is general information, not advice for your situation. Rules change, so check the official sources or talk to us before acting on it.</p>
           </article>
         </div>

@@ -6,7 +6,7 @@ import { pageMeta, webPageLd } from '@/lib/seo';
 import { absolute } from '@/lib/site';
 
 const title = 'Accounting & Tax Guides | Shiel Accountants';
-const description = 'Plain-English guides to tax, deadlines, VAT, IR35, Making Tax Digital and company set-up in Ireland and the UK, written by our accountants.';
+const description = 'Plain-English guides to accounting fees, bookkeeping, cash flow, tax, deadlines and company set-up for small businesses in Ireland and the UK.';
 export const metadata = pageMeta({ title, description, path: '/guides', absoluteTitle: true });
 
 export default function Page() {
