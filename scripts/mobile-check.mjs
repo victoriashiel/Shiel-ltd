@@ -57,8 +57,51 @@ try {
       const dialog = page.getByRole('dialog');
       await dialog.waitFor();
       assert.ok(await dialog.evaluate(el => !['none', 'pan-x'].includes(getComputedStyle(el).touchAction)), 'Dialog must allow vertical touch scrolling');
-      await dialog.getByRole('button', { name: 'Close', exact: true }).click();
-      await dialog.waitFor({ state: 'hidden' });
+      const closeAndCheck = async (label, delay = 400) => {
+        await dialog.getByRole('button', { name: 'Close', exact: true }).tap();
+        // Both dialog and backdrop must disappear, not merely become visually hidden.
+        await page.locator('[data-sheet-layer]').waitFor({ state: 'detached', timeout: 1000 });
+        const reopened = await page.evaluate(ms => new Promise(resolve => {
+          const observer = new MutationObserver(() => {
+            if (document.querySelector('[data-sheet-layer]')) {
+              observer.disconnect();
+              clearTimeout(timer);
+              resolve(true);
+            }
+          });
+          observer.observe(document.body, { childList: true, subtree: true });
+          const timer = setTimeout(() => { observer.disconnect(); resolve(false); }, ms);
+          if (document.querySelector('[data-sheet-layer]')) {
+            observer.disconnect(); clearTimeout(timer); resolve(true);
+          }
+        }), delay);
+        assert.equal(reopened, false, label + ' reopened without another tap');
+      };
+      await closeAndCheck('Services', 11500);
+      for (const name of ['Services', 'Talk', 'More', 'Services']) {
+        await nav.getByRole('button', { name, exact: true }).tap();
+        await dialog.waitFor({ timeout: 1000 });
+        assert.equal(await dialog.count(), 1);
+        await closeAndCheck(name);
+      }
+      await page.getByRole('button', { name: 'Search the site', exact: true }).tap();
+      await dialog.waitFor({ timeout: 1000 });
+      await closeAndCheck('Search');
+      // Opening a different panel immediately after closing must not restore the old one.
+      await nav.getByRole('button', { name: 'More', exact: true }).tap();
+      await dialog.waitFor({ timeout: 1000 });
+      await dialog.getByRole('link', { name: 'Guides', exact: true }).tap();
+      await page.waitForURL('**/guides');
+      assert.equal(await page.locator('[data-sheet-layer]').count(), 0, 'Navigation must remove the sheet');
+      await visit('/');
+      const faq = page.locator('details.acc').first();
+      const summary = faq.locator('summary');
+      await summary.tap();
+      assert.equal(await faq.evaluate(el => el.open), true, 'FAQ must open on one tap');
+      await summary.tap();
+      assert.equal(await faq.evaluate(el => el.open), false, 'FAQ must close on one tap');
+      await page.waitForTimeout(500);
+      assert.equal(await faq.evaluate(el => el.open), false, 'FAQ must stay closed');
       await visit('/packages');
       const finder = page.locator('#finder');
       await finder.getByRole('button', { name: 'Choose add-ons', exact: true }).click();
