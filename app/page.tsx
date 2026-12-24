@@ -26,7 +26,7 @@ const toolLines = {
 
 const strip = [
   `Led by accountants with ${proof.years} years’ experience`,
-  `${proof.recovered} recovered for clients in the last two years`,
+  `${proof.recovered} recovered for clients by our accountants`,
   'Free switching from your current accountant',
   'WhatsApp access to your accountant',
   'One named accountant per client',

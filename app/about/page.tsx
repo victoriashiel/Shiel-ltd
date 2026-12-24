@@ -40,7 +40,7 @@ export default function Page() {
               </div>
             ))}
             <div className="col-span-2 flex flex-col rounded-2xl bg-mint/10 p-4">
-              <dt className="order-2 text-sm text-on-band-muted">recovered for clients in the last two years</dt>
+              <dt className="order-2 text-sm text-on-band-muted">recovered for clients by our accountants</dt>
               <dd className="font-display text-4xl font-bold text-mint">
                 <CountUp value={parseInt(proof.recovered.replace(/\D/g, ''))} prefix="€" suffix="k+" />
               </dd>
