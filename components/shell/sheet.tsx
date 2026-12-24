@@ -1,6 +1,6 @@
 'use client';
 
-import { AnimatePresence, m, useDragControls, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { X } from 'lucide-react';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
@@ -8,9 +8,7 @@ import { createPortal } from 'react-dom';
 // A bottom sheet on phones and a centred dialog on larger screens.
 export function Sheet({ open, onClose, title, children, wide }: { open: boolean; onClose: () => void; title: string; children: ReactNode; wide?: boolean }) {
   const panel = useRef<HTMLDivElement>(null);
-  const body = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const drag = useDragControls();
   // The page stays locked until the sheet has finished sliding away. Unlocking it
   // mid-animation can resize the viewport on phones and make the sheet jump.
   const savedOverflow = useRef<string | null>(null);
@@ -56,18 +54,8 @@ export function Sheet({ open, onClose, title, children, wide }: { open: boolean;
         first.focus();
       }
     };
-    // Without a page lock, a swipe on the sheet would scroll the page behind it. Let touches
-    // through only where the sheet's own content has somewhere to scroll.
-    const onTouchMove = (e: TouchEvent) => {
-      const list = body.current;
-      const inList = list?.contains(e.target as Node);
-      if (!inList || list!.scrollHeight <= list!.clientHeight) e.preventDefault();
-    };
-    const layer = panel.current?.parentElement;
-    layer?.addEventListener('touchmove', onTouchMove, { passive: false });
     document.addEventListener('keydown', onKey);
     return () => {
-      layer?.removeEventListener('touchmove', onTouchMove);
       document.removeEventListener('keydown', onKey);
       previous?.focus?.({ preventScroll: true });
     };
@@ -93,37 +81,22 @@ export function Sheet({ open, onClose, title, children, wide }: { open: boolean;
             aria-modal="true"
             aria-label={title}
             tabIndex={-1}
-            className={`relative flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-[1.75rem] border border-line bg-bg text-ink shadow-lift outline-none lg:rounded-[1.75rem] ${wide ? 'lg:max-w-2xl' : 'lg:max-w-lg'}`}
+            className={`relative flex max-h-[88vh] max-h-[88dvh] min-w-0 w-full flex-col overflow-hidden rounded-t-[1.75rem] border border-line bg-bg text-ink shadow-lift outline-none lg:rounded-[1.75rem] ${wide ? 'lg:max-w-2xl' : 'lg:max-w-lg'}`}
             initial={reduce ? { opacity: 0 } : { y: '100%' }}
             animate={reduce ? { opacity: 1 } : { y: 0 }}
             exit={reduce ? { opacity: 0 } : { y: '100%' }}
             transition={{ type: 'spring', damping: 32, stiffness: 340 }}
-            drag={reduce ? false : 'y'}
-            // Only the handle and title bar start a swipe, so tapping a button inside never drags.
-            dragControls={drag}
-            dragListener={false}
-            dragConstraints={{ top: 0, bottom: 0 }}
-            dragElastic={{ top: 0, bottom: 0.6 }}
-            onDragEnd={(_, info) => {
-              if (info.offset.y > 110 || info.velocity.y > 600) onClose();
-            }}
           >
             <div
-              className="flex shrink-0 cursor-grab touch-none items-center justify-between px-5 pt-3 pb-2 active:cursor-grabbing lg:cursor-default"
-              onPointerDown={(e) => {
-                if (!(e.target as HTMLElement).closest('button, a')) drag.start(e);
-              }}
+              className="flex shrink-0 items-center justify-between px-5 pt-3 pb-2"
             >
-              <span aria-hidden="true" className="absolute top-2 left-1/2 h-1.5 w-11 -translate-x-1/2 rounded-full bg-line-strong lg:hidden" />
               <h2 className="pt-3 font-display text-xl font-bold">{title}</h2>
-              <button type="button" onClick={onClose} className="mt-2 grid size-10 place-items-center rounded-full bg-surface-2 transition hover:bg-line" aria-label="Close">
+              <button type="button" onClick={onClose} className="mt-2 grid size-11 shrink-0 place-items-center rounded-full bg-surface-2 transition hover:bg-line" aria-label="Close">
                 <X className="size-5" aria-hidden="true" />
               </button>
             </div>
             <div
-              ref={body}
-              className="overflow-y-auto overscroll-contain px-5 pt-2 pb-[calc(1.5rem+env(safe-area-inset-bottom))]"
-              onPointerDownCapture={(e) => e.stopPropagation()}
+              className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-2 pb-[calc(1.5rem+env(safe-area-inset-bottom))]"
               // Close straight away when a link is tapped, rather than waiting for the next page to load.
               onClick={(e) => {
                 if ((e.target as HTMLElement).closest('a[href]')) onClose();
