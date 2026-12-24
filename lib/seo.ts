@@ -92,7 +92,6 @@ export function organizationLd() {
     image: `${site.url}/og/home.png`,
     description: site.description,
     email: site.email,
-    telephone: site.phone,
     address: {
       '@type': 'PostalAddress',
       addressLocality: site.address.locality,
@@ -103,7 +102,7 @@ export function organizationLd() {
     currenciesAccepted: 'EUR, GBP',
     areaServed: site.areaServed.map((name) => ({ '@type': 'Country', name })),
     knowsAbout: ['Corporation tax', 'Bookkeeping', 'Payroll', 'VAT', 'New company accounting', 'Year-end accounts', 'Cross-border accounting', 'Irish tax', 'UK tax'],
-    contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', telephone: site.phone, email: site.email, availableLanguage: ['English'], url: `${site.url}/contact` }],
+    contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', email: site.email, availableLanguage: ['English'], url: `${site.url}/contact` }],
     numberOfEmployees: { '@type': 'QuantitativeValue', value: proof.people },
     knowsLanguage: 'en',
     employee: team.map((t) => ({ '@id': `${site.url}/about/team#${t.slug}` })),

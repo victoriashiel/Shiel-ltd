@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
+import { Clock, Mail, MapPin, MessageCircle, ShieldCheck } from 'lucide-react';
 import { Enquiry } from '@/components/tools/enquiry';
 import { PageHero } from '@/components/ui/hero';
 import { Button, Container, InstagramIcon, JsonLd, WhatsAppIcon } from '@/components/ui/primitives';
@@ -32,7 +32,6 @@ export default function Page() {
           <div className="grid content-start gap-3">
           <address className="card grid gap-3 p-5 not-italic">
             <p className="font-display font-semibold">Contact details</p>
-            <a href={site.phoneHref} className="flex items-center gap-3 text-sm hover:text-brand-ink"><Phone className="size-4 shrink-0 text-brand-ink" aria-hidden="true" />{site.phone}</a>
             <a href={`mailto:${site.email}`} className="flex items-center gap-3 text-sm hover:text-brand-ink"><Mail className="size-4 shrink-0 text-brand-ink" aria-hidden="true" />{site.email}</a>
             <a href={site.instagram.url} target="_blank" rel="noopener" className="flex items-center gap-3 text-sm hover:text-brand-ink"><InstagramIcon className="size-4 shrink-0 text-brand-ink" />{site.instagram.handle}</a>
             <p className="flex items-center gap-3 text-sm"><MapPin className="size-4 shrink-0 text-brand-ink" aria-hidden="true" />{site.address.locality}, {site.address.region}, {site.address.country}</p>

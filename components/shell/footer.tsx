@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { CookieSettingsButton } from './cookie-consent';
-import { Mail, Phone } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { site, whatsappLink } from '@/lib/site';
 import { nav } from '@/lib/nav';
 import { InstagramIcon, Logo, WhatsAppIcon } from '@/components/ui/primitives';
@@ -42,16 +42,12 @@ export function Footer() {
               <a href={`mailto:${site.email}`} aria-label={`Email ${site.email}`} className={iconLink}>
                 <Mail className="size-5" aria-hidden="true" />
               </a>
-              <a href={site.phoneHref} aria-label={`Call ${site.phone}`} className={iconLink}>
-                <Phone className="size-5" aria-hidden="true" />
-              </a>
               <a href={site.instagram.url} target="_blank" rel="noopener" aria-label={`Shiel Accountants on Instagram (${site.instagram.handle})`} className={iconLink}>
                 <InstagramIcon className="size-5" />
               </a>
             </div>
             <address className="mt-6 space-y-1 text-sm not-italic leading-relaxed text-on-band-muted">
               <p>{site.address.locality}, {site.address.region}, {site.address.country}</p>
-              <p><a href={site.phoneHref} className="text-on-band/75 transition hover:text-on-band">{site.phone}</a></p>
               <p><a href={`mailto:${site.email}`} className="text-on-band/75 transition hover:text-on-band">{site.email}</a></p>
             </address>
           </div>
