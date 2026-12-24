@@ -25,8 +25,6 @@ export const site = {
 export const proof = {
   years: '7+',
   recovered: '€49k+',
-  people: 12,
-  accountants: 5,
   fromIE: '€79',
   fromUK: '£49',
 };

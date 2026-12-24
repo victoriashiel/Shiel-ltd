@@ -20,9 +20,8 @@ export const nav = {
     { href: '/terms-of-engagement', label: 'Terms of Engagement' },
   ] as NavLink[],
   resources: [
-    { href: '/about', label: 'About us', text: 'A family-run firm with five client-facing accountants.' },
+    { href: '/about', label: 'About us', text: 'An independent family-run accounting practice.' },
     { href: '/who-we-help', label: 'Who we help', text: 'Companies, sole traders, contractors, online sellers and more.' },
     { href: '/tools', label: 'Free tools', text: 'Corporation tax, filing deadlines and VAT, worked out.' },
-    { href: '/about/team', label: 'Meet the team', text: 'The people who do your accounts.' },
   ] as NavLink[],
 };

@@ -58,7 +58,6 @@ export function Footer() {
             ])}
             {col('Company', [
               { href: '/about', label: 'Our story' },
-              { href: '/about/team', label: 'Meet the team' },
               { href: '/tools', label: 'Free tools' },
               { href: '/contact', label: 'Contact' },
             ])}

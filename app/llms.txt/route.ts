@@ -3,7 +3,7 @@ import { oneOffServices, feeFor } from '@/lib/one-off-services';
 import { guides } from '@/lib/guides';
 import { countryKeys, countryMeta, fromPrice, segmentKeys, segmentMeta } from '@/lib/packages';
 import { tools } from '@/lib/routes';
-import { absolute, proof, site } from '@/lib/site';
+import { absolute, site } from '@/lib/site';
 
 export const dynamic = 'force-static';
 
@@ -15,7 +15,7 @@ export function GET() {
     '',
     `> ${site.description}`,
     '',
-    `${site.name} (${site.legalName}) is a family-run accounting firm with ${proof.people} people across Europe and ${proof.accountants} client-facing accountants. Accounting services cover Ireland and the United Kingdom. Every client has one named accountant reachable on WhatsApp with a one business day response target. Fees are fixed and published, switching from another accountant is free, and plans run monthly with 30 days' notice.`,
+    `${site.name} (${site.legalName}) is an independent family-run accounting practice. Accounting services cover Ireland and the United Kingdom. Every client has one named accountant reachable on WhatsApp with a one business day response target. Fees are fixed and published, switching from another accountant is free, and plans run monthly with 30 days' notice.`,
     '',
     '## Prices (per month unless stated)',
     ...countryKeys.map((c) => `- ${countryMeta[c].label}: ` + segmentKeys.map((s) => `${segmentMeta[s].label} from ${countryMeta[c].symbol}${fromPrice(c, s)}`).join('; ') + ` (${absolute(`/packages/${c}`)})`),

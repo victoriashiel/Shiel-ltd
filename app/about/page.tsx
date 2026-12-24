@@ -1,19 +1,15 @@
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 import { CountUp } from '@/components/tools/count-up';
 import { ClientPanel, PageHero } from '@/components/ui/hero';
 import { JsonLd, Section, SectionHead } from '@/components/ui/primitives';
-import { team } from '@/lib/content';
 import { pageMeta, orgId, webPageLd } from '@/lib/seo';
 import { proof, site } from '@/lib/site';
 
 const title = 'About Shiel | A Family-Run Accounting Firm';
-const description = 'Shiel is a family-run accounting firm with 12 people across Europe and five client-facing accountants, serving companies in Ireland and the UK.';
+const description = 'Shiel is an independent family-run accounting practice serving companies in Ireland and the UK.';
 export const metadata = pageMeta({ title, description, path: '/about', absoluteTitle: true });
 
 const stats = [
-  { value: proof.people, label: 'people across Europe' },
-  { value: proof.accountants, label: 'client-facing accountants' },
   { value: parseInt(proof.years), suffix: '+', label: 'years in practice' },
   { value: site.areaServed.length, label: 'countries we file in' },
 ];
@@ -25,16 +21,14 @@ const handover = [
 ];
 
 export default function Page() {
-  const pictured = team.filter((t) => t.photo);
   return (
     <>
       <JsonLd data={{ ...webPageLd({ path: '/about', name: title, description, type: 'AboutPage' }), mainEntity: { '@id': orgId } }} />
       <PageHero
         trail={[{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]}
         headline="A family business that *understands yours*"
-        answer={`${site.name} is a family-run firm with ${proof.accountants} client-facing accountants, looking after companies, sole traders and online sellers in Ireland and the UK on fixed, published fees.`}
-        primary={{ href: '/about/team', label: 'Meet the team' }}
-        secondary={{ href: '/contact', label: 'Talk to us' }}
+        answer={`${site.name} is an independent family-run practice, looking after companies, sole traders and online sellers in Ireland and the UK on fixed, published fees.`}
+        primary={{ href: '/contact', label: 'Talk to us' }}
         aside={
           <dl className="grid grid-cols-2 gap-3 rounded-[1.75rem] border border-white/12 bg-white/[0.06] p-4 shadow-2xl backdrop-blur-xl sm:p-5">
             {stats.map((s) => (
@@ -60,7 +54,7 @@ export default function Page() {
           <SectionHead title="Why we built *Shiel*" />
           <div className="grid gap-4 text-lg text-muted">
             <p>Shiel is our family name. We built the firm for owners who wanted to know who was doing their accounts, what the work covered and what they would pay for it. Those questions are easy to answer when the accountant knows how the business actually works.</p>
-            <p>Our team works across Europe, with accounting services in Ireland and the UK. Some clients trade locally. Others live overseas, sell through several platforms or have a company in one country and customers in another. That first conversation helps us identify what we can take on and where you may need a local specialist.</p>
+            <p>We operate remotely, with accounting services in Ireland and the UK. Some clients trade locally. Others live overseas, sell through several platforms or have a company in one country and customers in another. That first conversation helps us identify what we can take on and where you may need a local specialist.</p>
             <p>Day to day, that might mean explaining why a Shopify payout is smaller than the day’s sales, checking which records are missing before year-end, or helping a director understand what they need to approve. We explain what we need and why, so the next step is clear.</p>
           </div>
         </div>
@@ -107,22 +101,6 @@ export default function Page() {
       <Section id="insurance" label="Insurance" className="scroll-mt-20">
         <SectionHead title="Insurance cover" />
         <Link href="/insurance-policies" className="link-arrow">View our insurance policies and certificates</Link>
-      </Section>
-
-      <Section label="Team">
-        <Link href="/about/team" className="card card-hover group flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:p-7">
-          <span className="flex -space-x-3" aria-hidden="true">
-            {pictured.map((t) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={t.slug} src={t.photo} alt="" width={56} height={56} loading="lazy" className="size-14 rounded-full border-2 border-surface object-cover object-top transition duration-300 group-hover:translate-x-1" />
-            ))}
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block font-display text-xl font-semibold">Meet the team behind Shiel</span>
-            <span className="mt-1 block text-muted">{team.map((t) => t.name.split(' ')[0]).join(', ')}, and what each of them looks after.</span>
-          </span>
-          <ArrowRight className="size-5 shrink-0 text-muted transition group-hover:translate-x-1 group-hover:text-ink" aria-hidden="true" />
-        </Link>
       </Section>
 
       <ClientPanel text="We will talk through what you need and agree the fee before any work begins." />

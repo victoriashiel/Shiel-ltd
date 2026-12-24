@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import { INDEXABLE, absolute, proof, site } from './site';
-import { team, type FAQ } from './content';
+import { INDEXABLE, absolute, site } from './site';
+import type { FAQ } from './content';
 import { countryKeys, type CountryKey } from './packages';
 import { updatedFor } from './updated';
 
@@ -103,9 +103,7 @@ export function organizationLd() {
     areaServed: site.areaServed.map((name) => ({ '@type': 'Country', name })),
     knowsAbout: ['Corporation tax', 'Bookkeeping', 'Payroll', 'VAT', 'New company accounting', 'Year-end accounts', 'Cross-border accounting', 'Irish tax', 'UK tax'],
     contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', email: site.email, availableLanguage: ['English'], url: `${site.url}/contact` }],
-    numberOfEmployees: { '@type': 'QuantitativeValue', value: proof.people },
     knowsLanguage: 'en',
-    employee: team.map((t) => ({ '@id': `${site.url}/about/team#${t.slug}` })),
     hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Accounting packages', url: `${site.url}/packages` },
     slogan: 'Let us handle your accounts, from €79 a month.',
     sameAs: [site.instagram.url],

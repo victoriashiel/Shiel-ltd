@@ -26,7 +26,6 @@ export function allRoutes(): Route[] {
     { path: '/countries', title: 'Countries We Cover', headline: 'Accountants in Ireland and the *United Kingdom*', description: 'Ireland and the United Kingdom.', section: 'Countries', priority: 0.8 },
     { path: '/packages', title: 'Accounting Packages & Prices', headline: 'Published prices, *clear limits*', description: 'Fixed monthly accounting packages for Ireland and the UK.', section: 'Pricing', priority: 0.95 },
     { path: '/about', title: 'About Shiel', headline: 'A family business that *understands yours*', description: 'Why Shiel exists and how we work.', section: 'About', priority: 0.6 },
-    { path: '/about/team', title: 'Meet the Team', headline: 'Good with numbers, *better with people*', description: 'The accountants looking after your business.', section: 'About', priority: 0.6 },
     { path: '/contact', title: 'Contact Shiel', headline: 'Tell us what you *need help with*', description: 'WhatsApp or an enquiry, answered within one business day.', section: 'Contact', priority: 0.8 },
     { path: '/tools', title: 'Free Accounting Tools', headline: 'Quick answers to *common questions*', description: 'Tax, deadlines, VAT, accounting fees, catch-up bookkeeping, cash flow and practical business checks.', section: 'Tools', priority: 0.7 },
     { path: '/guides', title: 'Guides', headline: 'Plain-English *guides*', description: 'Rates, deadlines and how-tos for Ireland and the UK.', section: 'Guides', priority: 0.7 },
