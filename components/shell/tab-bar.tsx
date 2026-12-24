@@ -8,7 +8,7 @@ import { useShell } from './shell';
 
 const tabs = [
   { href: '/', label: 'Home', Icon: House, match: (p: string) => p === '/' },
-  { href: '/services', label: 'Services', Icon: LayoutList, match: (p: string) => ['/services', '/accounts', '/tax', '/bookkeeping', '/payroll', '/advisory', '/company-formation', '/international-accounting'].some((x) => p === x) },
+  { href: '/services', label: 'Services', Icon: LayoutList, match: (p: string) => ['/services', '/accounts', '/tax', '/bookkeeping', '/payroll', '/advisory', '/company-formation', '/international-accounting'].some((x) => p === x || p.startsWith(`${x}/`)) },
   { href: '/packages', label: 'Pricing', Icon: Tag, match: (p: string) => p.startsWith('/packages') },
 ];
 
@@ -20,7 +20,7 @@ export function TabBar() {
   const item = (t: (typeof tabs)[number]) => {
     const on = current === t.href;
     return (
-      <li key={t.href} className="flex-1">
+      <li key={t.href} className="min-w-0 flex-1">
         <Link href={t.href} aria-current={on ? 'page' : undefined} className="relative flex h-14 flex-col items-center justify-center gap-0.5 text-[0.7rem] font-semibold">
           {on && <m.span layoutId="tab-pill" className="absolute inset-x-2 inset-y-1.5 rounded-2xl bg-brand-pale" transition={{ type: 'spring', stiffness: 420, damping: 34 }} aria-hidden="true" />}
           <t.Icon className={`relative size-[1.35rem] transition-transform ${on ? 'scale-110 text-brand-ink' : 'text-muted'}`} aria-hidden="true" strokeWidth={on ? 2.3 : 1.9} />
@@ -42,12 +42,12 @@ export function TabBar() {
               <span className={`relative ${current === tabs[1].href ? 'text-ink' : 'text-muted'}`}>Services</span>
             </button>
           </li>
-          <li className="flex flex-1 justify-center">
+          <li className="flex min-w-0 flex-1 justify-center">
             <m.button
               type="button"
               onClick={() => open('talk')}
               whileTap={{ scale: 0.9 }}
-              className="-mt-7 flex size-[3.7rem] flex-col items-center justify-center rounded-[1.35rem] bg-clay text-[#0b1718] shadow-[0_12px_26px_-8px_rgb(212_162_76/0.75)] ring-4 ring-bg"
+              className="-mt-7 flex size-[3.25rem] flex-col sm:size-[3.7rem] items-center justify-center rounded-[1.35rem] bg-clay text-[#0b1718] shadow-[0_12px_26px_-8px_rgb(212_162_76/0.75)] ring-4 ring-bg"
               aria-haspopup="dialog"
             >
               <MessageCircle className="size-6" aria-hidden="true" />
