@@ -10,7 +10,7 @@ const description = 'Shiel is an independent family-run accounting practice serv
 export const metadata = pageMeta({ title, description, path: '/about', absoluteTitle: true });
 
 const stats = [
-  { value: parseInt(proof.years), suffix: '+', label: 'years in practice' },
+  { value: parseInt(proof.years), suffix: '+', label: 'years’ experience held by our lead accountants' },
   { value: site.areaServed.length, label: 'countries we file in' },
 ];
 

@@ -14,7 +14,7 @@ export const site = {
     'Fixed-fee accounting, tax, bookkeeping, payroll and advisory for companies, sole traders, contractors and online sellers in Ireland and the UK, with a named accountant you can message directly.',
   whatsapp: 'https://wa.me/353871384656',
   email: 'contact@shiel.ltd',
-  address: { locality: 'Delgany', region: 'Co. Wicklow', country: 'Ireland', countryCode: 'IE' },
+  address: { locality: 'Greystones', region: 'Co. Wicklow', country: 'Ireland', countryCode: 'IE' },
   instagram: { handle: '@shielaccountants', url: 'https://www.instagram.com/shielaccountants/' },
   updated: '2026-10-29',
   updatedLabel: '29 October 2026',
